@@ -852,6 +852,23 @@ test.describe("the sponsor brochure page", () => {
 
 /** /sponsorships, the sponsor brochure, on the /buy-tickets template. */
 test.describe("the sponsorship brochure page", () => {
+  test("shows how many Gold packages and Workshops are left", async ({
+    page,
+  }) => {
+    await page.goto("/sponsorships");
+    const packages = page.getByRole("region", { name: "Sponsorship packages" });
+    await expect(
+      packages.getByRole("row", { name: /^Quantity/ }).getByRole("cell"),
+    ).toHaveText(["1", "1", "12 11 left", "Multiple", "Multiple", "Unlimited"]);
+    const addOns = page.locator("#add-ons").getByRole("listitem");
+    await expect(addOns.filter({ hasText: "Workshop" }).first()).toContainText(
+      "3 left",
+    );
+    await expect(
+      addOns.filter({ hasText: "Lightning Talk" }),
+    ).not.toContainText("left");
+  });
+
   test("has the interior chrome, the offer card and its sections", async ({
     page,
   }) => {
