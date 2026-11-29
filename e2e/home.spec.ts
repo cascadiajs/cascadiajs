@@ -1076,3 +1076,32 @@ test.describe("the page background", () => {
     expect(await bodyBackground(page)).toBe("rgb(255, 251, 235)");
   });
 });
+
+test.describe("the home page's 2027 Sponsors", () => {
+  test("sits above Testimonials, with Expo under Gold linking to its site", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const section = page.locator("#sponsors");
+    await expect(
+      section.getByRole("heading", { level: 2, name: "2027 Sponsors" }),
+    ).toBeVisible();
+    // Only tiers with Sponsors show: just Gold for now.
+    await expect(section.getByRole("heading", { level: 3 })).toHaveText([
+      "Gold",
+    ]);
+    const expo = section.getByRole("link", { name: "Expo" });
+    await expect(expo).toHaveAttribute("href", "https://www.expo.dev");
+    await expect(expo).toHaveAttribute("target", "_blank");
+    await expect(expo.getByRole("img", { name: "Expo" })).toBeVisible();
+    await expect(section.getByRole("link")).toHaveCount(1);
+
+    // Right above Testimonials.
+    const headings = (
+      await page.getByRole("heading", { level: 2 }).allTextContents()
+    ).map((text) => text.trim());
+    expect(headings.indexOf("Testimonials")).toBe(
+      headings.indexOf("2027 Sponsors") + 1,
+    );
+  });
+});

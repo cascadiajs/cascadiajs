@@ -508,7 +508,7 @@
     "name": "Expo",
     "url": "https://www.expo.dev",
     "description": "If you know JavaScript, you're already most of the way to building a mobile app with Expo.\n\nExpo helps teams build and ship native iOS and Android apps without getting dragged into a full-time infrastructure project. No fighting local build setup. No waiting around on app store reviews for every fix. No stitching together mobile CI/CD from scratch.\n\nWe'll be at CascadiaJS and would love to meet you at Booth #10.\n\nCome find us at the booth if you want to talk about things like:\n\n* Cloud builds for iOS and Android with Expo Build\n* Shipping updates and bug fixes instantly over the air with Expo OTA Updates\n* Automating mobile CI/CD with Expo Workflows\n* File-based routing for React apps with Expo Router\n* Or just the mobile problem that's been annoying you lately\n\nWhether you're a web developer exploring mobile or a team shipping a production app, we can help you move faster without wrestling native tooling.\n\nCome say hi! We like talking to developers :)",
-    "events": ["2026"]
+    "events": ["2026", "2027"]
   },
   {
     "id": "grow-therapy",
