@@ -796,13 +796,29 @@ test.describe("the attendee next steps page", () => {
     }
   });
 
-  test("starts with Book Travel & Lodging, linking to /travel", async ({
+  test("starts with Refer a Friend, linking to the Luma event page", async ({
     page,
   }) => {
     await page.goto("/next-steps/attendees");
-    await expect(page.locator("main section h2").first()).toHaveText(
+    await expect(page.locator("main section h2")).toHaveText([
+      "Refer a Friend and Earn $50",
       "Book Travel & Lodging",
-    );
+      "Connect With Our Community",
+    ]);
+    await expect(
+      page
+        .getByRole("navigation", { name: "Next Steps sections" })
+        .getByRole("link", { name: "Refer a Friend and Earn $50" }),
+    ).toHaveAttribute("href", "#refer-a-friend");
+    await expect(
+      page
+        .locator("#refer-a-friend")
+        .getByRole("link", { name: "Luma event page" }),
+    ).toHaveAttribute("href", "https://luma.com/cascadiajs-2027");
+  });
+
+  test("has Book Travel & Lodging, linking to /travel", async ({ page }) => {
+    await page.goto("/next-steps/attendees");
     await expect(
       page
         .getByRole("navigation", { name: "Next Steps sections" })

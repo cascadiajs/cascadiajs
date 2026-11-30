@@ -5,6 +5,7 @@ import Arrow from "@components/Arrow.astro";
 // What to do after buying a 2027 ticket. More sections are coming; add each
 // one to `sections` too, so the section bar links to it.
 const sections = [
+  { label: "Refer a Friend and Earn $50", href: "#refer-a-friend" },
   { label: "Book Travel & Lodging", href: "#book-travel-and-lodging" },
   { label: "Connect With Our Community", href: "#connect-with-our-community" },
 ];
@@ -20,7 +21,29 @@ const arrowLink =
 ---
 
 <InteriorLayout title="Next Steps" sections={sections}>
-  <section id="book-travel-and-lodging" class="scroll-mt-8">
+  <section id="refer-a-friend" class="scroll-mt-8">
+    <h2 class={heading}>Refer a Friend and Earn $50</h2>
+    <p class={`${body} mb-4!`}>
+      For each person who registers for CascadiaJS 2027 with your referral code,
+      you get $50 in Cascadia Bucks! Find your code by clicking “Invite a
+      friend” on the <a href="https://luma.com/cascadiajs-2027" class={link}
+        >Luma event page</a
+      >.
+    </p>
+    <p class={`${body} mb-4!`}>
+      Cascadia Bucks can be used to reimburse your ticket for this year’s event,
+      or put them toward future CascadiaJS events.
+    </p>
+    <p class={`${body} mb-4!`}>
+      We’re also building a dashboard where you’ll be able to see how much
+      you’ve earned. We’ll link to it here as soon as it’s live.
+    </p>
+    <p class={body}>
+      Cascadia Bucks are non-transferable and can’t be redeemed for cash.
+    </p>
+  </section>
+
+  <section id="book-travel-and-lodging" class="mt-16 scroll-mt-8">
     <h2 class={heading}>Book Travel &amp; Lodging</h2>
     <p class={`${body} mb-4!`}>
       Traveling to Seattle and need a place to stay while you’re in town? Look
