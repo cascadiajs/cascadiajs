@@ -1,5 +1,6 @@
 ---
 import KitSignup from "@components/KitSignup.astro";
+import { NEWSLETTER_FORM_UID } from "@shared/site-defaults";
 
 /**
  * The 2027 home page footer (Figma "Home - laptop"): the mailing list signup,
@@ -54,7 +55,7 @@ const legal = [
   >
     Stay in touch!
   </h2>
-  <KitSignup uid="635889aa26" />
+  <KitSignup uid={NEWSLETTER_FORM_UID} />
   <p class="mt-2 mb-8 text-base leading-[0.95]">
     Be the first to hear about CascadiaJS news and discounts.
   </p>

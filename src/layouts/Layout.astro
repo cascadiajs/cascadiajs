@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import SiteHeader from "@components/SiteHeader.astro";
 import SiteFooter from "@components/SiteFooter.astro";
+import SasquatchFlyout from "@components/SasquatchFlyout.astro";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -199,6 +200,7 @@ if (import.meta.env.NETLIFY) {
     </main>
 
     <slot name="footer"><SiteFooter /></slot>
+    <SasquatchFlyout />
     <noscript set:html={META_PIXEL_NOSCRIPT} />
   </body>
 </html>
