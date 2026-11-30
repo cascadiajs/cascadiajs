@@ -1,0 +1,213 @@
+---
+import KitSignup from "@components/KitSignup.astro";
+import { routePath } from "@shared/route-path";
+import {
+  NEWSLETTER_FORM_UID,
+  SASQUATCH_FORM_UID,
+  TICKETS_FORM_UID,
+} from "@shared/site-defaults";
+
+/**
+ * The Sasquatch flyout: a Kit signup for a $50-off coupon that slides into
+ * the lower right corner once a visitor has been on the site for 15 seconds
+ * (counted from their first page this visit, so it can appear on a later
+ * page). Built from the Figma "Email signup flyout" frame.
+ *
+ * It never shows again once someone submits it, and stays away for 30 days
+ * once they close it. It never shows to ticket holders (browsers that have
+ * opened /next-steps/attendees), or to anyone who has submitted /tickets'
+ * form or the footer's newsletter form. Some pages leave it out (`HIDDEN_ON`). Kit's script only loads when
+ * the flyout opens.
+ */
+const DELAY_MS = 15_000;
+// How long a close keeps it away.
+const CLOSED_FOR_DAYS = 30;
+// Luma's confirmation email links every buyer here, so a browser that
+// opens it belongs to a ticket holder, who never sees the flyout.
+const TICKET_HOLDER_PAGE = "/next-steps/attendees";
+
+// Paths that never show the flyout.
+const HIDDEN_ON = [
+  "/tickets",
+  "/buy-tickets",
+  "/sponsor",
+  "/sponsorships",
+  "/2026/sponsorships",
+  "/2026/cfp",
+  "/code-of-conduct",
+  TICKET_HOLDER_PAGE,
+];
+const path = routePath(Astro.url);
+const hidden = HIDDEN_ON.includes(path);
+---
+
+{
+  !hidden && (
+    <aside
+      class="cjs-sasquatch text-sound-navy border-sound-navy fixed right-4 bottom-4 z-50 grid w-[min(607px,calc(100vw-32px))] grid-cols-[120px_1fr] overflow-hidden rounded-md border-2 bg-white shadow-[0_8px_24px_rgb(0_0_0/0.25)] sm:grid-cols-[220px_1fr]"
+      aria-label="Sasquatch sighting"
+      data-sasquatch
+      hidden
+    >
+      <img
+        src="/images/flyout/sasquatch.gif"
+        alt="Sasquatch walking through the brush"
+        width="220"
+        height="229"
+        loading="lazy"
+        class="h-full w-full object-cover"
+      />
+      <div class="relative px-4 pt-5 pb-5">
+        <button
+          type="button"
+          class="text-sound-navy absolute top-1 right-1 grid size-9 cursor-pointer place-items-center border-0 bg-transparent p-0"
+          aria-label="Close"
+          data-sasquatch-close
+        >
+          <svg
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M3 3l10 10M13 3L3 13" />
+          </svg>
+        </button>
+        <h2 class="m-0 mb-3 pr-6 font-serif text-xl leading-tight font-semibold sm:text-[21px]">
+          Whoa, you spotted a sasquatch!
+        </h2>
+        <p class="m-0 mb-4 font-serif text-base leading-snug sm:text-[17px]">
+          Sign up below and we’ll ship a $50 off coupon for CascadiaJS 2027 to
+          your inbox. Thanks for keeping an eye out!
+        </p>
+        <KitSignup uid={SASQUATCH_FORM_UID} lazy class="m-0!" />
+      </div>
+    </aside>
+  )
+}
+
+<script
+  is:inline
+  define:vars={{
+    delayMs: DELAY_MS,
+    closedForDays: CLOSED_FOR_DAYS,
+    marksTicketHolder: path === TICKET_HOLDER_PAGE,
+    ticketsUid: TICKETS_FORM_UID,
+    newsletterUid: NEWSLETTER_FORM_UID,
+    flyoutUid: SASQUATCH_FORM_UID,
+  }}
+>
+  (() => {
+    const SUBMITTED = "cjs-sasquatch-done";
+    const CLOSED_AT = "cjs-sasquatch-closed-at";
+    const TICKET_HOLDER = "cjs-ticket-holder";
+    const ARRIVED = "cjs-arrived-at";
+    const CLOSED_FOR_MS = closedForDays * 86400000;
+    const flyout = document.querySelector("[data-sasquatch]");
+    let arrived;
+    try {
+      // Luma's confirmation email links buyers to this page.
+      if (marksTicketHolder) {
+        localStorage.setItem(TICKET_HOLDER, "1");
+      }
+      if (!flyout) {
+        return;
+      }
+      if (
+        localStorage.getItem(SUBMITTED) ||
+        localStorage.getItem(TICKET_HOLDER) ||
+        localStorage.getItem(`cksubscribed-${ticketsUid}`) ||
+        localStorage.getItem(`cksubscribed-${newsletterUid}`) ||
+        localStorage.getItem(`cksubscribed-${flyoutUid}`) ||
+        Date.now() - Number(localStorage.getItem(CLOSED_AT)) < CLOSED_FOR_MS
+      ) {
+        return;
+      }
+      arrived = Number(sessionStorage.getItem(ARRIVED));
+      if (!arrived) {
+        arrived = Date.now();
+        sessionStorage.setItem(ARRIVED, String(arrived));
+      }
+    } catch {
+      // Storage blocked: we couldn't remember a close, so don't show it.
+      return;
+    }
+    const remember = (key, value) => {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Storage blocked since the page loaded: nothing to remember it in.
+      }
+    };
+
+    flyout
+      .querySelector("[data-sasquatch-close]")
+      .addEventListener("click", () => {
+        flyout.hidden = true;
+        remember(CLOSED_AT, String(Date.now()));
+      });
+    // Kit's form is injected later; catch its submit as it bubbles.
+    flyout.addEventListener("submit", () => remember(SUBMITTED, "1"), true);
+
+    setTimeout(
+      () => {
+        const kit = flyout.querySelector(".cjs-kit-signup[data-src]");
+        const script = document.createElement("script");
+        script.async = true;
+        script.dataset.uid = kit.dataset.uid;
+        script.src = kit.dataset.src;
+        kit.append(script);
+        flyout.hidden = false;
+      },
+      Math.max(0, arrived + delayMs - Date.now()),
+    );
+  })();
+</script>
+
+<style is:global>
+  /* Slide up into the corner (not for visitors who prefer reduced motion). */
+  @media (prefers-reduced-motion: no-preference) {
+    .cjs-sasquatch:not([hidden]) {
+      animation: cjs-sasquatch-in 400ms ease-out;
+    }
+  }
+  @keyframes cjs-sasquatch-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  .cjs-sasquatch[hidden] {
+    display: none;
+  }
+  /* Below 640px the text column is too narrow for KitSignup's one row:
+     stack the field above a full-width button. */
+  @media (width < 40rem) {
+    .cjs-sasquatch .formkit-fields {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+  /* Kit's thank-you message after a signup: navy, like the flyout's text,
+     in place of Kit's green. */
+  .cjs-sasquatch .formkit-alert-success {
+    color: var(--color-sound-navy) !important;
+  }
+  /* Kit pads the form's inner wrapper, 56px on top. */
+  .cjs-sasquatch .formkit-form > div {
+    padding: 0 !important;
+  }
+  /* Kit stacks its own fields in a form under 400px wide, as this one is. */
+  @media (width >= 40rem) {
+    .cjs-sasquatch .formkit-fields {
+      flex-direction: row !important;
+    }
+  }
+  .cjs-sasquatch .formkit-submit {
+    min-width: 0 !important;
+    padding: 0 20px !important;
+  }
+</style>

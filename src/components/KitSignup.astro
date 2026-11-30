@@ -7,15 +7,25 @@
 interface Props {
   /** The form's Kit uid, from its embed code (`data-uid`). */
   uid: string;
+  /**
+   * Don't load Kit's script with the page: the div carries its `data-src`
+   * and `data-uid`, and the page's own script loads it when the form is
+   * needed (see SasquatchFlyout).
+   */
+  lazy?: boolean;
   class?: string;
 }
 
-const { uid, class: className } = Astro.props;
+const { uid, lazy = false, class: className } = Astro.props;
 const src = `https://cascadiajs.kit.com/${uid}/index.js`;
 ---
 
-<div class:list={["cjs-kit-signup mx-auto max-w-[635px]", className]}>
-  <script is:inline async data-uid={uid} src={src}></script>
+<div
+  class:list={["cjs-kit-signup mx-auto max-w-[635px]", className]}
+  data-src={lazy ? src : undefined}
+  data-uid={lazy ? uid : undefined}
+>
+  {!lazy && <script is:inline async data-uid={uid} src={src} />}
 </div>
 
 <style is:global>
