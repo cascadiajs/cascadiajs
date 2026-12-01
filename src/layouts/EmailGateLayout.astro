@@ -1,7 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import HomeNav from "@components/HomeNav.astro";
-import HomeFooter from "@components/HomeFooter.astro";
 import KitSignup from "@components/KitSignup.astro";
 import { getEventConfig } from "@shared/data/events";
 
@@ -9,7 +8,7 @@ import { getEventConfig } from "@shared/data/events";
  * A 2027 email gate: a headline and a Kit form people fill in to reach the
  * page behind it (/tickets → /buy-tickets, /sponsor → /sponsorships). It has
  * the home page's chrome: the green nav (sticky here, as there's no hero)
- * and HomeFooter. Kit sends people on once they submit; anyone who already
+ * and SiteFooter. Kit sends people on once they submit; anyone who already
  * has skips straight there.
  */
 interface Props {
@@ -74,6 +73,4 @@ const config = getEventConfig("2027");
       <KitSignup uid={uid} />
     </div>
   </div>
-
-  <HomeFooter slot="footer" />
 </Layout>

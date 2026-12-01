@@ -13,7 +13,7 @@ test.describe("Blog pages", () => {
 
 test.describe("Blog links in site chrome", () => {
   // The blog is the one section that keeps the SiteHeader nav. Only
-  // SiteHeader links to the blog; SiteFooter's slot links to the Code of
+  // SiteHeader links to the blog; SiteFooter links to the Code of
   // Conduct instead.
   test("/blog renders SiteHeader, whose links go to the site root and /blog", async ({
     page,

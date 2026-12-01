@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import "../../styles/global.css";
-import "./share-bar.css";
 import { mountAstro, unmountAll } from "@shared/test/mount-astro";
 import { initShareBars } from "./share-bar";
 
