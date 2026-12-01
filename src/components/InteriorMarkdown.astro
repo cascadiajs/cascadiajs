@@ -1,0 +1,16 @@
+---
+/**
+ * Markdown on the 2027 interior template (InteriorLayout). Markdown can't
+ * carry classes, so its elements are styled from here, to match the interior
+ * pages' sections: 64px above each h2, 16px from an h2 to its text, a
+ * smaller h3 for questions and subsections, and a 700px text measure. Used
+ * by /code-of-conduct and the Markdown pages that set `interior` in their
+ * frontmatter.
+ */
+---
+
+<div
+  class="[&_a]:text-sound-navy max-w-[700px] text-lg leading-[1.5] [&_a]:underline [&_h2]:mt-16 [&_h2]:mb-4 [&_h2]:font-serif [&_h2]:text-[32px] [&_h2]:leading-[0.95] [&_h2]:font-semibold md:[&_h2]:text-5xl [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:leading-[1.125] [&_h3]:font-semibold [&_img]:mb-8 [&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:rounded-md [&_li]:mb-1 [&_p]:mt-0 [&_p]:mb-4 [&_ul]:mt-0 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-[1.5em]"
+>
+  <slot />
+</div>

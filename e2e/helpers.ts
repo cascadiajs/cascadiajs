@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Pages of the Frozen Snapshots: exact legacy captures (ADR-0008), not
- * Layout-rendered. Sitewide checks of Layout's output exclude or relax them.
+ * Pages of the Frozen Snapshots: legacy captures (ADR-0008) with SiteFooter in
+ * place of their legacy footer, not Layout-rendered. Sitewide checks of
+ * Layout's output exclude or relax them.
  */
 export const FROZEN_SNAPSHOT_PAGES = ["2024.html", "2025.html"];
 
@@ -11,9 +12,11 @@ export const MOBILE = { width: 390, height: 844 };
 
 /**
  * Shared checks for a Frozen Snapshot page (ADR-0008): a legacy page captured
- * as its exact rendered HTML. The page is not rebuilt, so these assert only
- * what the capture must guarantee: it is served at its legacy URL, it decodes
- * as UTF-8, and every same-origin link and asset resolves inside this site.
+ * as its exact rendered HTML, with SiteFooter in place of its legacy footer.
+ * The page is not rebuilt, so these assert only what the capture must
+ * guarantee: it is served at its legacy URL, it ends with SiteFooter, it
+ * decodes as UTF-8, and every same-origin link and asset resolves inside
+ * this site.
  * Third-party requests are aborted so the suite never waits on them.
  */
 export function describeFrozenSnapshot({
@@ -44,6 +47,17 @@ export function describeFrozenSnapshot({
       const response = await page.goto(`/${year}`);
       expect(response?.status()).toBe(200);
       await expect(page).toHaveTitle(title);
+    });
+
+    test("ends with SiteFooter in place of the legacy footer", async ({
+      page,
+    }) => {
+      await page.goto(`/${year}`);
+      const footer = page.locator("footer");
+      await expect(footer).toHaveCount(1);
+      await expect(footer).toHaveClass(/cjs-site-footer/);
+      await expect(footer.locator('a[href="/privacy"]')).toBeVisible();
+      await expect(page.locator("main-footer footer")).toHaveCount(0);
     });
 
     test("decodes as UTF-8", async ({ page }) => {

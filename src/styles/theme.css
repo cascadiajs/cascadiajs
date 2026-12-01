@@ -1,0 +1,82 @@
+/* The site's Tailwind theme tokens. global.css imports them for every page;
+   frozen-snapshot.css imports them without Tailwind's preflight. */
+@theme {
+  --color-sound-navy: #112378;
+  --color-cascade-blue: #0033ff;
+  --color-emerald-city-green: #17c37b;
+  --color-madrona-yellow: #ffd007;
+  --color-seafoam-cream: #fffbeb;
+  --color-ink: #020800;
+  --color-cedar-cream: #fff5cc;
+  --color-overcast-gray: #cfd3e4;
+  --color-mint: #ccf1db;
+  /* The 2027 home page background (Figma "Home - laptop"). */
+  --color-mist: #f5faf8;
+
+  /* Where the home page's full nav row (831px, plus 32px padding) fits on
+     one line. Below it, HomeNav collapses its items into a menu button. */
+  --breakpoint-nav: 55rem;
+
+  /* Fallback stacks match the legacy stylesheet exactly: computed
+     font-family was verified against the Legacy Site (ADR-0015), and extra
+     fallbacks would have registered as drift on every text element. */
+  --font-sans: freight-sans-pro, sans-serif;
+  --font-display: mono45-headline, sans-serif;
+  --font-serif: freight-macro-pro, sans-serif;
+
+  /* Off-scale font sizes lifted verbatim from the Legacy Site
+     stylesheet. None has an exact Tailwind default equivalent, and computed
+     font sizes were verified against the Legacy Site (ADR-0015), so these
+     values must not be rounded or otherwise altered. Named as tokens
+     rather than left as arbitrary `text-[Npx]` values so the sanctioned
+     size vocabulary stays enumerable instead of drifting one-off per
+     usage site. */
+  --text-21: 21px;
+  --text-22: 22px;
+  --text-28: 28px;
+  --text-32: 32px;
+  --text-40: 40px;
+  --text-64: 64px;
+
+  /* The reference's type scale has two line-height modes: body/UI chrome
+     inherits a fixed 20.25px from the body (see the `body` rule below),
+     while headings scale their line-height proportionally to their own
+     font-size (1.125em). Decouple Tailwind's built-in text-size utilities
+     from their default line-heights so each mode is explicit here instead
+     of silently overridden per utility.
+
+     UI sizes (≤20px, body/UI chrome) inherit the fixed 20.25px. */
+  --text-sm--line-height: inherit;
+  --text-base--line-height: inherit;
+  --text-lg--line-height: inherit;
+  --text-xl--line-height: inherit;
+
+  /* Heading sizes get line-height proportional to their own font-size,
+     matching the reference's heading rule, so `text-2xl`/`text-3xl`/`text-5xl`
+     render at the reference's line-heights instead of Tailwind's defaults. */
+  --text-2xl--line-height: 1.125em;
+  --text-3xl--line-height: 1.125em;
+  --text-5xl--line-height: 1.125em;
+
+  /* Named token for the body's fixed 20.25px line-height, for non-heading
+     elements (CTA buttons, links) that carry a heading-sized text utility
+     but should keep the body's line-height rather than the heading mode
+     above. Replaces the arbitrary `text-2xl/[20.25px]` pattern. */
+  --leading-body: 20.25px;
+}
+
+/* HomeGallery's endless scroll: the track holds its photos twice, so sliding
+   it left by half shows one full set. HomeGallery sets the duration from its
+   photo count on the gallery itself, so this is `inline`: the utility gets
+   the value as written, and var() resolves on the element. In a plain @theme
+   it would resolve at :root, where the duration isn't set. */
+@theme inline {
+  --animate-home-gallery: home-gallery var(--home-gallery-duration) linear
+    infinite;
+
+  @keyframes home-gallery {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}

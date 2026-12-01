@@ -37,6 +37,10 @@ const markdown = defineCollection({
     /** Root-level pages only: show the Featured Event's nav (as on `/schedule`)
         instead of the SiteHeader nav. */
     featuredEventNav: z.boolean().default(false),
+    /** Root-level pages only: render on the 2027 interior template
+        (InteriorLayout) instead of MarkdownLayout. The width, sponsor,
+        testimonial and nav options don't apply. */
+    interior: z.boolean().default(false),
     published: z.boolean().default(true),
   }),
 });

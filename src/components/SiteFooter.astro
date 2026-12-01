@@ -1,201 +1,105 @@
 ---
+import KitSignup from "@components/KitSignup.astro";
+import { routePath } from "@shared/route-path";
+import { NEWSLETTER_FORM_UID } from "@shared/site-defaults";
 
+/**
+ * The site footer on every page (Figma "Home - laptop"): the mailing list
+ * signup, social links and legal links. Layout renders it.
+ */
+// Pages with the newsletter signup in their own content, where the footer
+// leaves out its copy.
+const NO_SIGNUP_ON = ["/mailing-list"];
+const signup = !NO_SIGNUP_ON.includes(routePath(Astro.url));
+const socials = [
+  {
+    label: "Discord",
+    icon: "fa-discord",
+    href: "https://discord.gg/kkYR86GM29",
+  },
+  {
+    label: "LinkedIn",
+    icon: "fa-linkedin",
+    href: "https://www.linkedin.com/showcase/cascadiajs/",
+  },
+  {
+    label: "Bluesky",
+    icon: "fa-bluesky",
+    href: "https://bsky.app/profile/cascadiajs.com",
+  },
+  {
+    label: "Twitter",
+    icon: "fa-twitter",
+    href: "https://twitter.com/CascadiaJS",
+  },
+  {
+    label: "YouTube",
+    icon: "fa-youtube",
+    href: "https://www.youtube.com/@cascadiajs",
+  },
+  {
+    label: "GitHub",
+    icon: "fa-github",
+    href: "https://github.com/cascadiajs/cascadiajs/",
+  },
+];
+
+const legal = [
+  { label: "Code of Conduct", href: "/code-of-conduct" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/tos" },
+  { label: "Cookie Policy", href: "/cookies" },
+];
 ---
 
 <footer
-  class="cjs-site-footer bg-sound-navy text-cedar-cream p-8 text-center text-sm font-extralight"
+  class="cjs-site-footer bg-sound-navy [&_:is(a,input,button):focus-visible]:outline-mist px-4 pt-16 pb-32 text-center text-white [&_:is(a,input,button):focus-visible]:outline-2 [&_:is(a,input,button):focus-visible]:outline-offset-2"
 >
-  <div class="md:mx-auto md:flex md:w-[70%] md:justify-center">
-    <section class="md:mr-10 md:text-left">
-      <h2 class="font-display text-cedar-cream text-base font-medium">
-        <a
-          href="/code-of-conduct"
-          class="text-cedar-cream no-underline hover:underline"
-          >Code of Conduct</a
-        >
-      </h2>
-    </section>
-
-    <section class="md:mr-10 md:text-left">
-      <h2 class="font-display text-cedar-cream text-base font-medium">
-        <a
-          href="/media-kit"
-          class="text-cedar-cream no-underline hover:underline">Media Kit</a
-        >
-      </h2>
-    </section>
-
-    <section class="md:mr-10 md:text-left">
-      <h2 class="font-display text-cedar-cream text-base font-medium">Legal</h2>
-      <ul class="list-none p-0">
-        <li class="mb-2">
+  {
+    signup && (
+      <>
+        <h2 class="text-mist mt-0 mb-6 font-serif text-[32px] leading-[0.95] font-semibold">
+          Stay in touch!
+        </h2>
+        <KitSignup uid={NEWSLETTER_FORM_UID} />
+        <p class="mt-2 mb-8 text-base leading-[0.95]">
+          Be the first to hear about CascadiaJS news and discounts.
+        </p>
+      </>
+    )
+  }
+  {
+    /* 40px apart, as in the mockup; closer on phones, so all six fit on
+       one row from 360px wide, and wrapping below that. */
+  }
+  <ul
+    class="m-0 mb-16 flex list-none flex-wrap justify-center gap-x-6 gap-y-4 p-0 text-[32px] sm:gap-x-10"
+  >
+    {
+      socials.map(({ label, icon, href }) => (
+        <li>
           <a
-            href="/privacy"
-            class="text-cedar-cream no-underline hover:underline"
-            >Privacy Policy</a
+            href={href}
+            class="text-mist hover:text-emerald-city-green"
+            aria-label={label}
           >
+            <i class={`fa-brands ${icon}`} aria-hidden="true" />
+          </a>
         </li>
-        <li class="mb-2">
-          <a href="/tos" class="text-cedar-cream no-underline hover:underline"
-            >Terms of Service</a
-          >
+      ))
+    }
+  </ul>
+  <ul
+    class="m-0 flex list-none flex-wrap justify-center gap-x-6 gap-y-2 p-0 text-base leading-[0.95]"
+  >
+    {
+      legal.map(({ label, href }) => (
+        <li>
+          <a href={href} class="text-white no-underline hover:underline">
+            {label}
+          </a>
         </li>
-        <li class="mb-2">
-          <a
-            href="/cookies"
-            class="text-cedar-cream no-underline hover:underline"
-            >Cookie Policy</a
-          >
-        </li>
-      </ul>
-    </section>
-
-    <section class="md:mr-10 md:text-left">
-      <h2 class="font-display text-cedar-cream text-base font-medium">
-        Stay Connected
-      </h2>
-      <ul class="list-none p-0">
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://discord.gg/kkYR86GM29"
-            class="text-cedar-cream no-underline hover:underline"
-            >Join our Discord</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            href="/mailing-list"
-            class="text-cedar-cream no-underline hover:underline"
-            >Join our mailing list</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://bsky.app/profile/cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline"
-            >Follow us on Bluesky</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="mailto:info@cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline"
-            >Send us an email</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://github.com/cascadiajs/cascadiajs/"
-            class="text-cedar-cream no-underline hover:underline"
-            >Send us a PR on Github</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://www.youtube.com/user/cascadiajs"
-            class="text-cedar-cream no-underline hover:underline"
-            >Listen to our past talks</a
-          >
-        </li>
-      </ul>
-    </section>
-
-    <section class="md:text-left">
-      <h2 class="font-display text-cedar-cream text-base font-medium">
-        Past Events
-      </h2>
-      <ul class="list-none p-0">
-        <li class="mb-2">
-          <a href="/2026" class="text-cedar-cream no-underline hover:underline"
-            >2026</a
-          >
-        </li>
-        <li class="mb-2">
-          <a href="/2025" class="text-cedar-cream no-underline hover:underline"
-            >2025</a
-          >
-        </li>
-        <li class="mb-2">
-          <a href="/2024" class="text-cedar-cream no-underline hover:underline"
-            >2024</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2022.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2022</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2021.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2021</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2020.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2020</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2019.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2019</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2018.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2018</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2016.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2016</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2015.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2015</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2014.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2014</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2013.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2013</a
-          >
-        </li>
-        <li class="mb-2">
-          <a
-            target="_blank"
-            href="https://2012.cascadiajs.com"
-            class="text-cedar-cream no-underline hover:underline">2012</a
-          >
-        </li>
-      </ul>
-    </section>
-  </div>
+      ))
+    }
+  </ul>
 </footer>

@@ -28,7 +28,7 @@ export const PRICE_INCREASE_AT = "2026-11-23T00:00:00-08:00";
 export const TICKETS_FORM_UID = "44b5c8e9d5";
 
 /**
- * The Kit uid of the footer's "Stay in touch!" newsletter form (HomeFooter).
+ * The Kit uid of the footer's "Stay in touch!" newsletter form (SiteFooter).
  * People who've submitted it never see the Sasquatch flyout.
  */
 export const NEWSLETTER_FORM_UID = "635889aa26";

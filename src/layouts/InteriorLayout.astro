@@ -1,7 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import HomeNav, { type Props as HomeNavProps } from "@components/HomeNav.astro";
-import HomeFooter from "@components/HomeFooter.astro";
 import PageSubNav from "@components/PageSubNav.astro";
 import { getEventConfig } from "@shared/data/events";
 
@@ -9,7 +8,7 @@ import { getEventConfig } from "@shared/data/events";
  * The 2027 interior page template (Figma "Interior page - buy-tickets -
  * laptop"): the sticky green nav, a section bar with links to the page's
  * sections, the page title, then the page's content (the default slot),
- * and HomeFooter. Each section the bar links to needs a matching `id`.
+ * and SiteFooter. Each section the bar links to needs a matching `id`.
  * The `after` slot holds full-width content that goes below the column.
  */
 interface Props {
@@ -86,6 +85,4 @@ const {
     {/* Full-width content after the column, such as TestimonialsSection. */}
     <slot name="after" />
   </div>
-
-  <HomeFooter slot="footer" />
 </Layout>

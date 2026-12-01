@@ -14,7 +14,7 @@ import { FROZEN_SNAPSHOT_PAGES } from "./helpers";
 const LAYOUT_PAGES = [
   { layout: "Layout", path: "/blog" },
   { layout: "EventLayout", path: "/" },
-  { layout: "MarkdownLayout", path: "/mailing-list" },
+  { layout: "MarkdownLayout", path: "/welcome" },
   { layout: "InteriorLayout", path: "/code-of-conduct" },
 ];
 const FROZEN = FROZEN_SNAPSHOT_PAGES.map((file) => ({
