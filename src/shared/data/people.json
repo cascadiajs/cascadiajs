@@ -587,6 +587,7 @@
   {
     "id": "laurie-voss",
     "name": "Laurie Voss",
+    "company": "Kaggle",
     "image": "/people/laurie-voss.jpg",
     "location": "San Francisco, CA USA",
     "roles": ["speaker"]
