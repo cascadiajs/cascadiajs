@@ -14,4 +14,4 @@ Snapshot pages are long, and their content is edited by editing the page. There 
 
 A snapshot is finished. Changes to it should be corrections of the capture, not updates to the content: if the rendered page no longer matches the Event as it was, that is a bug; if the Event's facts have moved on, they belong on a live page instead.
 
-The one exception is the site footer, which is site chrome rather than Event content: `FrozenSnapshotLayout` renders each capture (`_snapshot.html`) with the site's current `SiteFooter` in place of the legacy footer, so every page on the site ends the same way.
+The exceptions are site chrome rather than Event content. `FrozenSnapshotLayout` renders each capture (`_snapshot.html`) with the site's current `SiteFooter` in place of the legacy footer, so every page on the site ends the same way. With `pastEvent`, it also puts `PastEventBanner` above the capture, pointing visitors to the Featured Event.

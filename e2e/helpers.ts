@@ -24,6 +24,7 @@ export function describeFrozenSnapshot({
   title,
   sampleText,
   deadAssets = [],
+  pastEventBanner = false,
 }: {
   year: string;
   title: string;
@@ -31,6 +32,8 @@ export function describeFrozenSnapshot({
   sampleText: string;
   /** Same-origin assets that were already broken on the legacy page. */
   deadAssets?: string[];
+  /** Whether the page starts with PastEventBanner. */
+  pastEventBanner?: boolean;
 }) {
   test.describe(`${year} Frozen Snapshot`, () => {
     test.beforeEach(async ({ page, baseURL }) => {
@@ -58,6 +61,20 @@ export function describeFrozenSnapshot({
       await expect(footer).toHaveClass(/cjs-site-footer/);
       await expect(footer.locator('a[href="/privacy"]')).toBeVisible();
       await expect(page.locator("main-footer footer")).toHaveCount(0);
+    });
+
+    test(`${pastEventBanner ? "starts with" : "has no"} PastEventBanner`, async ({
+      page,
+    }) => {
+      await page.goto(`/${year}`);
+      const banner = page.locator(".cjs-past-event-banner");
+      if (!pastEventBanner) {
+        await expect(banner).toHaveCount(0);
+        return;
+      }
+      await expect(banner).toBeVisible();
+      expect((await banner.boundingBox())!.y).toBe(0);
+      await expect(banner.getByRole("link")).toHaveAttribute("href", "/");
     });
 
     test("decodes as UTF-8", async ({ page }) => {
