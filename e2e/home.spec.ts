@@ -966,7 +966,12 @@ test.describe("the about page", () => {
     const sectionBar = page.getByRole("navigation", {
       name: "About sections",
     });
-    for (const name of ["Organizers", "Past Events", "Contact"]) {
+    for (const name of [
+      "Organizers",
+      "Local Communities",
+      "Past Events",
+      "Contact",
+    ]) {
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
       await expect(sectionBar.getByRole("link", { name })).toBeVisible();
     }
@@ -983,6 +988,8 @@ test.describe("the about page", () => {
     await expect(
       page.getByRole("link", { name: "CascadiaJS 2012" }),
     ).toHaveAttribute("href", "https://2012.cascadiajs.com");
+    await expect(page.locator("#local-communities h3")).toHaveCount(3);
+    await expect(page.locator("#local-communities li a")).toHaveCount(6);
   });
 
   test("doesn't scroll sideways at 375px", async ({ page }) => {
