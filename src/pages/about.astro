@@ -101,6 +101,9 @@ const organizers = await Promise.all(
 // to its text, and a 700px text measure.
 const heading =
   "m-0 mb-4 font-serif text-5xl leading-[0.95] font-semibold text-sound-navy";
+// /travel's h3.
+const subheading =
+  "m-0 mt-10 mb-3 font-serif text-[32px] leading-tight font-semibold";
 const body = "m-0 max-w-[700px] text-lg leading-[1.5]";
 const link = "text-sound-navy underline";
 ---
@@ -160,9 +163,7 @@ const link = "text-sound-navy underline";
     {
       communities.map(({ name, links }) => (
         <>
-          <h3 class="font-display m-0 mt-8 mb-2 text-2xl leading-none font-light">
-            {name}
-          </h3>
+          <h3 class={subheading}>{name}</h3>
           <ul class={`${body} list-none p-0`}>
             {links.map(({ label, href }) => (
               <li class="mb-1">
