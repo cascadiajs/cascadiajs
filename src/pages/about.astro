@@ -8,6 +8,7 @@ import { personImages } from "@shared/person-images";
 // sticky green nav, a section bar, the title, an intro, then the sections.
 const sections = [
   { label: "Organizers", href: "#organizers" },
+  { label: "Local Communities", href: "#local-communities" },
   { label: "Past Events", href: "#past-events" },
   { label: "Contact", href: "#contact" },
 ];
@@ -49,6 +50,43 @@ const pastEvents = (
       : `https://${event.year}.cascadiajs.com`,
 }));
 
+// The local meetups. SeattleJS's and VanJS's links are also on /welcome.
+const communities = [
+  {
+    name: "SeattleJS",
+    links: [
+      { label: "SeattleJS on Luma", href: "https://luma.com/seattlejs" },
+      {
+        label: "SeattleJS Discord Community",
+        href: "https://discord.gg/DtmRZn3G4V",
+      },
+      {
+        label: "SeattleJS on Bluesky",
+        href: "https://bsky.app/profile/seattlejs.com",
+      },
+    ],
+  },
+  {
+    name: "VanJS",
+    links: [
+      { label: "VanJS on Luma", href: "https://lu.ma/vanjs" },
+      {
+        label: "VanJS on LinkedIn",
+        href: "https://www.linkedin.com/company/vancouverjs/",
+      },
+    ],
+  },
+  {
+    name: "Portland Code & Coffee",
+    links: [
+      {
+        label: "Portland Code & Coffee on Meetup",
+        href: "https://www.meetup.com/portland-code-coffee/",
+      },
+    ],
+  },
+];
+
 const organizers = await Promise.all(
   getOrganizers("2027").map(async (person) => {
     const image = personImages[`.${person.image}`];
@@ -63,6 +101,9 @@ const organizers = await Promise.all(
 // to its text, and a 700px text measure.
 const heading =
   "m-0 mb-4 font-serif text-5xl leading-[0.95] font-semibold text-sound-navy";
+// /travel's h3.
+const subheading =
+  "m-0 mt-10 mb-3 font-serif text-[32px] leading-tight font-semibold";
 const body = "m-0 max-w-[700px] text-lg leading-[1.5]";
 const link = "text-sound-navy underline";
 ---
@@ -111,6 +152,30 @@ const link = "text-sound-navy underline";
         ))
       }
     </ul>
+  </section>
+
+  <section id="local-communities" class="mt-16 scroll-mt-8">
+    <h2 class={heading}>Local Communities</h2>
+    <p class={body}>
+      Between conferences, connect with the local JavaScript communities that
+      make CascadiaJS possible. Support your local meetups!
+    </p>
+    {
+      communities.map(({ name, links }) => (
+        <>
+          <h3 class={subheading}>{name}</h3>
+          <ul class={`${body} list-none p-0`}>
+            {links.map(({ label, href }) => (
+              <li class="mb-1">
+                <a href={href} class={link}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
   </section>
 
   <section id="past-events" class="mt-16 scroll-mt-8">
