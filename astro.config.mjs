@@ -7,6 +7,7 @@ import mdx from "@astrojs/mdx";
 
 import sitemap from "@astrojs/sitemap";
 import netlify from "@astrojs/netlify";
+import { inSitemap } from "./src/shared/sitemap.ts";
 
 // Netlify sets these at build time: URL is the site's main address,
 // DEPLOY_PRIME_URL the stable URL for a deploy preview or branch deploy, and
@@ -66,14 +67,7 @@ export default defineConfig({
       defaultColor: "default",
     },
   },
-  integrations: [
-    mdx(),
-    sitemap({
-      // /blog/search is on-demand and never indexed through the sitemap.
-      filter: (page) =>
-        !page.includes("/admin") && !page.includes("/blog/search"),
-    }),
-  ],
+  integrations: [mdx(), sitemap({ filter: inSitemap })],
   vite: {
     plugins: [tailwindcss()],
   },
