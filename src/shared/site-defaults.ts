@@ -14,6 +14,11 @@ export const DEFAULT_DESCRIPTION =
 /** Event Key of the Featured Event (see GLOSSARY.md). */
 export const FEATURED_EVENT = "2027" as const;
 
+/** Whether an Event (by Event Key) came before the Featured Event. */
+export function isPastEvent(year: string): boolean {
+  return Number(year) < Number(FEATURED_EVENT);
+}
+
 /**
  * When Blind Bird ends and ticket prices go up: midnight Pacific at the end
  * of Nov 22, 2026 (the date /buy-tickets gives). The alert banner counts

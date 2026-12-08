@@ -1071,6 +1071,17 @@ test.describe("the attend page", () => {
   });
 });
 
+/** /schedule, on the interior page template. */
+test.describe("the schedule page", () => {
+  test("has the interior chrome, not the Event nav", async ({ page }) => {
+    await page.goto("/schedule");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator(".cjs-event-nav")).toHaveCount(0);
+    await expect(page.locator(".cjs-past-event-banner")).toHaveCount(0);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
+  });
+});
+
 /**
  * The 2027 pages are mist behind everything, so a short one has no band of
  * the older pages' cream between its content and the footer.
@@ -1079,7 +1090,14 @@ test.describe("the page background", () => {
   const bodyBackground = (page: Page) =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-  for (const path of ["/", "/tickets", "/about", "/travel", "/attend"]) {
+  for (const path of [
+    "/",
+    "/tickets",
+    "/about",
+    "/travel",
+    "/attend",
+    "/schedule",
+  ]) {
     test(`${path} is mist`, async ({ page }) => {
       await page.goto(path);
       expect(await bodyBackground(page)).toBe("rgb(245, 250, 248)");

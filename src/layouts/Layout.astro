@@ -17,6 +17,11 @@ interface Props {
   ogImage?: string;
   displayNav?: boolean;
   displayAlert?: boolean;
+  /**
+   * The page is a past Event's: PastEventBanner at the top, and
+   * "(Past Event)" after the <title>.
+   */
+  pastEvent?: boolean;
   /** Canonical path when it differs from the page's own (e.g. search). */
   canonicalPath?: string;
   /** Set on an article page (a blog Post): switches `og:type` to article. */
@@ -39,6 +44,7 @@ const {
   description = DEFAULT_DESCRIPTION,
   displayNav = true,
   displayAlert = true,
+  pastEvent = false,
   ogImage = "/images/2026/share/social-sharing-general.png",
   title = DEFAULT_TITLE,
   article,
@@ -126,7 +132,7 @@ if (import.meta.env.NETLIFY) {
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <title>{title}</title>
+    <title>{pastEvent ? `${title} (Past Event)` : title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <slot name="head" />
@@ -193,7 +199,11 @@ if (import.meta.env.NETLIFY) {
       "md:grid md:min-h-screen md:grid-cols-[100%] md:grid-rows-[auto_1fr_auto]",
     ]}
   >
-    <SiteHeader displayNav={displayNav} displayAlert={displayAlert} />
+    <SiteHeader
+      displayNav={displayNav}
+      displayAlert={displayAlert}
+      pastEvent={pastEvent}
+    />
 
     <main class="text-lg font-extralight">
       <slot />

@@ -1,15 +1,23 @@
 ---
+import PastEventBanner from "@components/PastEventBanner.astro";
 import { FEATURED_EVENT, PRICE_INCREASE_AT } from "@shared/site-defaults";
 
 interface Props {
   displayNav?: boolean;
   displayAlert?: boolean;
+  /** Show PastEventBanner at the very top: the page is a past Event's. */
+  pastEvent?: boolean;
 }
 
-const { displayNav = true, displayAlert = true } = Astro.props;
+const {
+  displayNav = true,
+  displayAlert = true,
+  pastEvent = false,
+} = Astro.props;
 ---
 
 <header class="cjs-site-header font-extralight">
+  {pastEvent && <PastEventBanner />}
   {
     /* Alert banner: a countdown to the next ticket price increase. It's
        hidden in the HTML; the script right after it fills in the days left
