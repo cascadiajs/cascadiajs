@@ -7,7 +7,11 @@ import MarkdownContent from "@components/MarkdownContent.astro";
 import SponsorsGrid from "@components/SponsorsGrid.astro";
 import CtaButton from "@components/CtaButton.astro";
 import Testimonials from "@components/Testimonials.astro";
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@shared/site-defaults";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  isPastEvent,
+} from "@shared/site-defaults";
 
 /**
  * Year-scoped markdown pages (src/content/markdown/<year>/*.md) render through this page.
@@ -64,9 +68,12 @@ const metaDescription = isSponsorBrochure
           <section id="sponsors" class="box-content p-8 text-center">
             <h1 class="mt-0 mb-8 text-5xl">Our Sponsors</h1>
             <SponsorsGrid year={year} tiered={true} />
-            <CtaButton href={sponsorPagePath(year)}>
-              Sponsor Our Event
-            </CtaButton>
+            {/* Only while the Event is ahead: a past Event takes no sponsors. */}
+            {!isPastEvent(year) && (
+              <CtaButton href={sponsorPagePath(year)}>
+                Sponsor Our Event
+              </CtaButton>
+            )}
           </section>
         )
       }
