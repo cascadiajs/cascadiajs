@@ -10,6 +10,7 @@ import MarkdownContent from "@components/MarkdownContent.astro";
 import CtaButton from "@components/CtaButton.astro";
 import SponsorsGrid from "@components/SponsorsGrid.astro";
 import Testimonials from "@components/Testimonials.astro";
+import { isPastEvent } from "@shared/site-defaults";
 
 export async function getStaticPaths() {
   const sponsors = await getCollection("sponsors");
@@ -93,7 +94,14 @@ const sponsorImages = import.meta.glob<{ default: ImageMetadata }>(
       <section id="sponsors" class="box-content p-8 text-center">
         <h1 class="mt-0 mb-8 text-5xl">Our Sponsors</h1>
         <SponsorsGrid year={year} tiered={true} />
-        <CtaButton href={sponsorPagePath(year)}>Sponsor Our Event</CtaButton>
+        {/* Only while the Event is ahead: a past Event takes no sponsors. */}
+        {
+          !isPastEvent(year) && (
+            <CtaButton href={sponsorPagePath(year)}>
+              Sponsor Our Event
+            </CtaButton>
+          )
+        }
       </section>
       <Testimonials />
     </Fragment>

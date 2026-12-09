@@ -77,6 +77,35 @@ export function describeFrozenSnapshot({
       await expect(banner.getByRole("link")).toHaveAttribute("href", "/");
     });
 
+    test("its Speaker cards keep their hover overlay but aren't links", async ({
+      page,
+    }) => {
+      await page.setViewportSize(DESKTOP);
+      await page.goto(`/${year}`);
+      const cards = page.locator("talks-item .talk-item");
+      expect(await cards.count()).toBeGreaterThan(0);
+      await expect(page.locator("talks-item a")).toHaveCount(0);
+      const overlay = cards.first().locator(".overlay");
+      await expect(overlay).toHaveCSS("opacity", "0");
+      await cards.first().locator(".speaker").hover();
+      await expect(overlay).toHaveCSS("opacity", "1");
+    });
+
+    test("its nav shows only the logo, linked to the Event root", async ({
+      page,
+    }) => {
+      await page.goto(`/${year}`);
+      const links = page.locator("nav.secondary a");
+      await expect(links).toHaveCount(1);
+      await expect(links).toHaveAttribute("href", `/${year}`);
+      await expect(links.getByRole("img")).toBeVisible();
+    });
+
+    test("it has no tickets or sponsor button", async ({ page }) => {
+      await page.goto(`/${year}`);
+      await expect(page.locator(".cta")).toHaveCount(0);
+    });
+
     test("decodes as UTF-8", async ({ page }) => {
       await page.goto(`/${year}`);
       await expect(page.getByText(sampleText).first()).toBeVisible();

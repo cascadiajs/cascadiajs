@@ -2,7 +2,6 @@
 import EventLayout from "@layouts/EventLayout.astro";
 import SimplePage from "@layouts/SimplePage.astro";
 import SponsorsGrid from "@components/SponsorsGrid.astro";
-import CtaButton from "@components/CtaButton.astro";
 import Testimonials from "@components/Testimonials.astro";
 import Day from "@components/schedule/Day.astro";
 import DayHeader from "@components/schedule/DayHeader.astro";
@@ -329,7 +328,6 @@ const deployingAgentsWorkshop = await workshopTalk(
     >
       <h1 class="mt-0 mb-8 text-5xl">Our Sponsors</h1>
       <SponsorsGrid year="2026" tiered={true} />
-      <CtaButton href="/2026/sponsor">Sponsor Our Event</CtaButton>
     </section>
 
     <Testimonials slot="after-body" />

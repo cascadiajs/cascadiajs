@@ -84,6 +84,15 @@ describe("TalkCard", () => {
     ]);
   });
 
+  test("without an href the card isn't a link, and still shows the title", async () => {
+    const html = await render(TalkCard, {
+      props: { talk: talk({ slug: null }) },
+    });
+    expect(tags(html, "a")).toEqual([]);
+    expect(html).toContain('<div class="cjs-talk-card');
+    expect(text(html)).toContain("A Talk Title");
+  });
+
   test("shows the Speaker's name and company", async () => {
     const html = await render(TalkCard, {
       props: { talk: talk(), href: "/x" },

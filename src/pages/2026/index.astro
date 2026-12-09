@@ -1,17 +1,14 @@
 ---
 import EventLayout from "@layouts/EventLayout.astro";
-import CtaButton from "@components/CtaButton.astro";
 import SponsorsGrid from "@components/SponsorsGrid.astro";
 import Testimonials from "@components/Testimonials.astro";
 import VideoHero from "@components/VideoHero.astro";
-import ImageMosaic from "@components/ImageMosaic.astro";
 import PeopleGrid from "@components/PeopleGrid.astro";
 import TalkCard from "@components/TalkCard.astro";
 import PersonCard from "@components/PersonCard.astro";
-import TicketCard from "@components/TicketCard.astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import { getOrganizers, getTickets } from "@shared/data/events";
+import { getOrganizers } from "@shared/data/events";
 import type { Talk } from "@shared/data/types";
 import lockupImage from "@assets/events/2026/images/lockup-horizontal-webai-white.png";
 
@@ -19,20 +16,18 @@ const talks = (await getCollection("talks2026"))
   .sort((a, b) => a.data.order - b.data.order)
   .map((entry) => entry.data);
 const organizers = getOrganizers("2026");
-const tickets = getTickets("2026");
 
 const keynotes = talks.filter((t) => t.type === "keynote");
 const speakerTalks = talks.filter((t) =>
   ["main", "lightning", "workshop"].includes(t.type),
 );
 
-function talkHref(talk: Talk): string {
-  return talk.slug ? `/2026/talks/${talk.slug}` : "/2026";
+// A Talk without a page (no slug) gets a card that isn't a link.
+function talkHref(talk: Talk): string | undefined {
+  return talk.slug ? `/2026/talks/${talk.slug}` : undefined;
 }
 
 const headingClass = "mt-0 mb-8 text-5xl";
-const paragraphClass =
-  "text-sound-navy font-serif text-2xl leading-normal font-normal";
 ---
 
 <EventLayout year="2026" title="CascadiaJS 2026 | June 1 - 2 | Seattle, WA">
@@ -64,92 +59,14 @@ const paragraphClass =
       A Web + AI conference for the Pacific Northwest
     </h2>
     <p class="text-[clamp(18px,2vw,24px)] text-white md:w-1/2">
-      CascadiaJS is a community-driven conference for developers in the PNW and
-      beyond. You will hear from amazing speakers, connect with 500+ fellow
-      devs, and explore the latest in web and AI technologies with some of the
-      top companies in the industry.
+      At CascadiaJS 2026 we heard from amazing speakers, connected with 500+
+      fellow devs, and explored the latest in web and AI technologies with some
+      of the top companies in the industry.
     </p>
     <p class="w-1/2 font-serif text-[clamp(18px,2vw,24px)] leading-[1.125em]">
       June 1-2, 2026<br />Town Hall Seattle<br />Seattle, WA, USA
     </p>
-    <a
-      class="font-display border-cascade-blue bg-cascade-blue text-cedar-cream hover:border-sound-navy hover:bg-sound-navy leading-body my-4 inline-block border-4 px-4 py-2 text-2xl font-medium no-underline"
-    >
-      SOLD OUT <i class="fa-solid fa-tree"></i>
-    </a>
   </VideoHero>
-
-  <ImageMosaic
-    images={[
-      {
-        src: "/events/2026/images/feature-01.png",
-        alt: "Feature: Amazing Speakers",
-      },
-      {
-        src: "/events/2026/images/feature-02.png",
-        alt: "Feature: Cutting-Edge Content",
-      },
-      {
-        src: "/events/2026/images/feature-03.png",
-        alt: "Feature: Incredible Community",
-      },
-      {
-        src: "/events/2026/images/feature-04.png",
-        alt: "Feature: Beautiful Venue",
-      },
-    ]}
-  />
-
-  <section id="pitch" class="bg-mint p-16 text-center md:px-40">
-    <p class={paragraphClass}>
-      <strong>CascadiaJS</strong> is an annual reunion of <strong
-        >web developers</strong
-      > in the <strong>Pacific Northwest</strong> and beyond, where <strong
-        >friends</strong
-      > new and old meet to celebrate our unique community, share knowledge and explore
-      ideas on the cutting edge of the <strong>web, JavaScript and AI</strong>.
-    </p>
-    <p class={paragraphClass}>
-      We are a conference <strong>for devs by devs</strong>. You'll hear
-      technical talks from <strong>top engineers</strong>, get connected to
-      <strong>industry-leading companies</strong> and discuss what you've learned
-      during our hallway track with <strong>500+ other</strong> attendees.
-    </p>
-    <p class={paragraphClass}>
-      This is an event designed to help you <strong>level up</strong> your skills,
-      <strong>build your network</strong> and <strong>have fun</strong> for a few
-      days in the <strong>beautiful PNW</strong>.
-    </p>
-  </section>
-
-  <section id="networking" class="p-16 text-center md:px-40">
-    <h1 class="text-40">Networking Mixer</h1>
-    <p class={paragraphClass}>
-      We're hosting a Networking Mixer and Job Fair for all registered attendees
-      on June 1st from 6pm - 9pm.
-    </p>
-    <p class={paragraphClass}>
-      <strong>Network with fellow attendees</strong> and talk to <strong
-        >companies that are hiring</strong
-      >, including:
-    </p>
-    <p class={paragraphClass}>
-      Grow Therapy, Onebrief, RentSpree, Render, CopilotKit and more!
-    </p>
-    <p class={paragraphClass}>
-      Dinner and drinks are included for Premium ticket holders, and there will
-      be a cash bar available as well.
-    </p>
-  </section>
-
-  <section id="pricing" class="text-sound-navy p-8 text-center">
-    <h1 class={headingClass}>Pricing</h1>
-    <div
-      class="cjs-ticket-grid text-left md:mx-auto md:my-4 md:flex md:justify-center"
-    >
-      {tickets.map((ticket) => <TicketCard ticket={ticket} />)}
-    </div>
-  </section>
 
   <section id="speakers" class="p-8 text-center">
     <h1 class={headingClass}>Keynotes</h1>
@@ -175,7 +92,6 @@ const paragraphClass =
   <section id="sponsors" class="box-content p-8 text-center">
     <h1 class="mt-0 mb-8 text-5xl">Our Sponsors</h1>
     <SponsorsGrid year="2026" tiered={true} />
-    <CtaButton href="/2026">Sponsor Our Event</CtaButton>
   </section>
 
   <section id="testimonials" class="text-center">
