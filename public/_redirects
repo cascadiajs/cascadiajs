@@ -1,5 +1,7 @@
 /sitemap.xml /sitemap-index.xml 301
 /2026/media-kit /media-kit 301
+/2026-schedule /schedule 301
+/2026/attend /attend 301!
 /2027/cfp https://cfp.cascadiajs.com 302
 /2027 / 301
 /2027/sponsor /sponsor 301

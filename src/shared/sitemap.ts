@@ -16,6 +16,8 @@ const PAST_EVENT_SIGNUP_PAGES = [
   "meals",
   "scholarships",
   "next-steps",
+  // /2026/attend 301s to /attend (public/_redirects), so it isn't indexed.
+  "attend",
 ];
 
 /** Whether a page (its full URL) belongs in the sitemap. */

@@ -47,7 +47,11 @@ export function describeFrozenSnapshot({
     test("is served at the legacy URL with the legacy title", async ({
       page,
     }) => {
-      const response = await page.goto(`/${year}`);
+      // The status and <title> are in the HTML, so don't wait for the
+      // snapshot's many images to load: that wait timed out once in CI.
+      const response = await page.goto(`/${year}`, {
+        waitUntil: "domcontentloaded",
+      });
       expect(response?.status()).toBe(200);
       await expect(page).toHaveTitle(title);
     });
@@ -87,8 +91,12 @@ export function describeFrozenSnapshot({
       await expect(page.locator("talks-item a")).toHaveCount(0);
       const overlay = cards.first().locator(".overlay");
       await expect(overlay).toHaveCSS("opacity", "0");
-      await cards.first().locator(".speaker").hover();
-      await expect(overlay).toHaveCSS("opacity", "1");
+      // Hover again until it shows: images loading late can shift the card
+      // out from under the mouse when the whole suite runs at once.
+      await expect(async () => {
+        await cards.first().locator(".speaker").hover();
+        await expect(overlay).toHaveCSS("opacity", "1", { timeout: 1000 });
+      }).toPass();
     });
 
     test("its nav shows only the logo, linked to the Event root", async ({

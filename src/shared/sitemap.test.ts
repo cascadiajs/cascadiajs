@@ -24,6 +24,7 @@ describe("inSitemap", () => {
       `/${PAST}/cfp`,
       `/${PAST}/childcare/`,
       `/${PAST}/next-steps/attendees`,
+      `/${PAST}/attend`,
     ]) {
       expect(inSitemap(url(path)), path).toBe(false);
     }
