@@ -47,11 +47,17 @@ const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 const salePrice = (amount: number) => usd(Math.round(amount * (1 - DISCOUNT)));
 
 // Base packages, Diamond → Community. A discounted price shows struck
-// through with the sale price beside it; Community isn't discounted.
-const packages = [
+// through with the sale price beside it; Community isn't discounted. `left`
+// shows how many are still available, as a badge beside the Quantity.
+const packages: {
+  name: string;
+  price: number;
+  discounted: boolean;
+  left?: number;
+}[] = [
   { name: "Diamond", price: 43000, discounted: true },
   { name: "Platinum", price: 32000, discounted: true },
-  { name: "Gold", price: 21500, discounted: true },
+  { name: "Gold", price: 21500, discounted: true, left: 11 },
   { name: "Silver", price: 8600, discounted: true },
   { name: "Bronze", price: 5400, discounted: true },
   { name: "Community", price: 2700, discounted: false },
@@ -92,10 +98,17 @@ const features: [string, Value[]][] = [
   ["Discount on Additional Passes", ["50%", "50%", "50%", "25%", "25%", _]],
 ];
 
-const speakingAddOns = [
+// `left` shows how many are still available, as a badge on the card.
+const speakingAddOns: {
+  name: string;
+  price: number;
+  description: string;
+  left?: number;
+}[] = [
   {
     name: "Workshop",
     price: 7500,
+    left: 3,
     description:
       "Lead a hands-on session where developers build, experiment, or solve a technical problem with your team.",
   },
@@ -371,7 +384,7 @@ const cell = "py-2 pr-6 align-top";
                 <th scope="row" class={`${cell} font-normal`}>
                   {label}
                 </th>
-                {values.map((value) => (
+                {values.map((value, index) => (
                   <td class={cell}>
                     {value === true ? (
                       <i
@@ -382,6 +395,12 @@ const cell = "py-2 pr-6 align-top";
                     ) : (
                       value
                     )}
+                    {label === "Quantity" &&
+                      packages[index]?.left !== undefined && (
+                        <span class={`${badge} ml-2 whitespace-nowrap`}>
+                          {packages[index].left} left
+                        </span>
+                      )}
                   </td>
                 ))}
               </tr>
@@ -419,9 +438,13 @@ const cell = "py-2 pr-6 align-top";
     </p>
     <ul class="m-0 my-8 grid max-w-[760px] list-none gap-6 p-0 sm:grid-cols-2">
       {
-        speakingAddOns.map(({ name, price, description }) => (
+        speakingAddOns.map(({ name, price, description, left }) => (
           <li class="border-sound-navy/20 rounded-md border bg-white px-6 py-5">
-            <h3 class={subheading}>{name}</h3>
+            {/* The badge sits beside the name, outside the heading. */}
+            <div class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <h3 class={`${subheading} mb-0!`}>{name}</h3>
+              {left !== undefined && <span class={badge}>{left} left</span>}
+            </div>
             <p class="m-0 mb-3 text-lg">
               <s class="text-sound-navy/60">{usd(price)}</s>{" "}
               <strong class="font-serif text-2xl font-bold">

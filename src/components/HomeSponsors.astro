@@ -1,0 +1,98 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { getCollection } from "astro:content";
+import { FEATURED_EVENT } from "@shared/site-defaults";
+import { selectSponsors, tierBands, type Sponsor } from "@shared/sponsors";
+
+/**
+ * The home page's "2027 Sponsors" section: the Featured Event's Sponsors
+ * from sponsors.json (those with its Event Key in `events`), grouped by
+ * tier, Diamond to Community, each under its tier's name. Tiers with no
+ * Sponsors yet are left out, and so is the whole section until there's one.
+ * Logos are bigger for higher tiers and link to the Sponsor's website.
+ */
+type Tier = NonNullable<Sponsor["tier"]>;
+
+const sponsors = selectSponsors(
+  (await getCollection("sponsors")).map((entry) => entry.data),
+  { year: FEATURED_EVENT },
+);
+const bands = tierBands(sponsors).filter(({ tier }) => tier !== "media");
+
+const LABEL: Record<Tier, string> = {
+  diamond: "Diamond",
+  platinum: "Platinum",
+  gold: "Gold",
+  silver: "Silver",
+  bronze: "Bronze",
+  community: "Community",
+  media: "Media",
+};
+
+// Logo heights, phones then from 768px up.
+const HEIGHT: Record<Tier, string> = {
+  diamond: "h-20 md:h-28",
+  platinum: "h-16 md:h-24",
+  gold: "h-12 md:h-18",
+  silver: "h-10 md:h-14",
+  bronze: "h-8 md:h-11",
+  community: "h-7 md:h-9",
+  media: "h-7 md:h-9",
+};
+
+const sponsorImages = import.meta.glob<{ default: ImageMetadata }>(
+  "@assets/images/sponsors/*.{jpg,png,svg,jpeg}",
+  { eager: false, base: "/src/assets/images/sponsors" },
+);
+---
+
+{
+  bands.length > 0 && (
+    <section
+      id="sponsors"
+      class="text-sound-navy mx-auto box-content max-w-294 px-4 pt-16 font-normal"
+    >
+      <h2 class="mt-0 mb-8 font-serif text-5xl leading-[0.95] font-semibold md:mb-12 md:text-[72px]">
+        {FEATURED_EVENT} Sponsors
+      </h2>
+      <div class="flex flex-col gap-10">
+        {bands.map(({ tier, sponsors: tierSponsors }) => (
+          <div>
+            <h3 class="font-display m-0 mb-5 text-lg leading-none font-light lg:text-2xl">
+              {LABEL[tier]}
+            </h3>
+            <ul class="m-0 flex list-none flex-wrap items-center gap-x-12 gap-y-6 p-0">
+              {tierSponsors.map((sponsor) => {
+                const logo = (
+                  <Image
+                    src={sponsorImages[`./${sponsor.logo}`]()}
+                    alt={sponsor.name}
+                    layout="none"
+                    class="block h-full w-auto"
+                  />
+                );
+                return (
+                  <li class={HEIGHT[tier]}>
+                    {sponsor.url ? (
+                      <a
+                        href={sponsor.url}
+                        target="_blank"
+                        rel="noopener"
+                        class="block h-full"
+                      >
+                        {logo}
+                      </a>
+                    ) : (
+                      logo
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
