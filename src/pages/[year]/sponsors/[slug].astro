@@ -10,20 +10,25 @@ import MarkdownContent from "@components/MarkdownContent.astro";
 import CtaButton from "@components/CtaButton.astro";
 import SponsorsGrid from "@components/SponsorsGrid.astro";
 import Testimonials from "@components/Testimonials.astro";
-import { isPastEvent } from "@shared/site-defaults";
+import { FEATURED_EVENT, isPastEvent } from "@shared/site-defaults";
 
 export async function getStaticPaths() {
   const sponsors = await getCollection("sponsors");
   return sponsors
     .filter((sponsor) => sponsor.data.description)
     .map((sponsor) => {
-      return sponsor.data.events
-        .map(findEventWithPages)
-        .filter((event) => event !== undefined)
-        .map(({ year }) => ({
-          params: { year, slug: sponsor.data.id },
-          props: { sponsor: sponsor.data, year },
-        }));
+      return (
+        sponsor.data.events
+          .map(findEventWithPages)
+          .filter((event) => event !== undefined)
+          // No Sponsor pages for the Featured Event for now: its pages live at
+          // the site root, with no /<year> URLs, and nothing links to them.
+          .filter(({ year }) => year !== FEATURED_EVENT)
+          .map(({ year }) => ({
+            params: { year, slug: sponsor.data.id },
+            props: { sponsor: sponsor.data, year },
+          }))
+      );
     })
     .flat();
 }
