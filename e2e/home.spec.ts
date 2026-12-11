@@ -1104,6 +1104,25 @@ test.describe("the schedule page", () => {
     await expect(page.locator(".cjs-past-event-banner")).toHaveCount(0);
     await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
   });
+
+  test("outlines each day, with the section bar linking to them", async ({
+    page,
+  }) => {
+    await page.goto("/schedule");
+    const days = page.locator(".cjs-schedule-day");
+    await expect(days.getByRole("heading", { level: 2 })).toHaveText([
+      "Sunday, June 6",
+      "Monday, June 7",
+      "Tuesday, June 8",
+    ]);
+    for (const id of await days.evaluateAll((sections) =>
+      sections.map((section) => section.id),
+    )) {
+      await expect(page.locator(`a[href="#${id}"]`).first()).toBeAttached();
+    }
+    await expect(days.first()).toContainText("5:30pm – 8:30pm");
+    await expect(days.nth(1)).toContainText("Finneran Ballroom 3");
+  });
 });
 
 /**

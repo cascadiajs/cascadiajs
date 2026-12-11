@@ -2,11 +2,157 @@
 import InteriorLayout from "@layouts/InteriorLayout.astro";
 
 // The Featured Event's schedule, on the interior page template
-// (InteriorLayout). A placeholder until the schedule is set; the 2026
-// schedule is at /2026/schedule.
+// (InteriorLayout): a high-level outline of each day, modelled on the 2026
+// schedule (/2026/schedule). Talk times, the speaker lineup and meal times
+// aren't set yet, so conference-day items give the part of the day instead
+// of a time. Add times (and Talks) here as they're confirmed.
+
+interface Item {
+  /** A time, or the part of the day until the time is set. */
+  when: string;
+  title: string;
+  /** The room or place. Leave out where it isn't known yet. */
+  where?: string;
+  body?: string;
+  /** A page with more about the item. */
+  href?: string;
+}
+
+interface Day {
+  id: string;
+  /** The section bar's label, and the line under the h2. */
+  name: string;
+  /** The h2. */
+  date: string;
+  /** The venue for the whole day, shown under the date. */
+  venue?: string;
+  items: Item[];
+}
+
+const CONVENTION_CENTER = "Seattle Convention Center, Summit Building, Level 5";
+
+const days: Day[] = [
+  {
+    id: "welcome-reception",
+    name: "Welcome Reception",
+    date: "Sunday, June 6",
+    items: [
+      {
+        when: "11:30am",
+        title: "Vancouver Hacker Train departs",
+        where: "Vancouver Pacific Central Station",
+        href: "/travel#getting-here",
+      },
+      {
+        when: "2:10pm",
+        title: "Portland Hacker Train departs",
+        where: "Portland Union Station",
+        href: "/travel#getting-here",
+      },
+      {
+        when: "5:30pm – 8:30pm",
+        title: "Welcome Reception",
+        where: "Location TBD",
+      },
+    ],
+  },
+  {
+    id: "day-one",
+    name: "Conference Day One",
+    date: "Monday, June 7",
+    venue: CONVENTION_CENTER,
+    items: [
+      { when: "Morning", title: "Doors Open and Registration" },
+      {
+        when: "All day",
+        title: "Talks",
+        where: "Finneran Ballroom 3",
+        body: "Keynotes and talks on the main stage. Speaker lineup coming soon.",
+      },
+      { when: "All day", title: "Hallway Track", where: "Ballroom 3 Lobby" },
+      { when: "All day", title: "Workshops", where: "Signature Room" },
+      { when: "Midday", title: "Lunch", where: "Signature Room" },
+      {
+        when: "Evening",
+        title: "Dinner and Party",
+        where: "Signature Room and Lobby",
+      },
+    ],
+  },
+  {
+    id: "day-two",
+    name: "Conference Day Two",
+    date: "Tuesday, June 8",
+    venue: CONVENTION_CENTER,
+    items: [
+      { when: "Morning", title: "Doors Open" },
+      {
+        when: "All day",
+        title: "Talks",
+        where: "Finneran Ballroom 3",
+        body: "Talks on the main stage. Speaker lineup coming soon.",
+      },
+      { when: "All day", title: "Hallway Track", where: "Ballroom 3 Lobby" },
+      { when: "All day", title: "Workshops", where: "Signature Room" },
+      { when: "Midday", title: "Lunch", where: "Signature Room" },
+      { when: "Evening", title: "Karaoke After-party", where: "Location TBD" },
+    ],
+  },
+];
+
+const sections = days.map(({ id, name }) => ({ label: name, href: `#${id}` }));
+
+// /about's and /travel's sizes.
+const heading =
+  "m-0 font-serif text-5xl leading-[0.95] font-semibold text-sound-navy";
 const body = "m-0 max-w-[700px] text-lg leading-[1.5]";
+const link = "text-sound-navy underline";
 ---
 
-<InteriorLayout title="Schedule">
-  <p class={body}>Schedule coming soon.</p>
+<InteriorLayout title="Schedule" sections={sections}>
+  <p class={`${body} mb-16`}>
+    Here's the shape of CascadiaJS 2027. Talk times, the speaker lineup and meal
+    times are coming soon.
+  </p>
+
+  {
+    days.map(({ id, name, date, venue, items }, index) => (
+      <section
+        id={id}
+        class:list={["cjs-schedule-day scroll-mt-8", { "mt-16": index > 0 }]}
+      >
+        <h2 class={heading}>{date}</h2>
+        <p class="font-display m-0 mt-3 text-2xl leading-none font-light">
+          {name}
+        </p>
+        {venue && <p class={`${body} text-sound-navy/70 mt-2`}>{venue}</p>}
+        {/* One row per item: the time in its own column from 640px up,
+             above the title on phones. */}
+        <ol class="m-0 mt-6 max-w-[760px] list-none p-0">
+          {items.map(({ when, title, where, body: text, href }) => (
+            <li class="border-sound-navy/10 grid gap-1 border-t py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+              <p class="font-display m-0 text-lg leading-[1.5] font-light">
+                {when}
+              </p>
+              <div>
+                <h3 class="m-0 font-serif text-2xl leading-tight font-semibold">
+                  {href ? (
+                    <a href={href} class={link}>
+                      {title}
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </h3>
+                {where && (
+                  <p class="text-sound-navy/70 m-0 mt-1 text-base">{where}</p>
+                )}
+                {text && <p class={`${body} mt-2`}>{text}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
 </InteriorLayout>
