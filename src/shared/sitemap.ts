@@ -18,11 +18,21 @@ const PAST_EVENT_SIGNUP_PAGES = [
   "next-steps",
 ];
 
+/**
+ * Pages that are still built but forced to 301 elsewhere in
+ * `public/_redirects` (a `301!` rule), so search engines never see them.
+ */
+export const REDIRECTED_PAGES = ["/2026/attend", "/2026/schedule"];
+
 /** Whether a page (its full URL) belongs in the sitemap. */
 export function inSitemap(url: string): boolean {
   const path = new URL(url).pathname.replace(/\/$/, "");
   // /blog/search is on-demand and never indexed through the sitemap.
-  if (path.startsWith("/admin") || path === "/blog/search") {
+  if (
+    path.startsWith("/admin") ||
+    path === "/blog/search" ||
+    REDIRECTED_PAGES.includes(path)
+  ) {
     return false;
   }
   const [, year, page] = path.match(/^\/(\d{4})\/([^/]+)/) ?? [];

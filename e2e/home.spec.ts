@@ -52,7 +52,7 @@ test.describe("the home page", () => {
     );
   });
 
-  test("Attend links to the Attend page; the order is Speakers, CFP, Attend, About, Sponsor", async ({
+  test("Schedule and Attend link to their pages; the order is Speakers, CFP, Schedule, Attend, About, Sponsor", async ({
     page,
   }) => {
     await page.goto("/");
@@ -61,9 +61,14 @@ test.describe("the home page", () => {
       "href",
       "/attend",
     );
+    await expect(nav.getByRole("link", { name: "Schedule" })).toHaveAttribute(
+      "href",
+      "/schedule",
+    );
     await expect(nav.getByRole("listitem")).toHaveText([
       "Speakers",
       "CFP",
+      "Schedule",
       "Attend",
       "About",
       "Sponsor",
@@ -105,9 +110,7 @@ test.describe("the home page", () => {
   test("leaves out the items hidden for now", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
-    for (const label of ["Trainings", "Schedule"]) {
-      await expect(nav.getByText(label, { exact: true })).toHaveCount(0);
-    }
+    await expect(nav.getByText("Trainings", { exact: true })).toHaveCount(0);
     for (const label of ["CFP", "Sponsor", "Tickets"]) {
       await expect(nav.getByRole("link", { name: label })).toBeVisible();
     }

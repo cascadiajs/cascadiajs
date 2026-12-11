@@ -1,15 +1,19 @@
 import { describe, expect, test } from "vitest";
-import { inSitemap } from "./sitemap";
+import { readFileSync } from "node:fs";
+import { inSitemap, REDIRECTED_PAGES } from "./sitemap";
 import { FEATURED_EVENT } from "./site-defaults";
 
 const PAST = String(Number(FEATURED_EVENT) - 1);
+// The most recent past Event's schedule redirects to the Featured Event's, so
+// an older one stands in for a past schedule.
+const OLDER = String(Number(FEATURED_EVENT) - 2);
 const url = (path: string) => `https://cascadiajs.com${path}`;
 
 describe("inSitemap", () => {
   test("keeps a past Event's archive", () => {
     for (const path of [
       `/${PAST}`,
-      `/${PAST}/schedule`,
+      `/${OLDER}/schedule`,
       `/${PAST}/talks/a-talk`,
       `/${PAST}/sponsors/a-sponsor`,
     ]) {
@@ -33,6 +37,17 @@ describe("inSitemap", () => {
     expect(inSitemap(url(`/${FEATURED_EVENT}/buy-tickets`))).toBe(true);
     expect(inSitemap(url("/buy-tickets"))).toBe(true);
     expect(inSitemap(url("/next-steps/attendees"))).toBe(true);
+  });
+
+  test("leaves out the pages forced to redirect, and lists every one", () => {
+    const forced = readFileSync("public/_redirects", "utf8")
+      .split("\n")
+      .filter((line) => /\s301!$/.test(line))
+      .map((line) => line.split(/\s+/)[0]);
+    expect(REDIRECTED_PAGES.toSorted()).toEqual(forced.toSorted());
+    for (const path of REDIRECTED_PAGES) {
+      expect(inSitemap(url(path)), path).toBe(false);
+    }
   });
 
   test("leaves out /admin and /blog/search", () => {
