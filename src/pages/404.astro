@@ -1,25 +1,80 @@
 ---
-import EventLayout from "@layouts/EventLayout.astro";
-import { FEATURED_EVENT } from "@shared/site-defaults";
+import InteriorLayout from "@layouts/InteriorLayout.astro";
 ---
 
-<!-- The Featured Event's nav, as on `/tos`. -->
-<EventLayout
-  year={FEATURED_EVENT}
-  title="404"
-  description="404"
-  displayAlert={false}
->
-  <main>
-    <h1 class="sr-only">404</h1>
-    <p class="sr-only">Page not found</p>
-    <div class="flex items-center justify-center">
-      <video autoplay muted loop width="100%">
-        <source
-          type="video/mp4"
-          src="https://media.giphy.com/media/jkZtSdwKOx05BOlapR/source.mp4?cid=ecf05e474kgt0ax6stge6re5otcyqmhf7p7bx1ncirx3lp2q&rid=source.mp4&ct=g"
-        />
-      </video>
-    </div>
-  </main>
-</EventLayout>
+{
+  /*
+    The 404 page, on the 2027 interior template: the sticky green nav, the
+    "Page not found" heading, then a looping video. The video is decoration
+    (the heading says what happened), so screen readers skip it. It's
+    hidden until the script shows and starts it, so visitors who prefer
+    reduced motion or have JavaScript off never get it, and the button
+    pauses and plays it: moving content that runs longer than five seconds
+    needs a way to stop it (WCAG 2.2.2), as in HomeHeroVideo.
+  */
+}
+<InteriorLayout title="Page not found" displayAlert={false}>
+  <div class="cjs-not-found-video relative" hidden>
+    <video class="block w-full" muted loop playsinline aria-hidden="true">
+      <source
+        type="video/mp4"
+        src="https://media.giphy.com/media/jkZtSdwKOx05BOlapR/source.mp4?cid=ecf05e474kgt0ax6stge6re5otcyqmhf7p7bx1ncirx3lp2q&rid=source.mp4&ct=g"
+      />
+    </video>
+    <button
+      type="button"
+      data-not-found-toggle
+      aria-label="Pause video"
+      class="bg-sound-navy/60 hover:bg-sound-navy/80 focus-visible:outline-mist absolute right-4 bottom-4 flex size-11 cursor-pointer items-center justify-center rounded-full border-0 p-0 text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path data-icon="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
+        <path data-icon="play" d="M7 4l13 8-13 8z" class="hidden"></path>
+      </svg>
+    </button>
+  </div>
+</InteriorLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".cjs-not-found-video");
+  const video = root?.querySelector("video");
+  const button = root?.querySelector<HTMLButtonElement>(
+    "[data-not-found-toggle]",
+  );
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (root && video && button && !reduceMotion.matches) {
+    const pauseIcon = button.querySelector("[data-icon=pause]")!;
+    const playIcon = button.querySelector("[data-icon=play]")!;
+
+    const showState = () => {
+      const playing = !video.paused;
+      button.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+      pauseIcon.classList.toggle("hidden", !playing);
+      playIcon.classList.toggle("hidden", playing);
+    };
+    video.addEventListener("play", showState);
+    video.addEventListener("pause", showState);
+
+    const play = () => video.play().catch(() => {});
+    button.addEventListener("click", () =>
+      video.paused ? play() : video.pause(),
+    );
+    // Asked for less motion after the page loaded: take the video away.
+    reduceMotion.addEventListener("change", () => {
+      if (reduceMotion.matches) {
+        video.pause();
+        root.hidden = true;
+      }
+    });
+
+    root.hidden = false;
+    play();
+    showState();
+  }
+</script>

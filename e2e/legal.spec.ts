@@ -28,7 +28,7 @@ for (const path of legalPaths) {
 
 /**
  * The legal pages and the Code of Conduct are on the 2027 interior
- * template: the sticky green nav and HomeFooter, with no section bar.
+ * template: the sticky green nav and SiteFooter, with no section bar.
  */
 for (const [path, title] of [
   ["/privacy", "Privacy Policy"],
@@ -41,7 +41,7 @@ for (const [path, title] of [
     await page.goto(path);
     await expect(page).toHaveTitle(new RegExp(`^${title} \\| CascadiaJS`));
     await expect(page.locator(".cjs-home-nav[data-sticky]")).toHaveCount(1);
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(page.locator(".cjs-event-nav")).toHaveCount(0);
     await expect(page.locator(".cjs-page-subnav")).toHaveCount(0);
     await expect(page.locator("h1")).toHaveCount(1);

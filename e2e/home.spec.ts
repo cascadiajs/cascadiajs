@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 /**
  * The 2027 landing page at `/` has its own chrome from the Figma mockup:
- * HomeNav instead of the Event nav, and HomeFooter instead of SiteFooter.
+ * HomeNav instead of the Event nav.
  */
 
 test.describe("the home page", () => {
@@ -24,16 +24,15 @@ test.describe("the home page", () => {
     await expect(page.locator(".cjs-event-nav")).toHaveCount(0);
   });
 
-  test("has HomeFooter, not SiteFooter", async ({ page }) => {
+  test("has SiteFooter", async ({ page }) => {
     await page.goto("/");
-    const footer = page.locator(".cjs-home-footer");
+    const footer = page.locator(".cjs-site-footer");
     await expect(
       footer.getByRole("heading", { name: "Stay in touch!" }),
     ).toBeVisible();
     await expect(
       footer.getByRole("link", { name: "Code of Conduct" }),
     ).toHaveAttribute("href", "/code-of-conduct");
-    await expect(page.locator(".cjs-site-footer")).toHaveCount(0);
   });
 
   test("has one h1, the tagline", async ({ page }) => {
@@ -559,7 +558,7 @@ test.describe("the tickets page", () => {
   }) => {
     await page.goto("/tickets");
     await expect(page.locator(".cjs-event-nav")).toHaveCount(0);
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: "View Ticket Prices" }),
     ).toBeVisible();
@@ -628,7 +627,7 @@ test.describe("the buy-tickets page", () => {
   }) => {
     await page.goto("/buy-tickets");
     await expect(page.locator(".cjs-event-nav")).toHaveCount(0);
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: "Tickets" }),
     ).toBeVisible();
@@ -766,7 +765,7 @@ test.describe("the attendee next steps page", () => {
     await page.goto("/next-steps/attendees");
     await expect(page).toHaveTitle(/^Next Steps \| CascadiaJS 2027/);
     await expect(page.locator(".cjs-event-nav")).toHaveCount(0);
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: "Next Steps" }),
     ).toBeVisible();
@@ -796,13 +795,29 @@ test.describe("the attendee next steps page", () => {
     }
   });
 
-  test("starts with Book Travel & Lodging, linking to /travel", async ({
+  test("starts with Refer a Friend, linking to the Luma event page", async ({
     page,
   }) => {
     await page.goto("/next-steps/attendees");
-    await expect(page.locator("main section h2").first()).toHaveText(
+    await expect(page.locator("main section h2")).toHaveText([
+      "Refer a Friend and Earn $50",
       "Book Travel & Lodging",
-    );
+      "Connect With Our Community",
+    ]);
+    await expect(
+      page
+        .getByRole("navigation", { name: "Next Steps sections" })
+        .getByRole("link", { name: "Refer a Friend and Earn $50" }),
+    ).toHaveAttribute("href", "#refer-a-friend");
+    await expect(
+      page
+        .locator("#refer-a-friend")
+        .getByRole("link", { name: "Luma event page" }),
+    ).toHaveAttribute("href", "https://luma.com/cascadiajs-2027");
+  });
+
+  test("has Book Travel & Lodging, linking to /travel", async ({ page }) => {
+    await page.goto("/next-steps/attendees");
     await expect(
       page
         .getByRole("navigation", { name: "Next Steps sections" })
@@ -828,7 +843,7 @@ test.describe("the sponsor brochure page", () => {
     await expect(page).toHaveTitle(/^Request Sponsor Brochure \| CascadiaJS/);
     await expect(page.locator(".cjs-event-nav")).toHaveCount(0);
     await expect(page.locator(".cjs-home-nav[data-sticky]")).toHaveCount(1);
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: "Request Sponsor Brochure" }),
     ).toBeVisible();
@@ -873,7 +888,7 @@ test.describe("the sponsorship brochure page", () => {
     page,
   }) => {
     await page.goto("/sponsorships");
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: "Sponsorships" }),
     ).toBeVisible();
@@ -961,14 +976,19 @@ test.describe("the about page", () => {
     page,
   }) => {
     await page.goto("/about");
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: "About" }),
     ).toBeVisible();
     const sectionBar = page.getByRole("navigation", {
       name: "About sections",
     });
-    for (const name of ["Organizers", "Past Events", "Contact"]) {
+    for (const name of [
+      "Organizers",
+      "Local Communities",
+      "Past Events",
+      "Contact",
+    ]) {
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
       await expect(sectionBar.getByRole("link", { name })).toBeVisible();
     }
@@ -985,6 +1005,8 @@ test.describe("the about page", () => {
     await expect(
       page.getByRole("link", { name: "CascadiaJS 2012" }),
     ).toHaveAttribute("href", "https://2012.cascadiajs.com");
+    await expect(page.locator("#local-communities h3")).toHaveCount(3);
+    await expect(page.locator("#local-communities li a")).toHaveCount(6);
   });
 
   test("doesn't scroll sideways at 375px", async ({ page }) => {
@@ -1003,7 +1025,7 @@ test.describe("the travel page", () => {
     page,
   }) => {
     await page.goto("/travel");
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: "Travel" }),
     ).toBeVisible();
@@ -1047,7 +1069,7 @@ test.describe("the attend page", () => {
     page,
   }) => {
     await page.goto("/attend");
-    await expect(page.locator(".cjs-home-footer")).toHaveCount(1);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: "Attend" }),
     ).toBeVisible();
@@ -1073,6 +1095,17 @@ test.describe("the attend page", () => {
   });
 });
 
+/** /schedule, on the interior page template. */
+test.describe("the schedule page", () => {
+  test("has the interior chrome, not the Event nav", async ({ page }) => {
+    await page.goto("/schedule");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator(".cjs-event-nav")).toHaveCount(0);
+    await expect(page.locator(".cjs-past-event-banner")).toHaveCount(0);
+    await expect(page.locator(".cjs-site-footer")).toHaveCount(1);
+  });
+});
+
 /**
  * The 2027 pages are mist behind everything, so a short one has no band of
  * the older pages' cream between its content and the footer.
@@ -1081,7 +1114,14 @@ test.describe("the page background", () => {
   const bodyBackground = (page: Page) =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-  for (const path of ["/", "/tickets", "/about", "/travel", "/attend"]) {
+  for (const path of [
+    "/",
+    "/tickets",
+    "/about",
+    "/travel",
+    "/attend",
+    "/schedule",
+  ]) {
     test(`${path} is mist`, async ({ page }) => {
       await page.goto(path);
       expect(await bodyBackground(page)).toBe("rgb(245, 250, 248)");

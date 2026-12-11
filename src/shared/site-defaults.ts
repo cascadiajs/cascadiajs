@@ -14,12 +14,34 @@ export const DEFAULT_DESCRIPTION =
 /** Event Key of the Featured Event (see GLOSSARY.md). */
 export const FEATURED_EVENT = "2027" as const;
 
+/** Whether an Event (by Event Key) came before the Featured Event. */
+export function isPastEvent(year: string): boolean {
+  return Number(year) < Number(FEATURED_EVENT);
+}
+
 /**
  * When Blind Bird ends and ticket prices go up: midnight Pacific at the end
  * of Nov 22, 2026 (the date /buy-tickets gives). The alert banner counts
  * down to it and disappears once it passes.
  */
 export const PRICE_INCREASE_AT = "2026-11-23T00:00:00-08:00";
+
+/**
+ * The Kit uid of /tickets' "View 2027 Tickets" form. People who've submitted
+ * it skip /tickets, and never see the Sasquatch flyout.
+ */
+export const TICKETS_FORM_UID = "44b5c8e9d5";
+
+/**
+ * The Kit uid of the footer's "Stay in touch!" newsletter form (SiteFooter).
+ * People who've submitted it never see the Sasquatch flyout.
+ */
+export const NEWSLETTER_FORM_UID = "635889aa26";
+
+/**
+ * The Kit uid of the Sasquatch flyout's form (the $50-off coupon signup).
+ */
+export const SASQUATCH_FORM_UID = "9341cfb9de";
 
 /**
  * Legacy analytics IDs, kept so reporting carries on across the migration.

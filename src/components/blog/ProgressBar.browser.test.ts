@@ -2,7 +2,6 @@ import { afterEach, describe, expect, test } from "vitest";
 import { commands, page } from "vitest/browser";
 import "../../styles/global.css";
 import "./progress-bar.css";
-import "./share-bar.css";
 import { mountAstro, unmountAll } from "@shared/test/mount-astro";
 
 const PROGRESS_BAR = "src/components/blog/ProgressBar.astro";

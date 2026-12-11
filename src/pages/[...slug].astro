@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import MarkdownLayout from "@layouts/MarkdownLayout.astro";
+import InteriorLayout from "@layouts/InteriorLayout.astro";
+import InteriorMarkdown from "@components/InteriorMarkdown.astro";
 
 export async function getStaticPaths() {
   // Markdown entries that a page of their own renders instead. (Astro runs
@@ -21,15 +23,30 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<MarkdownLayout
-  title={entry.data.title}
-  description={entry.data.description}
-  width={entry.data.width}
-  showSponsors={entry.data.showSponsors}
-  showTestimonials={entry.data.showTestimonials}
-  ogImage={entry.data.ogImage}
-  displayAlert={entry.data.displayAlert}
-  featuredEventNav={entry.data.featuredEventNav}
->
-  <Content />
-</MarkdownLayout>
+{
+  entry.data.interior ? (
+    <InteriorLayout
+      title={entry.data.title}
+      description={entry.data.description}
+      ogImage={entry.data.ogImage}
+      displayAlert={entry.data.displayAlert}
+    >
+      <InteriorMarkdown>
+        <Content />
+      </InteriorMarkdown>
+    </InteriorLayout>
+  ) : (
+    <MarkdownLayout
+      title={entry.data.title}
+      description={entry.data.description}
+      width={entry.data.width}
+      showSponsors={entry.data.showSponsors}
+      showTestimonials={entry.data.showTestimonials}
+      ogImage={entry.data.ogImage}
+      displayAlert={entry.data.displayAlert}
+      featuredEventNav={entry.data.featuredEventNav}
+    >
+      <Content />
+    </MarkdownLayout>
+  )
+}

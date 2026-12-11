@@ -7,4 +7,3 @@
 /2027/tickets /tickets 301
 /2027/buy-tickets /buy-tickets 301
 /2027/schedule /schedule 301
-/2027/talks/* /talks/:splat 301

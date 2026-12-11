@@ -5,10 +5,12 @@ import type { Talk } from "@shared/data/types";
 
 interface Props {
   talk: Talk;
-  href: string;
+  /** The Talk's page. Without one, the card isn't a link. */
+  href?: string;
 }
 
 const { talk, href } = Astro.props;
+const Card = href ? "a" : "div";
 
 const imageKey = `.${talk.speaker.image}`;
 const imageModule = personImages[imageKey];
@@ -18,7 +20,7 @@ if (!imageModule) {
 const imageSrc = (await imageModule()).default;
 ---
 
-<a
+<Card
   href={href}
   class="cjs-talk-card group mr-2 mb-4 flex w-62.5 flex-col no-underline"
 >
@@ -36,7 +38,7 @@ const imageSrc = (await imageModule()).default;
       <div
         class="font-display text-28 m-4 text-left leading-[1.125em] font-light text-white"
       >
-        {talk.slug ? talk.title : "Talk Info Coming Soon"}
+        {talk.title}
       </div>
     </div>
   </div>
@@ -52,4 +54,4 @@ const imageSrc = (await imageModule()).default;
       {talk.speaker.location}
     </div>
   </div>
-</a>
+</Card>

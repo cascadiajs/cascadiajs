@@ -1,0 +1,56 @@
+---
+import "../styles/frozen-snapshot.css";
+import SiteFooter from "@components/SiteFooter.astro";
+import PastEventBanner from "@components/PastEventBanner.astro";
+import { splitSnapshot } from "@shared/frozen-snapshot";
+
+/**
+ * A Frozen Snapshot page (ADR-0008): the captured legacy HTML as it was,
+ * except that its legacy footer is swapped for the site's SiteFooter, so
+ * every page ends with the same footer, and, with `pastEvent`, it starts with
+ * PastEventBanner.
+ */
+interface Props {
+  /** The page's captured HTML (`_snapshot.html`, imported `?raw`). */
+  html: string;
+  /** Show PastEventBanner above the capture, and "(Past Event)" after its <title>. */
+  pastEvent?: boolean;
+}
+
+const { html, pastEvent = false } = Astro.props;
+const parts = splitSnapshot(html);
+const head = pastEvent
+  ? parts.head.replace(/<\/title>/, " (Past Event)</title>")
+  : parts.head;
+const { body } = parts;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Fragment set:html={head} />
+  </head>
+  <body>
+    {pastEvent && <PastEventBanner />}
+    <Fragment set:html={body} />
+    <SiteFooter />
+  </body>
+</html>
+
+<style is:global>
+  /* The capture's own stylesheets are unlayered, so they beat SiteFooter's
+     Tailwind utilities (its `h2`, `a` and `ul > li` rules). Roll the footer
+     and PastEventBanner back to the layered styles. Kit's form and the Font Awesome icons are
+     left out: their own stylesheets are unlayered too. */
+  footer.cjs-site-footer.cjs-site-footer,
+  footer.cjs-site-footer.cjs-site-footer *:not(.cjs-kit-signup *, .fa-brands),
+  .cjs-past-event-banner.cjs-past-event-banner,
+  .cjs-past-event-banner.cjs-past-event-banner * {
+    all: revert-layer;
+  }
+  /* What the footer inherits from global.css's body elsewhere. */
+  footer.cjs-site-footer.cjs-site-footer.cjs-site-footer {
+    font-size: 18px;
+    line-height: 1.125em;
+  }
+</style>

@@ -34,9 +34,13 @@ const markdown = defineCollection({
     showTestimonials: z.boolean().default(true),
     /** Show the site-wide alert banner above the header. */
     displayAlert: z.boolean().default(true),
-    /** Root-level pages only: show the Featured Event's nav (as on `/schedule`)
+    /** Root-level pages only: show the Featured Event's nav (as on `/welcome`)
         instead of the SiteHeader nav. */
     featuredEventNav: z.boolean().default(false),
+    /** Root-level pages only: render on the 2027 interior template
+        (InteriorLayout) instead of MarkdownLayout. The width, sponsor,
+        testimonial and nav options don't apply. */
+    interior: z.boolean().default(false),
     published: z.boolean().default(true),
   }),
 });

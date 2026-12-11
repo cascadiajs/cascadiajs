@@ -10,16 +10,8 @@ const config: EventConfig = {
   logo: "/events/2026/images/icon-dark-blue.png",
   ogImage: "/images/2026/share/social-sharing-general.png",
   ogDescription: DEFAULT_DESCRIPTION,
-  nav: [
-    { label: "Networking", href: "/2026#networking" },
-    { label: "Pricing", href: "/2026#pricing" },
-    { label: "Speakers", href: "/2026#speakers" },
-    { label: "Schedule", href: "/2026/schedule" },
-    { label: "Attend", href: "/2026/attend" },
-    { label: "Sponsor", href: "/2026/sponsor" },
-    { label: "Trainings", href: "/2026/trainings" },
-    { label: "Tickets", href: "/2026", isCta: true },
-  ],
+  // The Event is over: its nav shows only the logo.
+  nav: [],
   cta: { label: "SOLD OUT", href: "/2026" },
 };
 

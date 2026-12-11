@@ -1,0 +1,8 @@
+/* For Frozen Snapshot pages (FrozenSnapshotLayout): the site's theme and
+   Tailwind utilities for SiteFooter, without preflight or global.css's base
+   styles, which would restyle the captured page around it. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./theme.css";
+@source not "../../reference";

@@ -1,5 +1,6 @@
 ---
 import { getEventConfig } from "@shared/data/events";
+import { isPastEvent } from "@shared/site-defaults";
 import type { EventYear } from "@shared/data/types";
 import Layout from "./Layout.astro";
 import EventNav from "@components/EventNav.astro";
@@ -24,6 +25,7 @@ const config = getEventConfig(year);
   ogImage={ogImage ?? config.ogImage}
   displayNav={false}
   displayAlert={displayAlert}
+  pastEvent={isPastEvent(config.year)}
 >
   <slot name="head" slot="head" />
   <slot name="hero" />

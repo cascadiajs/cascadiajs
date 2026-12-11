@@ -17,8 +17,9 @@ Here are some other ways you can connect with us:
 
 ## SeattleJS
 
+- Follow [SeattleJS on Luma](https://luma.com/seattlejs)
 - Join the [SeattleJS Discord Community](https://discord.gg/DtmRZn3G4V)
-- Follow [@SeattleJS on Twitter](https://twitter.com/SeattleJS)
+- Follow [SeattleJS on Bluesky](https://bsky.app/profile/seattlejs.com)
 
 ## VanJS
 

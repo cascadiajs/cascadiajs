@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Pages of the Frozen Snapshots: exact legacy captures (ADR-0008), not
- * Layout-rendered. Sitewide checks of Layout's output exclude or relax them.
+ * Pages of the Frozen Snapshots: legacy captures (ADR-0008) with SiteFooter in
+ * place of their legacy footer, not Layout-rendered. Sitewide checks of
+ * Layout's output exclude or relax them.
  */
 export const FROZEN_SNAPSHOT_PAGES = ["2024.html", "2025.html"];
 
@@ -11,9 +12,11 @@ export const MOBILE = { width: 390, height: 844 };
 
 /**
  * Shared checks for a Frozen Snapshot page (ADR-0008): a legacy page captured
- * as its exact rendered HTML. The page is not rebuilt, so these assert only
- * what the capture must guarantee: it is served at its legacy URL, it decodes
- * as UTF-8, and every same-origin link and asset resolves inside this site.
+ * as its exact rendered HTML, with SiteFooter in place of its legacy footer.
+ * The page is not rebuilt, so these assert only what the capture must
+ * guarantee: it is served at its legacy URL, it ends with SiteFooter, it
+ * decodes as UTF-8, and every same-origin link and asset resolves inside
+ * this site.
  * Third-party requests are aborted so the suite never waits on them.
  */
 export function describeFrozenSnapshot({
@@ -21,6 +24,7 @@ export function describeFrozenSnapshot({
   title,
   sampleText,
   deadAssets = [],
+  pastEventBanner = false,
 }: {
   year: string;
   title: string;
@@ -28,6 +32,8 @@ export function describeFrozenSnapshot({
   sampleText: string;
   /** Same-origin assets that were already broken on the legacy page. */
   deadAssets?: string[];
+  /** Whether the page starts with PastEventBanner. */
+  pastEventBanner?: boolean;
 }) {
   test.describe(`${year} Frozen Snapshot`, () => {
     test.beforeEach(async ({ page, baseURL }) => {
@@ -44,6 +50,60 @@ export function describeFrozenSnapshot({
       const response = await page.goto(`/${year}`);
       expect(response?.status()).toBe(200);
       await expect(page).toHaveTitle(title);
+    });
+
+    test("ends with SiteFooter in place of the legacy footer", async ({
+      page,
+    }) => {
+      await page.goto(`/${year}`);
+      const footer = page.locator("footer");
+      await expect(footer).toHaveCount(1);
+      await expect(footer).toHaveClass(/cjs-site-footer/);
+      await expect(footer.locator('a[href="/privacy"]')).toBeVisible();
+      await expect(page.locator("main-footer footer")).toHaveCount(0);
+    });
+
+    test(`${pastEventBanner ? "starts with" : "has no"} PastEventBanner`, async ({
+      page,
+    }) => {
+      await page.goto(`/${year}`);
+      const banner = page.locator(".cjs-past-event-banner");
+      if (!pastEventBanner) {
+        await expect(banner).toHaveCount(0);
+        return;
+      }
+      await expect(banner).toBeVisible();
+      expect((await banner.boundingBox())!.y).toBe(0);
+      await expect(banner.getByRole("link")).toHaveAttribute("href", "/");
+    });
+
+    test("its Speaker cards keep their hover overlay but aren't links", async ({
+      page,
+    }) => {
+      await page.setViewportSize(DESKTOP);
+      await page.goto(`/${year}`);
+      const cards = page.locator("talks-item .talk-item");
+      expect(await cards.count()).toBeGreaterThan(0);
+      await expect(page.locator("talks-item a")).toHaveCount(0);
+      const overlay = cards.first().locator(".overlay");
+      await expect(overlay).toHaveCSS("opacity", "0");
+      await cards.first().locator(".speaker").hover();
+      await expect(overlay).toHaveCSS("opacity", "1");
+    });
+
+    test("its nav shows only the logo, linked to the Event root", async ({
+      page,
+    }) => {
+      await page.goto(`/${year}`);
+      const links = page.locator("nav.secondary a");
+      await expect(links).toHaveCount(1);
+      await expect(links).toHaveAttribute("href", `/${year}`);
+      await expect(links.getByRole("img")).toBeVisible();
+    });
+
+    test("it has no tickets or sponsor button", async ({ page }) => {
+      await page.goto(`/${year}`);
+      await expect(page.locator(".cta")).toHaveCount(0);
     });
 
     test("decodes as UTF-8", async ({ page }) => {
