@@ -867,7 +867,7 @@ test.describe("the sponsor brochure page", () => {
 
 /** /sponsorships, the sponsor brochure, on the /buy-tickets template. */
 test.describe("the sponsorship brochure page", () => {
-  test("shows how many Gold packages and Workshops are left", async ({
+  test("shows how many Gold packages, Workshops and Lightning Talks are left", async ({
     page,
   }) => {
     await page.goto("/sponsorships");
@@ -879,9 +879,9 @@ test.describe("the sponsorship brochure page", () => {
     await expect(addOns.filter({ hasText: "Workshop" }).first()).toContainText(
       "3 left",
     );
-    await expect(
-      addOns.filter({ hasText: "Lightning Talk" }),
-    ).not.toContainText("left");
+    await expect(addOns.filter({ hasText: "Lightning Talk" })).toContainText(
+      "3 left",
+    );
   });
 
   test("has the interior chrome, the offer card and its sections", async ({

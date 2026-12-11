@@ -73,6 +73,7 @@ const features: [string, Value[]][] = [
   ["Dedicated Main-stage Banner", [Y, _, _, _, _, _]],
   ["Main Stage 25-min Speaker Slot", ["Keynote", Y, _, _, _, _]],
   ["Live Stage Address", ["5 minutes", "2 minutes", "2 minutes", _, _, _]],
+  ["Opt-in Attendee List", [Y, Y, Y, _, _, _]],
   [
     "Custom Newsletter Message",
     ["Full list", "Full list", "Attendees", _, _, _],
@@ -115,6 +116,7 @@ const speakingAddOns: {
   {
     name: "Main Stage Lightning Talk",
     price: 3000,
+    left: 3,
     description:
       "Share a focused technical idea, demo, or lesson in a short, 10-minute presentation.",
   },
@@ -380,7 +382,9 @@ const cell = "py-2 pr-6 align-top";
         <tbody>
           {
             features.map(([label, values]) => (
-              <tr class={row}>
+              // Quantity ends the package header, so it gets the same solid
+              // rule as the top of the table.
+              <tr class={label === "Quantity" ? headRow : row}>
                 <th scope="row" class={`${cell} font-normal`}>
                   {label}
                 </th>
