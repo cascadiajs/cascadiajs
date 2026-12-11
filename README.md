@@ -349,7 +349,7 @@ Checklists for the common changes. Run `pnpm dev` and open the page in a browser
 1. If they're new, add an object to `src/shared/data/sponsors.json`: `id`, `name`, `logo` (filename), optional `tier`, `url`, `description` (Markdown), `video`. Existing sponsors only need the year added to `events`.
 2. Put the logo in `src/assets/images/sponsors/`.
 3. Set `events` to every Event Key they sponsored, oldest first (e.g. `["2025", "2026"]`).
-4. A `description` gives them a detail page at `/<year>/sponsors/<id>` for each year in `events` that has Event pages.
+4. A `description` gives them a detail page at `/<year>/sponsors/<id>` for each year in `events` that has Event pages, except the Featured Event, whose pages have no `/<year>` URLs (for now its Sponsors get no detail page).
 
 ### Add an Organizer, Ticket or Activity
 
