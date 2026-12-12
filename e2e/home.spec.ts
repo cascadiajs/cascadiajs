@@ -1039,8 +1039,13 @@ test.describe("the about page", () => {
     await expect(
       page.getByRole("link", { name: "CascadiaJS 2012" }),
     ).toHaveAttribute("href", "https://2012.cascadiajs.com");
-    await expect(page.locator("#local-communities h3")).toHaveCount(3);
-    await expect(page.locator("#local-communities li a")).toHaveCount(6);
+    await expect(page.locator("#local-communities h3")).toHaveText([
+      "SeattleJS",
+      "Seattle Code & Coffee",
+      "VanJS",
+      "ATProto PDX",
+    ]);
+    await expect(page.locator("#local-communities li a")).toHaveCount(8);
   });
 
   test("doesn't scroll sideways at 375px", async ({ page }) => {
