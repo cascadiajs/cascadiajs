@@ -1128,6 +1128,34 @@ test.describe("the schedule page", () => {
   });
 });
 
+/** /scholarships, on the interior page template. */
+test.describe("the scholarships page", () => {
+  test("has the section bar and sections, with the 2027 dates", async ({
+    page,
+  }) => {
+    await page.goto("/scholarships");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Opportunity Scholarships" }),
+    ).toBeVisible();
+    const sectionBar = page.getByRole("navigation", {
+      name: "Opportunity Scholarships sections",
+    });
+    for (const name of [
+      "Requirements",
+      "How It Works",
+      "Support the Program",
+    ]) {
+      await expect(sectionBar.getByRole("link", { name })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+    }
+    await expect(page.locator("#requirements")).toContainText("June 7 and 8");
+    await expect(page.getByRole("link", { name: "Donate" })).toHaveAttribute(
+      "href",
+      /^https:\/\/donate\.stripe\.com\//,
+    );
+  });
+});
+
 /**
  * The 2027 pages are mist behind everything, so a short one has no band of
  * the older pages' cream between its content and the footer.
@@ -1143,6 +1171,7 @@ test.describe("the page background", () => {
     "/travel",
     "/attend",
     "/schedule",
+    "/scholarships",
   ]) {
     test(`${path} is mist`, async ({ page }) => {
       await page.goto(path);
