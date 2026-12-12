@@ -1,0 +1,112 @@
+---
+import InteriorLayout from "@layouts/InteriorLayout.astro";
+import { Image } from "astro:assets";
+import Arrow from "@components/Arrow.astro";
+import familyPhoto from "@assets/images/cjs19-family-photo.jpg";
+
+// Stripe Payment Link for scholarship donations.
+const DONATE_URL = "https://donate.stripe.com/dRm0040sw98vd0q7Th00000";
+
+// The Opportunity Scholarship Program, on the interior page template
+// (InteriorLayout). Based on the 2026 page
+// (src/content/markdown/2026/scholarships.mdx), for the 2027 dates. The
+// application deadline and application link aren't set yet;
+// add them here when they are. Add each new section to `sections` too, so
+// the section bar links to it.
+const sections = [
+  { label: "Requirements", href: "#requirements" },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Support the Program", href: "#support" },
+];
+
+// The /attend page's sizes: 64px between sections, 16px from a heading to
+// its text, and a 700px text measure.
+const heading =
+  "m-0 mb-4 font-serif text-5xl leading-[0.95] font-semibold text-sound-navy";
+const body = "m-0 max-w-[700px] text-lg leading-[1.5]";
+const list = "m-0 mt-4 max-w-[700px] pl-6 text-lg leading-[1.5]";
+const link = "text-sound-navy underline";
+const arrowLink =
+  "text-sound-navy border-emerald-city-green hover:border-sound-navy mt-4 inline-block border-b-3 pb-[3px] text-xl leading-[27px] font-bold no-underline";
+---
+
+<InteriorLayout
+  title="Opportunity Scholarships"
+  sections={sections}
+  description="CascadiaJS Opportunity Scholarships help people in the Pacific Northwest attend when ticket cost would be a barrier."
+>
+  <Image
+    src={familyPhoto}
+    alt="A CascadiaJS family photo: hundreds of attendees gathered together"
+    widths={[700, 1400]}
+    sizes="(min-width: 768px) 700px, calc(100vw - 32px)"
+    class="mb-8 block h-auto w-full max-w-[700px] rounded-[5px]"
+  />
+  <p class={body}>
+    CascadiaJS exists to educate and grow the web and AI community in the
+    Pacific Northwest, and we're constantly seeking new ways to make it broader
+    and more inclusive. We're excited to work with our network and partners to
+    fund this year's Opportunity Scholarship Program. <strong
+      >We offer at least partial funding to every qualified applicant who
+      requests it so that ticket cost isn't a barrier to attend.</strong
+    >
+  </p>
+
+  <section id="requirements" class="mt-16 scroll-mt-8">
+    <h2 class={heading}>Requirements</h2>
+    <p class={body}>
+      The Opportunity Scholarship Program is open to anyone who:
+    </p>
+    <ol class={`${list} list-decimal`}>
+      <li>Lives in the Pacific Northwest, and</li>
+      <li>Is able to attend both days of the conference (June 7 and 8), and</li>
+      <li>
+        Meets <em>one</em> of the following:
+        <ol class="mt-1 list-[lower-alpha] pl-6">
+          <li>Is a member of an under-represented minority (URM) in tech</li>
+          <li>
+            Has financial constraints that make purchasing a ticket a blocker
+          </li>
+        </ol>
+      </li>
+    </ol>
+  </section>
+
+  <section id="how-it-works" class="mt-16 scroll-mt-8">
+    <h2 class={heading}>How It Works</h2>
+    <ol class={`${list} mt-0 list-decimal`}>
+      <li>Apply for a Scholarship.</li>
+      <li>You will be offered a Premium Ticket at a discounted rate.</li>
+      <li>
+        If you can't afford this ticket, you'll be considered for full financial
+        aid. Applicants that are selected for full financial aid will be offered
+        a Premium Ticket for $15. All other qualified applicants will be offered
+        a discounted General Admission ticket.
+      </li>
+    </ol>
+    <p class={`${body} mt-4!`}>
+      Why $15? A small fee helps reduce no-shows and ensures scholarship tickets
+      go to attendees who are able to participate, allowing us to offer more
+      scholarships to the community.
+    </p>
+    <p class={`${body} mt-4! font-bold`}>Applications open soon.</p>
+  </section>
+
+  <section id="support" class="mt-16 scroll-mt-8">
+    <h2 class={heading}>Support the Program</h2>
+    <p class={body}>
+      Our Opportunity Scholarship Program only exists because of the support and
+      generosity of our community. Here's how you can help:
+    </p>
+    <ul class={`${list} list-disc`}>
+      <li>
+        <a href={DONATE_URL} class={link}>Make a donation</a>. Any amount helps!
+      </li>
+      <li>
+        Spread the word by sharing this page with relevant people and
+        organizations.
+      </li>
+    </ul>
+    <a href={DONATE_URL} class={arrowLink}>Donate <Arrow /></a>
+  </section>
+</InteriorLayout>
