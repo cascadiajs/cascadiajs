@@ -396,7 +396,7 @@ Do these steps only after the 2027 pages are ready.
     The header, footer, Event nav logo and site-wide pages read that value.
 13. Swap the landing pages: move the old Featured Event's `src/pages/index.astro` back to `src/pages/<old year>/index.astro`, and move `src/pages/2027/index.astro` to `src/pages/index.astro`. Change the Event's own nav anchors in its config (`/2027#pricing`) to root anchors (`/#pricing`), and set the old Event's `nav` to `[]`, so its Event nav shows only the logo, as 2026's does. Its landing page drops what only mattered before the Event (tickets, pricing, the sales pitch) and its intro moves to the past tense.
 14. In `public/_redirects`, replace the old year's `/<old year> / 301` line with `/2027 / 301`.
-15. Update `DEFAULT_DESCRIPTION` in `src/shared/site-defaults.ts`.
+15. Update `DEFAULT_DESCRIPTION` in `src/shared/site-defaults.ts`. It's the meta, `og:` and `twitter:` description for every page without its own, the home page included, so keep it about 150–160 characters and saying what the Event is and who it's for; the home page hero's line under the h1 should say the same in other words.
 16. Run the whole e2e suite.
 
 ## Testing and CI
