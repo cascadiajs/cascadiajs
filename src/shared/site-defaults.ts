@@ -9,7 +9,7 @@
  */
 export const DEFAULT_TITLE = "CascadiaJS - a JS conf for the PacNW";
 export const DEFAULT_DESCRIPTION =
-  "CascadiaJS 2027 is coming up on June 7 - 8 in Seattle, WA!";
+  "CascadiaJS 2027 is the Web + AI conference for the Pacific Northwest. Join us June 7–8 at the Seattle Convention Center for talks, workshops and community.";
 
 /** Event Key of the Featured Event (see GLOSSARY.md). */
 export const FEATURED_EVENT = "2027" as const;
