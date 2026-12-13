@@ -1,6 +1,7 @@
 ---
 import InteriorLayout from "@layouts/InteriorLayout.astro";
 import Arrow from "@components/Arrow.astro";
+import { DONATE_URL } from "@shared/scholarships";
 import { PRICE_INCREASE_AT } from "@shared/site-defaults";
 
 // The 2027 ticket page, from the Figma "Interior page - buy-tickets -
@@ -174,6 +175,16 @@ const body = "m-0 max-w-[700px] text-lg leading-[1.5]";
       loading="lazy"
       class="block h-[880px] w-full max-w-[600px] scroll-mt-8 rounded-[4px] border border-[#bfcbda88] sm:h-[820px]"
     ></iframe>
+    <p class={`${body} mt-6!`}>
+      Ticket price a barrier? <a
+        href="/scholarships"
+        class="text-sound-navy underline"
+        >Apply for an Opportunity Scholarship</a
+      >. Want to help someone attend? <a
+        href={DONATE_URL}
+        class="text-sound-navy underline">Please donate</a
+      >.
+    </p>
   </section>
 
   <section id="release-schedule" class="mt-16 scroll-mt-8">

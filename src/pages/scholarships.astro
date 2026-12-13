@@ -3,15 +3,13 @@ import InteriorLayout from "@layouts/InteriorLayout.astro";
 import { Image } from "astro:assets";
 import Arrow from "@components/Arrow.astro";
 import familyPhoto from "@assets/images/cjs19-family-photo.jpg";
-
-// Stripe Payment Link for scholarship donations.
-const DONATE_URL = "https://donate.stripe.com/dRm0040sw98vd0q7Th00000";
+import { APPLY_URL, DONATE_URL } from "@shared/scholarships";
 
 // The Opportunity Scholarship Program, on the interior page template
 // (InteriorLayout). Based on the 2026 page
 // (src/content/markdown/2026/scholarships.mdx), for the 2027 dates. The
-// application deadline and application link aren't set yet;
-// add them here when they are. Add each new section to `sections` too, so
+// application deadline isn't set yet; add it to How It Works when it is.
+// Add each new section to `sections` too, so
 // the section bar links to it.
 const sections = [
   { label: "Requirements", href: "#requirements" },
@@ -48,7 +46,7 @@ const arrowLink =
     and more inclusive. We're excited to work with our network and partners to
     fund this year's Opportunity Scholarship Program. <strong
       >We offer at least partial funding to every qualified applicant who
-      requests it so that ticket cost isn't a barrier to attend.</strong
+      requests it so that ticket cost is less of a barrier.</strong
     >
   </p>
 
@@ -63,7 +61,9 @@ const arrowLink =
       <li>
         Meets <em>one</em> of the following:
         <ol class="mt-1 list-[lower-alpha] pl-6">
-          <li>Is a member of an under-represented minority (URM) in tech</li>
+          <li>
+            Is a member of an under-represented minority (URM) in tech, or
+          </li>
           <li>
             Has financial constraints that make purchasing a ticket a blocker
           </li>
@@ -75,13 +75,14 @@ const arrowLink =
   <section id="how-it-works" class="mt-16 scroll-mt-8">
     <h2 class={heading}>How It Works</h2>
     <ol class={`${list} mt-0 list-decimal`}>
-      <li>Apply for a Scholarship.</li>
-      <li>You will be offered a Premium Ticket at a discounted rate.</li>
+      <li>
+        <a href={APPLY_URL} class={link}>Apply for a Scholarship</a>.
+      </li>
+      <li>You'll be offered a ticket at a discounted rate.</li>
       <li>
         If you can't afford this ticket, you'll be considered for full financial
         aid. Applicants that are selected for full financial aid will be offered
-        a Premium Ticket for $15. All other qualified applicants will be offered
-        a discounted General Admission ticket.
+        a ticket for $15.
       </li>
     </ol>
     <p class={`${body} mt-4!`}>
@@ -89,7 +90,7 @@ const arrowLink =
       go to attendees who are able to participate, allowing us to offer more
       scholarships to the community.
     </p>
-    <p class={`${body} mt-4! font-bold`}>Applications open soon.</p>
+    <a href={APPLY_URL} class={arrowLink}>Apply for a Scholarship <Arrow /></a>
   </section>
 
   <section id="support" class="mt-16 scroll-mt-8">
