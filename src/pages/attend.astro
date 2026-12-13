@@ -13,6 +13,7 @@ const sections = [
   { label: "Code of Conduct", href: "#code-of-conduct" },
   { label: "Venue", href: "#venue" },
   { label: "Travel & Lodging", href: "#travel" },
+  { label: "Scholarship Program", href: "#scholarships" },
 ];
 
 // The /buy-tickets page's sizes: 64px between sections, 16px from a heading
@@ -84,5 +85,17 @@ const arrowLink =
       check out this year's Hacker Train!
     </p>
     <a href="/travel" class={arrowLink}>Travel Guide <Arrow /></a>
+  </section>
+
+  <section id="scholarships" class="mt-16 scroll-mt-8">
+    <h2 class={heading}>Scholarship Program</h2>
+    <p class={body}>
+      Our Opportunity Scholarship Program offers discounted tickets, and full
+      financial aid for those who need it, to people in the Pacific Northwest so
+      that ticket cost is less of a barrier to attending CascadiaJS.
+    </p>
+    <a href="/scholarships" class={arrowLink}
+      >Scholarship requirements and how to apply <Arrow /></a
+    >
   </section>
 </InteriorLayout>

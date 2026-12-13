@@ -656,6 +656,20 @@ test.describe("the buy-tickets page", () => {
     await page.clock.setFixedTime(new Date("2026-11-20T10:00:00-08:00"));
   });
 
+  test("points to scholarships and donations under the Luma checkout", async ({
+    page,
+  }) => {
+    await page.goto("/buy-tickets");
+    const line = page.locator("#luma-checkout + p");
+    await expect(line).toContainText("Ticket price a barrier?");
+    await expect(
+      line.getByRole("link", { name: "Apply for an Opportunity Scholarship" }),
+    ).toHaveAttribute("href", "/scholarships");
+    await expect(
+      line.getByRole("link", { name: "Please donate" }),
+    ).toHaveAttribute("href", /^https:\/\/donate\.stripe\.com\//);
+  });
+
   test("has the green nav, section bar and ticket details", async ({
     page,
   }) => {
@@ -1115,13 +1129,23 @@ test.describe("the attend page", () => {
     const sectionBar = page.getByRole("navigation", {
       name: "Attend sections",
     });
-    for (const name of ["Code of Conduct", "Venue", "Travel & Lodging"]) {
+    for (const name of [
+      "Code of Conduct",
+      "Venue",
+      "Travel & Lodging",
+      "Scholarship Program",
+    ]) {
       await expect(sectionBar.getByRole("link", { name })).toBeVisible();
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
     }
     await expect(
       page.getByRole("link", { name: "Travel Guide" }),
     ).toHaveAttribute("href", "/travel");
+    await expect(
+      page.getByRole("link", {
+        name: "Scholarship requirements and how to apply",
+      }),
+    ).toHaveAttribute("href", "/scholarships");
   });
 
   test("doesn't scroll sideways at 375px", async ({ page }) => {
@@ -1164,6 +1188,45 @@ test.describe("the schedule page", () => {
   });
 });
 
+/** /scholarships, on the interior page template. */
+test.describe("the scholarships page", () => {
+  test("has the section bar and sections, with the 2027 dates", async ({
+    page,
+  }) => {
+    await page.goto("/scholarships");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Opportunity Scholarships" }),
+    ).toBeVisible();
+    const sectionBar = page.getByRole("navigation", {
+      name: "Opportunity Scholarships sections",
+    });
+    for (const name of [
+      "Requirements",
+      "How It Works",
+      "Support the Program",
+    ]) {
+      await expect(sectionBar.getByRole("link", { name })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+    }
+    await expect(page.locator("#requirements")).toContainText("June 7 and 8");
+    await expect(page.getByRole("link", { name: "Donate" })).toHaveAttribute(
+      "href",
+      /^https:\/\/donate\.stripe\.com\//,
+    );
+    await expect(
+      page.getByRole("link", { name: "Apply for a Scholarship" }),
+    ).toHaveCount(2);
+    for (const apply of await page
+      .getByRole("link", { name: "Apply for a Scholarship" })
+      .all()) {
+      await expect(apply).toHaveAttribute(
+        "href",
+        /^https:\/\/docs\.google\.com\/forms\//,
+      );
+    }
+  });
+});
+
 /**
  * The 2027 pages are mist behind everything, so a short one has no band of
  * the older pages' cream between its content and the footer.
@@ -1179,6 +1242,7 @@ test.describe("the page background", () => {
     "/travel",
     "/attend",
     "/schedule",
+    "/scholarships",
   ]) {
     test(`${path} is mist`, async ({ page }) => {
       await page.goto(path);
