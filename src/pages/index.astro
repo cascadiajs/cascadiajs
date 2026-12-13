@@ -69,11 +69,20 @@ const arrowLink =
       <div
         class="mt-8 flex flex-col gap-4 font-serif text-[24px] leading-[29px] font-medium md:mt-18 md:flex-row md:justify-between"
       >
-        <h1
-          class="text-sound-navy m-0 font-serif text-[24px] leading-[29px] font-medium"
-        >
-          A Web + AI conference for<br />the Pacific Northwest
-        </h1>
+        <div>
+          <h1
+            class="text-sound-navy m-0 font-serif text-[24px] leading-[29px] font-medium"
+          >
+            A Web + AI conference for the Pacific Northwest
+          </h1>
+          {/* Gives search engines a sentence to match the meta description. */}
+          <p
+            class="text-sound-navy m-0 mt-3 max-w-[480px] font-sans text-lg leading-[1.5] font-normal"
+          >
+            Two days of talks, workshops and conversations with 600+ developers
+            building the future of the web.
+          </p>
+        </div>
         <p class="m-0 leading-[29px] md:text-right">
           June 7-8, 2027<br />Seattle Convention Center
         </p>
@@ -161,8 +170,10 @@ const arrowLink =
       <hr class="border-sound-navy/10 m-0 border-t" />
     </div>
 
+    {/* data-nosnippet keeps the sponsor pitch out of search snippets. */}
     <section
       id="sponsor"
+      data-nosnippet
       class={`${container} pt-[65px] md:grid md:grid-cols-[367fr_209fr_593fr_7fr]`}
     >
       <div>

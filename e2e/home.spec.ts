@@ -6,6 +6,37 @@ import { test, expect, type Page } from "@playwright/test";
  */
 
 test.describe("the home page", () => {
+  test("the description, share descriptions and hero say what the conference is", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const description = await page
+      .locator('meta[name="description"]')
+      .getAttribute("content");
+    expect(description).toContain(
+      "Web + AI conference for the Pacific Northwest",
+    );
+    for (const selector of [
+      'meta[property="og:description"]',
+      'meta[name="twitter:description"]',
+    ]) {
+      await expect(page.locator(selector)).toHaveAttribute(
+        "content",
+        description!,
+      );
+    }
+    await expect(
+      page.getByText(
+        "Two days of talks, workshops and conversations with 600+ developers",
+      ),
+    ).toBeVisible();
+  });
+
+  test("keeps the sponsor pitch out of search snippets", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#sponsor")).toHaveAttribute("data-nosnippet");
+  });
+
   test("has HomeNav, not the Event nav", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation");
@@ -1022,8 +1053,13 @@ test.describe("the about page", () => {
     await expect(
       page.getByRole("link", { name: "CascadiaJS 2012" }),
     ).toHaveAttribute("href", "https://2012.cascadiajs.com");
-    await expect(page.locator("#local-communities h3")).toHaveCount(3);
-    await expect(page.locator("#local-communities li a")).toHaveCount(6);
+    await expect(page.locator("#local-communities h3")).toHaveText([
+      "SeattleJS",
+      "Seattle Code & Coffee",
+      "VanJS",
+      "ATProto PDX",
+    ]);
+    await expect(page.locator("#local-communities li a")).toHaveCount(8);
   });
 
   test("doesn't scroll sideways at 375px", async ({ page }) => {

@@ -68,6 +68,7 @@ test.describe("Head metadata", () => {
         'meta[property="og:image"]',
         'meta[name="twitter:card"]',
         'meta[name="twitter:title"]',
+        'meta[name="twitter:description"]',
         'meta[name="twitter:image"]',
       ]) {
         await expect(page.locator(selector), selector).toHaveAttribute(
