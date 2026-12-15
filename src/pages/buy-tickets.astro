@@ -14,7 +14,7 @@ const sections = [
 
 const included = [
   "Access to talks & workshops",
-  "Conference hoodie (if registered by April 29, 2027)",
+  "Conference hoodie (if registered by April 22, 2027)",
   "Coffee and lunch (June 7 + 8)",
   "Dinner and Drinks (June 7)",
   "+1 for the Closing Party",
@@ -24,8 +24,7 @@ const included = [
 // Release Schedule shows; `endsAt` is the moment a release stops selling
 // (ISO 8601, with the Pacific offset), when prices go up. The release on
 // sale is the first that hasn't ended: the card under the page title shows
-// its prices and the schedule marks it "On sale now". Only Blind Bird has
-// an `endsAt` for now, so Early Bird stays on sale until one is added.
+// its prices and the schedule marks it "On sale now".
 const releases: {
   name: string;
   until: string;
@@ -40,9 +39,21 @@ const releases: {
     price: 499,
     indie: 299,
   },
-  { name: "Early Bird", until: "Feb 2027", price: 599, indie: 399 },
-  { name: "Regular Bird", until: "April 2027", price: 699, indie: 499 },
-  { name: "Full Price", until: "June 2027", price: 799, indie: 599 },
+  {
+    name: "Early Bird",
+    until: "Feb 4, 2027",
+    endsAt: "2027-02-05T00:00:00-08:00",
+    price: 599,
+    indie: 399,
+  },
+  {
+    name: "Regular Bird",
+    until: "April 22, 2027",
+    endsAt: "2027-04-23T00:00:00-07:00",
+    price: 699,
+    indie: 499,
+  },
+  { name: "Full Price", until: "June 6, 2027", price: 799, indie: 599 },
 ];
 
 // The page is built once, so its HTML marks the release on sale when it was
