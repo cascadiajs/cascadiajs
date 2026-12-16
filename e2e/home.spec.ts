@@ -1209,6 +1209,9 @@ test.describe("the scholarships page", () => {
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
     }
     await expect(page.locator("#requirements")).toContainText("June 7 and 8");
+    await expect(page.locator("#how-it-works")).toContainText(
+      "Apply for a Scholarship by April 29, 2027.",
+    );
     await expect(page.getByRole("link", { name: "Donate" })).toHaveAttribute(
       "href",
       /^https:\/\/donate\.stripe\.com\//,
