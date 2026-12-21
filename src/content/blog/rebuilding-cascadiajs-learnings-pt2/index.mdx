@@ -1,0 +1,140 @@
+---
+title: "Rebuilding CascadiaJS on the Web - Part 2"
+description: I’ve been rebuilding the CascadiaJS website with an AI agent writing most of the code. In this second post I dig into how I kept it working from the same picture of the project that I had.
+pubDate: 2026-12-19
+authors:
+  - brenden-niedermeyer
+tags:
+  - ai
+  - migration
+featured: true
+published: false
+---
+
+import Callout from "@components/Callout.astro";
+
+<Callout variant="info">
+  This post is part of a series. [Find part one
+  here!](/blog/post/rebuilding-cascadiajs-learnings)
+</Callout>
+
+In my previous post, I talked about how I rebuilt the CascadiaJS website with an AI agent and Peter Naur's idea that the real product of programming is the theory we build in our heads as programmers. In this post, I want to dig into how I kept it working from the same picture of the project that I had.
+
+## Running the plan
+
+Once everything was decided on and documented, and I felt clear about the understanding that I built with my agent, it was time to proceed. I had it use a coordinator pattern where an agent with a more robust model like Opus would spin up multiple agents at a lower-tier model, something like Sonnet or Haiku, to implement the work.
+
+It would start out first with building the tests, then writing the code and checking it against the tests. Once the sub-agents were complete, the coordinator reviewed everything and handed any issues back to them to fix until everything was complete. Then the coordinator went through a more formal review process before declaring the work done. At that point, I reviewed the code myself before opening a PR and iterating on the changes more. I would go in and clean a few things up manually or sometimes spin up another agent to make a few small adjustments until I was happy with the result and then I would merge it in.
+
+## Testing, testing and more testing
+
+Documentation can't tell you whether what you're building actually does what you want. Luckily, testing can. The visual aspect of the project presented a unique challenge because we wanted to be visually identical to the components on the old site, but I didn't want to rebuild their logic identically unless there was good reason because Astro and Enhance just do some things differently.
+
+I approached the challenge with a two-pronged strategy:
+
+1. First, when generating the code for the components, I had the agent look and evaluate how the the CSS was designed in the original reference project and use that when designing the CSS of the components. Then as it was going it built out a design test to make sure that the CSS that it was building in the new components matched that of the original application.
+2. Then at the end of a work session, it would build another test to compare it to the live page that was already deployed. If there was any discrepancy, the version on the live site won and those styles were applied to the component until it matched exactly.
+
+Naturally, a lot of these tests then became brittle over time, because they were tightly coupled to the content and would fail the first time something changed on the page if we were to add a new component or functionality. Because of this, most of these tests were thrown away after the migration was done in favor of tests that focus primarily on the business logic and functionality.
+
+Let's look at the price cards for an example. On a desktop they should sit side by side, and on a phone they should stack one below the other. The first version of that test found the cards by their prices:
+
+```ts
+test("ticket cards sit side by side at desktop width and stack at mobile width", async ({
+  page,
+}) => {
+  const card799 = page.getByText("$799", { exact: true });
+  const card599 = page.getByText("$599", { exact: true });
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const desktop799 = await card799.boundingBox();
+  const desktop599 = await card599.boundingBox();
+  expect(Math.abs(desktop799!.y - desktop599!.y)).toBeLessThan(2);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile799 = await card799.boundingBox();
+  const mobile599 = await card599.boundingBox();
+  expect(mobile599!.y).toBeGreaterThan(mobile799!.y);
+});
+```
+
+This worked when matching the previous site, because the prices weren't going to change. But when we changed the ticket prices later, this test would have failed even if the layout was perfectly fine. Here's what we have now:
+
+```ts
+test("cards sit side by side at desktop width", async () => {
+  await page.viewport(1280, 800);
+  await mountTwoCards(); // mountTwoCards adds two made-up ticket cards on the page
+
+  // box gets the positions of the cards by the name ("First" or "Second")
+  expect(box("Second").top).toBeCloseTo(box("First").top, 0);
+  expect(box("Second").left).toBeGreaterThan(box("First").right);
+});
+
+test("cards stack at phone width", async () => {
+  await page.viewport(390, 844);
+  await mountTwoCards();
+
+  expect(box("Second").top).toBeGreaterThan(box("First").bottom);
+  expect(box("Second").left).toBeCloseTo(box("First").left, 0);
+});
+```
+
+Here it was important to make sure that the tests were thoroughly reviewed. Because they tested whether the code functioned correctly, they helped to confirm that the agent understood what I meant. In a future session with no context, an agent may not know why you established a rule, but if it breaks one, your tests are the last line of defense in catching a problem before you see it.
+
+## Sometimes you're just not on the same page
+
+We've talked about testing and how tests can help be the last line of defense in your projects to make sure that an agent isn't going off the rails.
+
+But sometimes even with all this in place, things just go sideways.
+
+At one point I was working on the sponsorship sections of the page. The old site kept separate lists of sponsors per year and since we wanted to make things easier to maintain, I merged all those lists together. This way each sponsor had a list of years that they sponsored in case there were repeats.
+
+```js
+// Before: one list per year. If a sponsor like Cloudflare sponsors both years, they are in both lists.
+const sponsors = {
+  2025: [{ id: "cloudflare" } /* ... */],
+  2026: [{ id: "cloudflare" } /* ... */],
+};
+
+// After: one entry per sponsor, years sponsored is now an attribute of the sponsor
+const sponsors = [
+  { id: "cloudflare", events: ["2025", "2026"] },
+  // ...
+];
+```
+
+That was great because it helped centralize a lot of the data in one central location. On the frontend side, we needed an option for passing a prop of years to exclude from the sponsorship component. Ideally this let us display lists of past sponsors. The agent, despite going through all the planning, took it literally and decided that it was a request to exclude every sponsor that participated in 2026. That removed a lot of our larger sponsors that sponsored every single year that also sponsored in 2025. It had results that returned, there weren't any errors, but now a lot of the sponsors were just gone. I only caught it when I noticed the sponsor list displayed on the preview deployment was extremely small. The fix was straightforward. I adjusted the code to exclude a sponsor only when all of their years are excluded.
+
+When I ran into issues like this where the agent was misunderstanding what I was asking it, after the issue is fixed, I usually go back in a new session and ask the agent how we can avoid this problem in the future. A lot of the time those suggestions can easily be applied to your workflow or maybe something like a skill comes out of it. In the particular problem mentioned above it suggested I add a clarification to the glossary explaining different types of sponsors and why they may be excluded.
+
+The devlogs I had the agent create at the end of the session were helpful too. These were kept separate from the project and I could reference them later on for things like checking whether a problem is starting to become a pattern (or reviewing to see what good points to bring up in writing a blog post). The documentation we built out, the tests, and the devlogs, each session gave my agents a little more to work with than the one before it. A little more of the theory I knew became shared knowledge for the agent. But they only cover the things that I've already run into.
+
+There's probably still some info about the project that hasn't yet been written down. And some of it I probably couldn't. You don't know what you (or your agents) don't know.
+
+## What stays with me
+
+Remember Peter Naur from my first post? He would probably say that's an expected outcome. You can create all the documentation in the world, work through planning, build out tests, and each of those helpful for the agent each time to have a better understanding of the project, but there's no way to entirely transfer the theory that you hold into your agent itself. There will probably always be something missing from the documentation.
+
+Most of what's missing is judgement. This is something a coding agent can't replace.
+
+Recall our goal around creating a visually identical experience. Looking at things from a high level, this is a pretty simple rule. When I was working on the sponsor functionality above I realized some of the original sponsor logos from the previous version were broken and so they wouldn't render in production currently. If I were to do a one-to-one recreation, I would be porting over that bug into the new codebase. I had to make the judgement call of saying when we should break from the rules that I had set out for the agent. You can't easily say to the agent, "match the old site except where something is broken". What does broken mean? How can it know?
+
+At the same time, it's our job to go through and review the code as it grows over time to make sure that we're still adhering to our original principles. During this process, I ran a series of audits against the codebase with tools like Matt's `improve-codebase-architecture` skill to identify things that could be improved and help give us better, cleaner code. It gives you some recommendations of things to do, but ultimately it's up to me as a person to dive into those recommendations and decide what should and shouldn't be kept and applied to the project.
+
+A while back I found [Human.md](https://www.human-md.ai) by Briana May. If you have not yet seen it, take a few minutes and explore it. It's a great exploration of this topic of what our job is in the new AI era and what we can offer and sums it up better than I can:
+
+> Models are trained on the average. The average is the floor, not the ceiling. Our job is not to conform a little better than the last person who conformed. Our job is to know the rule cold, and then break it on purpose, in public, with a reason. ... If you can't say _why_ you broke it, you didn't break it, you just missed.
+
+Our job is to know what is good and what isn't. We have to use that knowledge to guide these tools to create good outcomes. A person needs to build up the theory of a project, make hard rules, and then decide when to break them. This is the reason that I'm still involved in each session. I answer the questions during grilling, I'm reviewing the tests, and I look at the actual outcome before I call something done, not just because an agent says it's done. The agent writes the code, but I'm the one who knows whether it actually fits as a valid solution in the project.
+
+## So, did it work?
+
+Remember when we started this, we had two goals. I think it's only fair to go back and check on them. The first was to match the old site closely enough that nobody could tell the difference. When we switched over, the new site looked the same, apart from the few things we changed on purpose.
+
+Our second goal was to make the project easier to maintain and build upon. In the previous site that had been built over several years, each year handled its data a little bit differently. Each had its own sponsors list and speakers list and event files for ticket prices, things like that.
+
+So we cleaned that up. An event's data is now accessed the same way with the same patterns and helper methods. Sponsors went from multiple lists down to a single list with tools for accessing it. Components that render this data differently use the same underlying dataset instead of the same information in multiple places. We have a new way to manage contributors to our community, so you can be someone who writes a blog, a speaker, a workshop leader, or even a mix of all of those without having to maintain the same information in separate data sets with their own quirks and we can now consistently use the same information throughout the site. And we have a blog now! That means ways for members of our community to contribute to the conversation. What I like most is what this means for the upcoming years. Adding a new event for 2027 mainly meant adding the path for the pages and adding its year-specific data but the pages already knew where to find common information.
+
+All of these changes help us to add new features with coding agents faster. If there are only specific ways to interact with data and everything follows a pattern, whoever picks up the next piece of work, whether that's a person or agent, can lean on these same patterns and captured theory.
+
+Looking back on this whole process, I didn't worry whether the agents could write the code most of the time. That is mostly a solved problem. Whether or not they wrote it in a way that was maintainable was the real issue. Most of my effort was focused on explaining what I meant and building the theory with my coding agent, and to be honest, that's something that I'm still working to get better at. Naur was writing about this in 1985, and I suspect that kind of skill is what will matter the most over the next few years for me and for everyone else working this way.

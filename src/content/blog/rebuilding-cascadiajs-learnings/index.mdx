@@ -1,0 +1,74 @@
+---
+title: Rebuilding CascadiaJS on the web
+description: I’ve been rebuilding the CascadiaJS website with an AI agent writing most of the code. In this first post I dig into how I keep it working from the same picture of the project that I have.
+pubDate: 2026-12-13
+authors:
+  - brenden-niedermeyer
+tags:
+  - ai
+  - migration
+featured: true
+published: false
+---
+
+import Callout from "@components/Callout.astro";
+
+Over the last few months, I've been rebuilding the CascadiaJS web presence, moving it off of an Enhance project hosted on AWS to Astro hosted on Netlify.
+When I set out on this project I had two main goals:
+
+1. Recreate the current visual state of the CascadiaJS website.
+2. Centralize and make logic for the data that powers the site consistent.
+
+Essentially, I wanted a site that nobody could tell apart from the old one, with the same design, URLs, and behavior. Behind it I wanted to make the codebase more consistent. The old one had been built over several years of Cascadia JS events. Over time, similar features had branched off and were handled in their own way each. By centralizing a lot of the logic and making it consistent, it would allow us to scale up and easily add more features in the future.
+
+I did a lot of this work with coding agents, mainly Claude Code. Some sessions went well. For example, when I built out the components for event pages I created a prioritized list of 8 super tickets around the work, my agents picked them up and worked on them in order and I landed the entire change in a single commit. Other times my sessions went sideways.
+
+During this process, I kept a devlog of what I did, what worked, and the problems I ran into. Now that the initial version is done, I looked back at my logs and I noticed a pattern: The sessions that were successful were the ones where the agent understood the project the same way that I did. The ones that didn't were ones where the agents didn't really understand what we were discussing, so it went off and did its own thing. The agent had the same code with the same docs every time, but the difference was more the vision I had in my head and how I communicated the plan to the agent.
+
+## Peter Naur and Theory Building
+
+Peter Naur was an influential Danish computer scientist who is known for helping to create one of the first major programming languages and was an early advocate for treating software development as its own discipline. In 1985 he wrote an essay titled "Programming as Theory Building".
+
+It was about a problem he kept on seeing on big software projects. Often one team would build a piece of software and hand it off to a new team with full documentation. The new team would then go on to make changes that went against that program's original design or miss fundamental rules of the system. Often, someone from that original team could spot those problems much quicker and correct them, but they also had the ability to work within the confines of the system that they built much better so they were ultimately faster and more productive. Naur's take was that the original team knew something about the program that never made it into the code or the docs. For him, the main product is the knowledge in the programmers' heads, and not so much the program itself. He refers to this knowledge as the program's "theory", a term he borrowed from the philosopher Gilbert Ryle that means "the knowledge a person must have in order not only to do certain things intelligently but also to explain them, to answer queries about them, to argue about them, and so forth".
+
+Think of it this way: when you're working on a piece of software that you've helped build and someone asks for a change you can easily see how it fits into what's already there. The different approaches you could take, why one may fit better, things to look out for etc... Naur says you can't fully write all of that down because a lot of it comes down to recognizing that one situation is like another and that comes more from experience of building the software. He even takes it further saying that when the original team behind a piece of software is no longer around that the program essentially dies, even if the code keeps running, and it's cheaper at that point to rebuild from scratch.
+
+> In preference to program revival, the Theory Building View suggests, the existing program text should be discarded and the new-formed programmer team should be given the opportunity to solve the given problem afresh.
+
+This is essentially the approach that I took in rebuilding the new site. I had access to the original code, but since I didn't help build it originally, I used it more as a reference. It was something to look at, especially when it comes to the visuals. I cared more about how close the rendered version was to the original than _how_ it was rendered. My job in working with these agents was more to ensure the best quality transfer of the theory that I was building up of the application in my head to the agent that I was working with.
+
+## The agent as a new teammate
+
+Every time you are starting a session with an agent it’s like you have someone new joining your team. They are looking for ways to help, have no idea about how the codebase is structured, and want to get stuff done (often incorrectly) as fast as possible. Where the team in Naur’s discussion only breaks up once, yours breaks up at the end of each session. Since I’m the only constant between sessions, the challenge for me was to help get the theory of the system built up in my head into the context the agent was working with. This means treating the agent like they are a new team member. Help to mentor their understanding of your codebase and make it easy for them to discover information they need when they are doing work on their own.
+
+## Planning, Grilling, and other tools
+
+When you have someone new join your team, the fastest way to get them up to speed with your codebase is usually to have them work closely with those who already know it, including talking through how the project works in the real world. This is a great example of the transfer of theory that Naur talks about. When working with agents, there are a few tools we have at our disposal to transfer that theory from our brains into the agent: Planning, documenting, and referencing examples.
+
+### Planning
+
+When you hear "planning" in relation to agents, you usually think of the plan mode Claude and many other coding agents offer. I've found that this is a good start, but it can still leave ambiguity that you may miss and that can cause your agent to go off on a tangent and implement something wrong, miss a requirement, or build things inefficiently.
+
+I prefer using a grilling session instead. Matt Pocock introduced the concept as a session where the agent works down a decision tree and asks you questions over multiple rounds. This way you are working with the agent to make sure there is as little ambiguity as possible. This is great because it allows you to see if the agent is heading in a direction you may not want and gives you the opportunity to correct them early before any work is done and it forces you to think about some topics that you may not yet have considered.
+
+> Want to learn more? Check out Matt's talk [Software Fundamentals Matter More Than Ever](https://www.youtube.com/watch?v=v4F1gFy-hqg) or his website [aihero.dev](https://aihero.dev)
+
+![a grilling session investigating different approaches for a layout variant](grilling.png)
+
+This helped me when I was working on the event schedule. Going through the questions, I realized I needed more than events and talks, because a lot of other things happen during a CascadiaJS event. I ended up with two types. An activity has its own details, and maybe a registration page. An incidental activity is something minor, like a break or lunch, that doesn't need its own record. Working that out first kept us from overbuilding and kept the feature in line with the project's other principles.
+
+There are two main kinds of grilling sessions available in Matt's system. A wayfinder, for shaping a larger task or feature work (think of it as an epic in the old scrum terminology), and grilling, for smaller tasks. At the end of the session you turn those decisions into a spec, and later the spec into individual tickets the agent can work through. These tickets give your agents instruction for how to build the ticket at all layers of the application so it is easy to verify but still functional. This brings us to our next tool: documentation.
+
+### Documentation and references
+
+Documentation is the secret to making it so the theory you are building up with your agent persists between sessions. Most people picture the readme for a repo or a CLAUDE.md file. But there are a few others that are important in this process that helped a lot when I was migrating the site.
+
+During the grilling session, a few things come out of those discussions. Usually, terms or concepts that I want to make sure are set in stone and then decisions that are hard to reverse or may not make a lot of sense to someone who is new to the project. The grilling tools document these by putting all the terms into a glossary file. This make the agent and I are use the same words for the same meanings throughout future sessions and these decisions are recorded as ADRs,([architecture decision records](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html)), so that as the agent is working, it can pull in and find the reasoning behind some of the decisions that were made in the project. The final output of these sessions is also a documented spec for what actually needs to be done. The decisions made, the problems to solve, and examples or hard rules they need to follow. After that you work with the agent to split up this spec into individual chunks of work the agents can then pick up and work on either in parallel or one at a time if they block each other. This approach helps to build up the theory with the agent as they start to scale up and build out your projects.
+
+I also provided the project with another great piece of documentation: the original codebase for the application. Not necessarily to recreate all of the logic, only to give an example of how something was styled or the approach to more complex functionality. It let us easily create a map from what we had to what we needed to rebuild (and how it was styled) without having to carry over any of the logic. I added the codebase as a Git submodule to the repository while I was working on the migration and gave instructions that it was only ever to be looked at for a reference while debugging things like styles. At the end of the migration, I removed the submodule and we were left only with the new version of the app.
+
+At this point I had a plan, a glossary, a spec for what to deliver, and a set of decisions the agent could look up. Each new session would start with some of the theory I had built up. In the next post, I'll cover what happened when the agents started building, how I tested their work, and how I handled the misunderstandings.
+
+<Callout variant="info">
+  [Find part two here!](/blog/post/rebuilding-cascadiajs-learnings-pt2)
+</Callout>
