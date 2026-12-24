@@ -1,5 +1,5 @@
 ---
-title: Rebuilding CascadiaJS on the web
+title: Rebuilding CascadiaJS on the Web
 description: I’ve been rebuilding the CascadiaJS website with an AI agent writing most of the code. In this first post I dig into how I keep it working from the same picture of the project that I have.
 pubDate: 2026-12-13
 authors:
@@ -9,7 +9,7 @@ tags:
   - migration
 ogImage: wireframes.jpg
 image: wireframes.jpg
-imageAlt: Hand drawn wireframes of the of a website. Photo by Compagnons on Unsplash.
+imageAlt: Hand drawn wireframes of a website. Photo by Compagnons on Unsplash.
 featured: true
 published: true
 ---
@@ -22,9 +22,9 @@ When I set out on this project I had two main goals:
 1. Recreate the current visual state of the CascadiaJS website.
 2. Centralize and make logic for the data that powers the site consistent.
 
-Essentially, I wanted a site that nobody could tell apart from the old one, with the same design, URLs, and behavior. Behind it I wanted to make the codebase more consistent. The old one had been built over several years of Cascadia JS events. Over time, similar features had branched off and were handled in their own way each. By centralizing a lot of the logic and making it consistent, it would allow us to scale up and easily add more features in the future.
+Essentially, I wanted a site that nobody could tell apart from the old one, with the same design, URLs, and behavior. Behind it I wanted to make the codebase more consistent. The old one had been built over several years of CascadiaJS events. Over time, similar features had branched off and were handled in their own way. By centralizing a lot of the logic and making it consistent, it would allow us to scale up and easily add more features in the future.
 
-I did a lot of this work with coding agents, mainly Claude Code. Some sessions went well. For example, when I built out the components for event pages I created a prioritized list of 8 super tickets around the work, my agents picked them up and worked on them in order and I landed the entire change in a single commit. Other times my sessions went sideways.
+I did a lot of this work with coding agents, mainly Claude Code. Some sessions went well. For example, when I built out the components for event pages I created a prioritized list of eight tickets around the work, my agents picked them up and worked on them in order and I landed the entire change in a single commit. Other times my sessions went sideways.
 
 During this process, I kept a devlog of what I did, what worked, and the problems I ran into. Now that the initial version is done, I looked back at my logs and I noticed a pattern: The sessions that were successful were the ones where the agent understood the project the same way that I did. The ones that didn't were ones where the agents didn't really understand what we were discussing, so it went off and did its own thing. The agent had the same code with the same docs every time, but the difference was more the vision I had in my head and how I communicated the plan to the agent.
 
@@ -32,7 +32,11 @@ During this process, I kept a devlog of what I did, what worked, and the problem
 
 Peter Naur was an influential Danish computer scientist who is known for helping to create one of the first major programming languages and was an early advocate for treating software development as its own discipline. In 1985 he wrote an essay titled "Programming as Theory Building".
 
-It was about a problem he kept on seeing on big software projects. Often one team would build a piece of software and hand it off to a new team with full documentation. The new team would then go on to make changes that went against that program's original design or miss fundamental rules of the system. Often, someone from that original team could spot those problems much quicker and correct them, but they also had the ability to work within the confines of the system that they built much better so they were ultimately faster and more productive. Naur's take was that the original team knew something about the program that never made it into the code or the docs. For him, the main product is the knowledge in the programmers' heads, and not so much the program itself. He refers to this knowledge as the program's "theory", a term he borrowed from the philosopher Gilbert Ryle that means "the knowledge a person must have in order not only to do certain things intelligently but also to explain them, to answer queries about them, to argue about them, and so forth".
+It was about a problem he kept on seeing on big software projects. Often one team would build a piece of software and hand it off to a new team with full documentation. The new team would then go on to make changes that went against that program's original design or missed fundamental rules of the system, and that caused problems.
+
+Often, someone from that original team could spot those problems much quicker and correct them. They also had the ability to understand the confines of the system they built much easier so they were ultimately faster and more productive. Naur's take was that the original team knew something about the program that never made it into the code or handover materials.
+
+For him, the main product is the knowledge in the programmers' heads, and not so much the program itself. He refers to this knowledge as the program's "theory", a term he borrowed from the philosopher Gilbert Ryle that means "the knowledge a person must have in order not only to do certain things intelligently but also to explain them, to answer queries about them, to argue about them, and so forth".
 
 Think of it this way: when you're working on a piece of software that you've helped build and someone asks for a change you can easily see how it fits into what's already there. The different approaches you could take, why one may fit better, things to look out for etc... Naur says you can't fully write all of that down because a lot of it comes down to recognizing that one situation is like another and that comes more from experience of building the software. He even takes it further saying that when the original team behind a piece of software is no longer around that the program essentially dies, even if the code keeps running, and it's cheaper at that point to rebuild from scratch.
 
@@ -68,7 +72,11 @@ There are two main kinds of grilling sessions available in Matt's system. A wayf
 
 Documentation is the secret to making it so the theory you are building up with your agent persists between sessions. Most people picture the readme for a repo or a CLAUDE.md file. But there are a few others that are important in this process that helped a lot when I was migrating the site.
 
-During the grilling session, a few things come out of those discussions. Usually, terms or concepts that I want to make sure are set in stone and then decisions that are hard to reverse or may not make a lot of sense to someone who is new to the project. The grilling tools document these by putting all the terms into a glossary file. This make the agent and I are use the same words for the same meanings throughout future sessions and these decisions are recorded as ADRs,([architecture decision records](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html)), so that as the agent is working, it can pull in and find the reasoning behind some of the decisions that were made in the project. The final output of these sessions is also a documented spec for what actually needs to be done. The decisions made, the problems to solve, and examples or hard rules they need to follow. After that you work with the agent to split up this spec into individual chunks of work the agents can then pick up and work on either in parallel or one at a time if they block each other. This approach helps to build up the theory with the agent as they start to scale up and build out your projects.
+During the grilling session, a few things come out of those discussions. Usually, terms or concepts that I want to make sure are set in stone and then decisions that are hard to reverse or may not make a lot of sense to someone who is new to the project.
+
+The grilling tools document these by putting all the terms into a glossary file. This means the agent and I use the same words for the same things throughout future sessions and these decisions are recorded as ADRs ([architecture decision records](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html)), so that as the agent is working, it can pull in and find the reasoning behind some of the decisions that were made in the project.
+
+The final output of these sessions is also a documented spec for what actually needs to be done. The decisions made, the problems to solve, and examples or hard rules they need to follow. After that you work with the agent to split up this spec into individual chunks of work the agents can then pick up and work on either in parallel or one at a time if they block each other. This approach helps to build up the theory with the agent as they start to scale up and build out your projects.
 
 I also provided the project with another great piece of documentation: the original codebase for the application. Not necessarily to recreate all of the logic, only to give an example of how something was styled or the approach to more complex functionality. It let us easily create a map from what we had to what we needed to rebuild (and how it was styled) without having to carry over any of the logic. I added the codebase as a Git submodule to the repository while I was working on the migration and gave instructions that it was only ever to be looked at for a reference while debugging things like styles. At the end of the migration, I removed the submodule and we were left only with the new version of the app.
 

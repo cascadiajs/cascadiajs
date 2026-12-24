@@ -38,12 +38,13 @@
 
   /* Tailwind's preflight also zeroes all margin/padding via a universal
      selector and strips list-style globally (`ol,ul,menu{list-style:none}`).
-     The legacy stylesheet has no such reset, so a plain markdown <ul> there
-     renders with full browser UA defaults (disc bullets, 40px indent,
-     block margins) -- only `.toc` lists are deliberately unstyled. `revert`
+     The legacy stylesheet has no such reset, so a plain markdown <ul> or <ol>
+     there renders with full browser UA defaults (bullets or numbers, 40px
+     indent, block margins) -- only `.toc` lists are deliberately unstyled. `revert`
      restores those UA defaults for ordinary lists; the more specific `.toc`
      rules below still win over this lower-specificity selector. */
-  .prose-content :global(ul) {
+  .prose-content :global(ul),
+  .prose-content :global(ol) {
     list-style: revert;
     margin: revert;
     padding-inline-start: revert;
@@ -53,7 +54,8 @@
     padding: 4px;
   }
 
-  .prose-content :global(ul > li) {
+  .prose-content :global(ul > li),
+  .prose-content :global(ol > li) {
     line-height: 1.5em;
   }
 

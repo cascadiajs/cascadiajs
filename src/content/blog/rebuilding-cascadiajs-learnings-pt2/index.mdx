@@ -11,7 +11,7 @@ featured: true
 published: true
 ogImage: ticket-list.png
 image: ticket-list.png
-imageAlt: A list of tickets created and ready for work taken during the migration work
+imageAlt: A list of tickets created and ready for work by agents
 ---
 
 import Callout from "@components/Callout.astro";
@@ -106,9 +106,9 @@ const sponsors = [
 ];
 ```
 
-That was great because it helped centralize a lot of the data in one central location. On the frontend side, we needed an option for passing a prop of years to exclude from the sponsorship component. Ideally this let us display lists of past sponsors. The agent, despite going through all the planning, took it literally and decided that it was a request to exclude every sponsor that participated in 2026. That removed a lot of our larger sponsors that sponsored every single year that also sponsored in 2025. It had results that returned, there weren't any errors, but now a lot of the sponsors were just gone. I only caught it when I noticed the sponsor list displayed on the preview deployment was extremely small. The fix was straightforward. I adjusted the code to exclude a sponsor only when all of their years are excluded.
+That was great because it helped centralize a lot of the data in one central location. On the frontend side, we needed an option for passing a prop of years to exclude from the sponsorship component. Ideally this let us display lists of past sponsors. The agent, despite going through all the planning, took it literally and decided that it was a request to exclude every sponsor that participated in 2026. That removed a lot of those sponsors who had sponsored multiple years, including 2026. It had results that returned, there weren't any errors, but now a lot of the sponsors were just gone. I noticed the sponsor list displayed on the preview deployment was extremely small. The fix was straightforward. I adjusted the code to exclude a sponsor only when all of their years are excluded.
 
-When I ran into issues like this where the agent was misunderstanding what I was asking it, after the issue is fixed, I usually go back in a new session and ask the agent how we can avoid this problem in the future. A lot of the time those suggestions can easily be applied to your workflow or maybe something like a skill comes out of it. In the particular problem mentioned above it suggested I add a clarification to the glossary explaining different types of sponsors and why they may be excluded.
+When I ran into issues like this, where the agent was misunderstanding what I was asking it, after I fix the issue I usually go back in a new session and ask the agent how we can avoid this problem in the future. A lot of the time those suggestions can easily be applied to your workflow or maybe something like a skill comes out of it. In the particular problem mentioned above it suggested I add a clarification to the glossary explaining different types of sponsors and why they may be excluded.
 
 The devlogs I had the agent create at the end of the session were helpful too. These were kept separate from the project and I could reference them later on for things like checking whether a problem is starting to become a pattern (or reviewing to see what good points to bring up in writing a blog post). The documentation we built out, the tests, and the devlogs, each session gave my agents a little more to work with than the one before it. A little more of the theory I knew became shared knowledge for the agent. But they only cover the things that I've already run into.
 
@@ -116,7 +116,7 @@ There's probably still some info about the project that hasn't yet been written 
 
 ## What stays with me
 
-Remember Peter Naur from my first post? He would probably say that's an expected outcome. You can create all the documentation in the world, work through planning, build out tests, and each of those helpful for the agent each time to have a better understanding of the project, but there's no way to entirely transfer the theory that you hold into your agent itself. There will probably always be something missing from the documentation.
+Remember Peter Naur from my first post? He would probably say that's an expected outcome. You can create all the documentation in the world, work through planning, build out tests, and each of those helps the agent have a better understanding of the project, but there's no way to entirely transfer the theory that you hold into your agent itself. There will probably always be something missing from the documentation.
 
 Most of what's missing is judgement. This is something a coding agent can't replace.
 
@@ -136,7 +136,13 @@ Remember when we started this, we had two goals. I think it's only fair to go ba
 
 Our second goal was to make the project easier to maintain and build upon. In the previous site that had been built over several years, each year handled its data a little bit differently. Each had its own sponsors list and speakers list and event files for ticket prices, things like that.
 
-So we cleaned that up. An event's data is now accessed the same way with the same patterns and helper methods. Sponsors went from multiple lists down to a single list with tools for accessing it. Components that render this data differently use the same underlying dataset instead of the same information in multiple places. We have a new way to manage contributors to our community, so you can be someone who writes a blog, a speaker, a workshop leader, or even a mix of all of those without having to maintain the same information in separate data sets with their own quirks and we can now consistently use the same information throughout the site. And we have a blog now! That means ways for members of our community to contribute to the conversation. What I like most is what this means for the upcoming years. Adding a new event for 2027 mainly meant adding the path for the pages and adding its year-specific data but the pages already knew where to find common information.
+So we cleaned that up. An event's data is now accessed the same way with the same patterns and helper methods. Sponsors went from multiple lists down to a single list with tools for accessing it. Components that render this data differently use the same underlying dataset instead of the same information in multiple places.
+
+A lot of different people contribute to a CascadiaJS event and to the website. Someone might write for the blog, give a talk, lead a workshop, or do a mix of all three. We now manage all of those roles in one place, so each person's information is only entered once and stays consistent across the site.
+
+And we have a blog now! That means ways for members of our community to contribute to the conversation.
+
+What I like most is what this means for the upcoming years. Adding a new event for 2027 mainly meant adding the path for the pages and adding its year-specific data but the pages already knew where to find common information.
 
 All of these changes help us to add new features with coding agents faster. If there are only specific ways to interact with data and everything follows a pattern, whoever picks up the next piece of work, whether that's a person or agent, can lean on these same patterns and captured theory.
 
