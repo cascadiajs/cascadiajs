@@ -21,7 +21,7 @@ import Callout from "@components/Callout.astro";
   here!](/blog/post/rebuilding-cascadiajs-learnings)
 </Callout>
 
-In my previous post, I talked about how I rebuilt the CascadiaJS website with an AI agent and Peter Naur's idea that the real product of programming is the theory we build in our heads as programmers. In this post, I want to dig into how I kept it working from the same picture of the project that I had.
+In my previous post, I talked about how I rebuilt the CascadiaJS website with an AI agent and Peter Naur's idea that the real product of programming is the theory we build in our heads as engineers. In this post, I want to dig into how I kept it working from the same picture of the project that I had.
 
 ## Running the plan
 
@@ -38,7 +38,7 @@ I approached the challenge with a two-pronged strategy:
 1. First, when generating the code for the components, I had the agent look and evaluate how the the CSS was designed in the original reference project and use that when designing the CSS of the components. Then as it was going it built out a design test to make sure that the CSS that it was building in the new components matched that of the original application.
 2. Then at the end of a work session, it would build another test to compare it to the live page that was already deployed. If there was any discrepancy, the version on the live site won and those styles were applied to the component until it matched exactly.
 
-Naturally, a lot of these tests then became brittle over time, because they were tightly coupled to the content and would fail the first time something changed on the page if we were to add a new component or functionality. Because of this, most of these tests were thrown away after the migration was done in favor of tests that focus primarily on the business logic and functionality.
+Naturally, a lot of these tests then became brittle over time. They were tightly coupled to the content and would fail the first time something changed on the page if we were to add a new component or functionality. Because of this, most of these tests were thrown away after the migration was done and we instead kept tests that focus primarily on the business logic and functionality.
 
 Let's look at the price cards for an example. On a desktop they should sit side by side, and on a phone they should stack one below the other. The first version of that test found the cards by their prices:
 
@@ -122,9 +122,9 @@ Most of what's missing is judgement. This is something a coding agent can't repl
 
 Recall our goal around creating a visually identical experience. Looking at things from a high level, this is a pretty simple rule. When I was working on the sponsor functionality above I realized some of the original sponsor logos from the previous version were broken and so they wouldn't render in production currently. If I were to do a one-to-one recreation, I would be porting over that bug into the new codebase. I had to make the judgement call of saying when we should break from the rules that I had set out for the agent. You can't easily say to the agent, "match the old site except where something is broken". What does broken mean? How can it know?
 
-At the same time, it's our job to go through and review the code as it grows over time to make sure that we're still adhering to our original principles. During this process, I ran a series of audits against the codebase with tools like Matt's `improve-codebase-architecture` skill to identify things that could be improved and help give us better, cleaner code. It gives you some recommendations of things to do, but ultimately it's up to me as a person to dive into those recommendations and decide what should and shouldn't be kept and applied to the project.
+At the same time, it's our job to go through and review the code as it grows over time to make sure that we're still adhering to our original principles. During this process, I ran a series of audits against the codebase with tools like Matt Pocock's `improve-codebase-architecture` skill to identify things that could be improved and help give us better, cleaner code. It gives you some recommendations of things to do, but ultimately it's up to me as a person to dive into those recommendations and decide what should and shouldn't be kept and applied to the project.
 
-A while back I found [Human.md](https://www.human-md.ai) by Briana May. If you have not yet seen it, take a few minutes and explore it. It's a great exploration of this topic of what our job is in the new AI era and what we can offer and sums it up better than I can:
+A while back I found [Human.md](https://www.human-md.ai) by Briana May. If you have not yet seen it, take a few minutes and explore it. It's a great exploration of this topic of what our job is in the new AI era and what we can offer. She sums up this idea better than I can:
 
 > Models are trained on the average. The average is the floor, not the ceiling. Our job is not to conform a little better than the last person who conformed. Our job is to know the rule cold, and then break it on purpose, in public, with a reason. ... If you can't say _why_ you broke it, you didn't break it, you just missed.
 
@@ -140,10 +140,15 @@ So we cleaned that up. An event's data is now accessed the same way with the sam
 
 A lot of different people contribute to a CascadiaJS event and to the website. Someone might write for the blog, give a talk, lead a workshop, or do a mix of all three. We now manage all of those roles in one place, so each person's information is only entered once and stays consistent across the site.
 
-And we have a blog now! That means ways for members of our community to contribute to the conversation.
+And we have a blog now! That means new ways for members of our community to contribute to the conversation.
 
 What I like most is what this means for the upcoming years. Adding a new event for 2027 mainly meant adding the path for the pages and adding its year-specific data but the pages already knew where to find common information.
 
 All of these changes help us to add new features with coding agents faster. If there are only specific ways to interact with data and everything follows a pattern, whoever picks up the next piece of work, whether that's a person or agent, can lean on these same patterns and captured theory.
 
 Looking back on this whole process, I didn't worry whether the agents could write the code most of the time. That is mostly a solved problem. Whether or not they wrote it in a way that was maintainable was the real issue. Most of my effort was focused on explaining what I meant and building the theory with my coding agent, and to be honest, that's something that I'm still working to get better at. Naur was writing about this in 1985, and I suspect that kind of skill is what will matter the most over the next few years for me and for everyone else working this way.
+
+<Callout variant="info">
+  This post is part of a series. [Subscribe to the RSS feed, to see when the
+  next post is available!](/blog/rss.xml)
+</Callout>
