@@ -19,12 +19,35 @@ import MarkdownContent from "@components/MarkdownContent.astro";
   .cjs-post-body :global(.astro-code),
   .cjs-post-body :global(.astro-code span) {
     color: var(--shiki-blog) !important;
+    font-size: 0.85rem;
   }
 
   .cjs-post-body :global(.astro-code) {
     background-color: var(--shiki-blog-bg) !important;
+    margin: 1.5rem 0;
     padding: 1rem;
     border-radius: 0.5rem;
+  }
+
+  /* Tailwind's preflight removes the browser defaults for these elements, and
+     Markdown prose can't carry a Tailwind class. */
+  .cjs-post-body :global(blockquote) {
+    margin: 1.5rem 0;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 4px solid var(--color-emerald-city-green);
+    font-style: italic;
+  }
+
+  .cjs-post-body :global(blockquote > :last-child) {
+    margin-bottom: 0;
+  }
+
+  .cjs-post-body :global(:not(pre) > code) {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background-color: var(--color-mint);
+    font-size: 0.85em;
+    overflow-wrap: break-word;
   }
 
   .cjs-post-body :global(img) {

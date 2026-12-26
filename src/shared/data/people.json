@@ -154,6 +154,14 @@
     "roles": ["speaker"]
   },
   {
+    "id": "brenden-niedermeyer",
+    "name": "Brenden Niedermeyer",
+    "image": "/people/brenden-niedermeyer.jpeg",
+    "company": "Storyblok",
+    "location": "Switzerland",
+    "roles": ["author"]
+  },
+  {
     "id": "brittany-ellich",
     "name": "Brittany Ellich",
     "image": "/people/brittany-ellich.jpg",
