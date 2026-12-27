@@ -3,6 +3,12 @@ import { personImages } from "@shared/person-images";
 import { Image } from "astro:assets";
 import type { Person } from "@shared/data/types";
 
+/**
+ * The Speaker card on a Talk page: a round photo, the name, a one-line
+ * "Company · Location · Pronouns", and the Person's links as labelled pill
+ * buttons. The card carries its own "About the speaker" heading, so the page
+ * doesn't add one.
+ */
 interface Props {
   name: Person["name"];
   image: Person["image"];
@@ -21,53 +27,66 @@ if (!imageModule) {
   throw new Error(`PersonDetail: image not found at ${imageKey}`);
 }
 const imageSrc = (await imageModule()).default;
+
+const LABELS: Record<string, string> = {
+  linkedin: "LinkedIn",
+  "x-twitter": "X",
+  bluesky: "Bluesky",
+  github: "GitHub",
+};
+const links = [
+  ...(url
+    ? [
+        {
+          icon: "fa fa-globe",
+          label: new URL(url).hostname.replace(/^www\./, ""),
+          url,
+        },
+      ]
+    : []),
+  ...(social ?? []).map((link) => ({
+    icon: `fa-brands fa-${link.type}`,
+    label: LABELS[link.type],
+    url: link.url,
+  })),
+];
+const details = [company, location, pronouns].filter(Boolean).join(" · ");
 ---
 
-<div class="cjs-person-detail md:flex">
-  <div class="h-75 w-75 shrink-0 overflow-hidden">
-    <Image
-      src={imageSrc}
-      alt={`photo of ${name}`}
-      class="h-75 w-75 max-w-75 object-cover"
-      width={300}
-      height={300}
-    />
-  </div>
-  <div class="mt-4 md:mt-0 md:ml-4 md:flex-1">
-    <h3>Location</h3>
-    <p>{location}</p>
-    <h3>Company</h3>
-    <p>{company}</p>
+<section
+  class="cjs-person-detail border-overcast-gray mt-8 flex flex-col gap-5 rounded-lg border-2 bg-white p-5 sm:flex-row sm:items-center"
+>
+  <Image
+    src={imageSrc}
+    alt=""
+    class="h-36 w-36 shrink-0 rounded-full object-cover"
+    width={288}
+    height={288}
+  />
+  <div class="min-w-0">
+    <p class="text-sound-navy/70 m-0 text-sm tracking-widest uppercase">
+      About the speaker
+    </p>
+    <h2 class="text-sound-navy mt-1 mb-2 font-serif text-3xl">{name}</h2>
+    {details && <p class="m-0 text-lg">{details}</p>}
     {
-      pronouns && (
-        <>
-          <h3>Pronouns</h3>
-          <p>{pronouns}</p>
-        </>
+      links.length > 0 && (
+        <ul class="mt-4 mb-0 flex list-none flex-wrap gap-2 p-0">
+          {links.map((link) => (
+            <li class="m-0">
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${name} on ${link.label}`}
+                class="bg-overcast-gray text-sound-navy hover:bg-sound-navy inline-flex items-center gap-2 rounded-full px-4 py-1.5 no-underline hover:text-white"
+              >
+                <i class={link.icon} aria-hidden="true" /> {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       )
     }
-    <h3>Links</h3>
-    <div>
-      {
-        url && (
-          <p>
-            <i class="fa fa-globe" />{" "}
-            <a target="_blank" href={url}>
-              {url.split("://")[1] ?? url}
-            </a>
-          </p>
-        )
-      }
-      {
-        social?.map((link) => (
-          <p>
-            <i class={`fa-brands fa-${link.type}`} />{" "}
-            <a target="_blank" href={link.url}>
-              {link.url}
-            </a>
-          </p>
-        ))
-      }
-    </div>
   </div>
-</div>
+</section>

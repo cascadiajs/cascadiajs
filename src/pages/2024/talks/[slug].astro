@@ -40,10 +40,33 @@ export function getStaticPaths() {
 
 const { talk } = Astro.props as { talk: PastTalk };
 const { title, abstract, yt, speaker } = talk;
-const { pronouns, url } = speaker;
+const { company, location, pronouns, url } = speaker;
 const abstractHtml = marked.parse(abstract) as string;
-const iconClass = (type: string) =>
-  type === "globe" ? "fa fa-globe" : `fa-brands fa-${type}`;
+const LABELS: Record<string, string> = {
+  linkedin: "LinkedIn",
+  "x-twitter": "X",
+  twitter: "Twitter",
+  bluesky: "Bluesky",
+  github: "GitHub",
+};
+const website = (href: string) => ({
+  icon: "fa fa-globe",
+  label: new URL(href).hostname.replace(/^www\./, ""),
+  url: href,
+});
+const links = [
+  ...(url ? [website(url)] : []),
+  ...speaker.links.map((link) =>
+    link.type === "globe"
+      ? website(link.url)
+      : {
+          icon: `fa-brands fa-${link.type}`,
+          label: LABELS[link.type] ?? link.type,
+          url: link.url,
+        },
+  ),
+];
+const details = [company, location, pronouns].filter(Boolean).join(" · ");
 ---
 
 <Layout
@@ -72,55 +95,45 @@ const iconClass = (type: string) =>
           </div>
         )
       }
-      <h2 class="text-32">About {speaker.name}</h2>
-      <div class="cjs-past-talk-speaker md:flex">
+      <section
+        class="cjs-past-talk-speaker border-overcast-gray mt-8 flex flex-col gap-5 rounded-lg border-2 bg-white p-5 sm:flex-row sm:items-center"
+      >
         <img
           src={speaker.image}
-          alt={`photo of ${speaker.name}`}
-          class="h-75 w-75 max-w-75 shrink-0 object-cover"
-          width="300"
-          height="300"
+          alt=""
+          class="h-36 w-36 shrink-0 rounded-full object-cover"
+          width="144"
+          height="144"
         />
-        <div class="mt-4 md:mt-0 md:ml-4 md:flex-1">
-          <h3>Location</h3>
-          <p>{speaker.location}</p>
-          <h3>Company</h3>
-          <p>{speaker.company}</p>
+        <div class="min-w-0">
+          <p class="text-sound-navy/70 m-0 text-sm tracking-widest uppercase">
+            About the speaker
+          </p>
+          <h2 class="text-sound-navy mt-1 mb-2 font-serif text-3xl">
+            {speaker.name}
+          </h2>
+          {details && <p class="m-0 text-lg">{details}</p>}
           {
-            pronouns && (
-              <>
-                <h3>Pronouns</h3>
-                <p>{pronouns}</p>
-              </>
-            )
-          }
-          {
-            (url || speaker.links.length > 0) && (
-              <>
-                <h3>Links</h3>
-                <div>
-                  {url && (
-                    <p>
-                      <i class="fa fa-globe" />{" "}
-                      <a target="_blank" href={url}>
-                        {url.split("://")[1] ?? url}
-                      </a>
-                    </p>
-                  )}
-                  {speaker.links.map((link) => (
-                    <p>
-                      <i class={iconClass(link.type)} />{" "}
-                      <a target="_blank" href={link.url}>
-                        {link.url}
-                      </a>
-                    </p>
-                  ))}
-                </div>
-              </>
+            links.length > 0 && (
+              <ul class="mt-4 mb-0 flex list-none flex-wrap gap-2 p-0">
+                {links.map((link) => (
+                  <li class="m-0">
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${speaker.name} on ${link.label}`}
+                      class="bg-overcast-gray text-sound-navy hover:bg-sound-navy inline-flex items-center gap-2 rounded-full px-4 py-1.5 no-underline hover:text-white"
+                    >
+                      <i class={link.icon} aria-hidden="true" /> {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )
           }
         </div>
-      </div>
+      </section>
       <p class="mt-8">
         <a href="/2024">&larr; All CascadiaJS 2024 speakers</a>
       </p>
