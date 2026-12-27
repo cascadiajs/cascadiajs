@@ -1,6 +1,6 @@
 # Past Events Keep Their Talk Pages
 
-A past Event's Talk pages are served again at their legacy URLs (`/2024/talks/<slug>`, `/2025/talks/<slug>`), so links shared in slides, posts and video descriptions keep working. Each year has one route, `src/pages/<year>/talks/[slug].astro`, which reads that year's Talks from a page-local `_talks.json` beside it. The file is copied once from the legacy dataset and then left alone. The Speaker cards on the year's Frozen Snapshot link to these pages again, as they did on the legacy site.
+A past Event's Talk pages are served again at their legacy URLs (`/2024/talks/<slug>`, `/2025/talks/<slug>`), so links shared in slides, posts and video descriptions keep working. Each year has one route, `src/pages/<year>/talks/[slug].astro`, which reads that year's Talks from a page-local `_talks.json` beside it. The Talks are copied once from the legacy data and then left alone. The Speaker details are the exception: at the organizers' request they are kept current (company, location and links as they are today, not as they were at the Event), the same as for live Events in `people.json`. The Speaker cards on the year's Frozen Snapshot link to these pages again, as they did on the legacy site.
 
 This stays inside ADR-0008. The Talks are a past Event's content, which never changes again, so they belong to the Event's own pages, not to `src/shared/data/` or a Collection (ADR-0013 keeps those for live Events). A `_`-prefixed file next to the route is the same move as `_snapshot.html`: the page owns its content, and Astro does not route the file. Speakers are copied inline into each Talk rather than added to `people.json` (ADR-0017 excludes past Events), and their photos stay in the capture's asset folder (`public/images/events/<year>/speakers/`).
 
@@ -19,3 +19,5 @@ The Talks come from different sources each year, and each `_talks.json` records 
 The two routes are copies of each other, one per year, as ADR-0008 prefers to coupling two finished Events to one component.
 
 The `talkPages` option of `describeFrozenSnapshot` checks that every Speaker card links to a Talk page and that each of those pages renders.
+
+The Speaker cards inside the Frozen Snapshots (`/2024`, `/2025`) are part of the captures, so they still show each Speaker's company and location as the Event listed them. Only the Talk pages show current details.

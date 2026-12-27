@@ -6,8 +6,9 @@
     "speaker": {
       "name": "Shruti Kapoor",
       "image": "/images/events/2025/speakers/shruti-kapoor.png",
-      "company": "Content Creator",
+      "company": "Independent (Tech Educator & Content Creator)",
       "location": "Seattle, WA, USA",
+      "url": "https://shrutikapoor.dev",
       "links": [
         {
           "type": "linkedin",
@@ -16,6 +17,14 @@
         {
           "type": "x-twitter",
           "url": "https://x.com/shrutikapoor08"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/shrutikapoor08.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/shrutikapoor08"
         }
       ]
     }
@@ -28,16 +37,25 @@
     "speaker": {
       "name": "Kent C. Dodds",
       "image": "/images/events/2025/speakers/kent-dodds.png",
-      "company": "EpicAI.pro",
-      "location": "Salt Lake City, UT, USA",
+      "company": "Kent C. Dodds Tech LLC (Epic Web)",
+      "location": "Utah, USA",
+      "url": "https://kentcdodds.com",
       "links": [
         {
           "type": "linkedin",
-          "url": "https://www.linkedin.com/in/kentcdodds"
+          "url": "https://www.linkedin.com/in/kentcdodds/"
         },
         {
           "type": "x-twitter",
           "url": "https://x.com/kentcdodds"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/kentcdodds.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/kentcdodds"
         }
       ]
     }
@@ -51,7 +69,7 @@
       "name": "Jack Herrington",
       "image": "/images/events/2025/speakers/jack-herrington.png",
       "company": "Blue Collar Coder",
-      "location": "Portland, OR, USA",
+      "location": "Happy Valley, OR, USA",
       "links": [
         {
           "type": "linkedin",
@@ -60,6 +78,14 @@
         {
           "type": "x-twitter",
           "url": "https://x.com/jherr"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/jherr.dev"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/jherr"
         }
       ]
     }
@@ -71,16 +97,25 @@
     "speaker": {
       "name": "Rachel Lee Nabors",
       "image": "/images/events/2025/speakers/rachel-lee-nabors.png",
-      "company": "Dressed for Space",
+      "company": "Mima Labs",
       "location": "London, United Kingdom",
+      "url": "https://nearestnabors.com",
       "links": [
         {
           "type": "linkedin",
-          "url": "https://www.linkedin.com/in/rachelnabors/"
+          "url": "https://www.linkedin.com/in/nearestnabors/"
         },
         {
           "type": "x-twitter",
           "url": "https://x.com/rachelnabors"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/nearestnabors.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/nearestnabors"
         }
       ]
     }
@@ -92,8 +127,9 @@
     "speaker": {
       "name": "Adam Argyle",
       "image": "/images/events/2025/speakers/adam-argyle.png",
-      "company": "Indie",
+      "company": "Shopify",
       "location": "Seattle, WA, USA",
+      "url": "https://nerdy.dev",
       "links": [
         {
           "type": "linkedin",
@@ -102,6 +138,14 @@
         {
           "type": "x-twitter",
           "url": "https://x.com/argyleink"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/nerdy.dev"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/argyleink"
         }
       ]
     }
@@ -115,6 +159,7 @@
       "image": "/images/events/2025/speakers/charlie-gerard.png",
       "company": "CrowdStrike",
       "location": "Oakland, CA, USA",
+      "url": "https://charliegerard.dev",
       "links": [
         {
           "type": "linkedin",
@@ -143,11 +188,24 @@
       "name": "Sean C. Davis",
       "image": "/images/events/2025/speakers/sean-davis.png",
       "company": "Netlify",
-      "location": "Cincinnati, Ohio, USA",
+      "location": "Cincinnati, OH, USA",
+      "url": "https://www.seancdavis.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/seancdavis29/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/seancdavis29"
+        },
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/seancdavis.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/seancdavis"
         }
       ]
     }
@@ -163,8 +221,20 @@
       "location": "Seattle, WA, USA",
       "links": [
         {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/alex-clemmer/"
+        },
+        {
           "type": "x-twitter",
           "url": "https://x.com/hausdorff_space"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/hausdorff.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/hausdorff"
         }
       ]
     }
@@ -178,10 +248,19 @@
       "image": "/images/events/2025/speakers/amber-hoak.png",
       "company": "Microsoft Research",
       "location": "Seattle, WA, USA",
+      "url": "https://amberhoak.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/amberhoak/"
+        },
         {
           "type": "x-twitter",
           "url": "https://x.com/amber_hoak"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/ahoak"
         }
       ]
     }
@@ -193,13 +272,26 @@
     "speaker": {
       "name": "Annie Sexton",
       "image": "/images/events/2025/speakers/annie-sexton.png",
-      "company": "Fly.io",
+      "company": "ngrok",
       "location": "Portland, OR, USA",
       "pronouns": "she/her",
+      "url": "https://anniesexton.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/annie-sexton-11472a46/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/_anniebabannie_"
+        },
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/anniesexton.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/anniebabannie"
         }
       ]
     }
@@ -214,10 +306,19 @@
       "company": "Twilio",
       "location": "Seattle, WA, USA",
       "pronouns": "he/him/his",
+      "url": "https://www.anthonyplus.ai",
       "links": [
         {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/anthonydellavecchia/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/anthonyplusAI"
+        },
+        {
           "type": "github",
-          "url": "https://github.com/anthonyjdella/"
+          "url": "https://github.com/anthonyplusAI"
         }
       ]
     }
@@ -235,6 +336,10 @@
         {
           "type": "linkedin",
           "url": "https://www.linkedin.com/in/zalaldinov/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/zlldnv"
         }
       ]
     }
@@ -246,13 +351,26 @@
     "speaker": {
       "name": "Bree Hall",
       "image": "/images/events/2025/speakers/bree-hall.png",
-      "company": "HubSpot",
+      "company": "Sanity",
       "location": "Atlanta, GA, USA",
       "pronouns": "She/her/hers",
+      "url": "https://www.bytesofbree.com",
       "links": [
         {
           "type": "linkedin",
-          "url": "https://www.linkedin.com/in/briannahall0"
+          "url": "https://www.linkedin.com/in/briannahall0/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/bytesofbree"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/bytesofbree.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/breehall"
         }
       ]
     }
@@ -264,13 +382,26 @@
     "speaker": {
       "name": "Brittany Ellich",
       "image": "/images/events/2025/speakers/brittany-ellich.png",
-      "company": "GitHub",
+      "company": "Bluesky",
       "location": "Portland, OR, USA",
       "pronouns": "she/her",
+      "url": "https://brittanyellich.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/brittanyellich/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/brittanyellich"
+        },
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/brittanyellich.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/brittanyellich"
         }
       ]
     }
@@ -285,6 +416,7 @@
       "company": "Khan Academy",
       "location": "Seattle, WA, USA",
       "pronouns": "she/her",
+      "url": "https://catandthemachines.com",
       "links": [
         {
           "type": "linkedin",
@@ -293,10 +425,6 @@
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/catandthemachines.bsky.social"
-        },
-        {
-          "type": "globe",
-          "url": "https://catandthemachines.com"
         },
         {
           "type": "github",
@@ -313,12 +441,21 @@
       "name": "Chris Griffing",
       "image": "/images/events/2025/speakers/chris-griffing.png",
       "company": "GitKraken",
-      "location": "Redmond, WA USA",
+      "location": "Redmond, WA, USA",
       "pronouns": "he/him/his",
+      "url": "https://chrisgriffing.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/cmgriffing/"
+        },
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/cmgriffing.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/cmgriffing"
         }
       ]
     }
@@ -330,17 +467,25 @@
     "speaker": {
       "name": "Courtney Yatteau",
       "image": "/images/events/2025/speakers/courtney-yatteau.png",
-      "company": "esri",
-      "location": "Alexandria, Virginia, USA",
+      "company": "Esri",
+      "location": "Alexandria, VA, USA",
       "pronouns": "she/her/hers",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/courtneyyatteau/"
+        },
         {
           "type": "x-twitter",
           "url": "https://x.com/c_yatteau"
         },
         {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/cyatteau.bsky.social"
+        },
+        {
           "type": "github",
-          "url": "https://www.linkedin.com/in/courtneyyatteau/"
+          "url": "https://github.com/cyatteau"
         }
       ]
     }
@@ -353,10 +498,27 @@
       "name": "Dave Kiss",
       "image": "/images/events/2025/speakers/dave-kiss.png",
       "company": "Mux",
-      "location": "Cleveland, Ohio, USA",
+      "location": "Cleveland, OH, USA",
       "pronouns": "he/him/his",
       "url": "https://davekiss.com",
-      "links": []
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/davekiss/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/davekiss"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/davekiss.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/davekiss"
+        }
+      ]
     }
   },
   {
@@ -369,10 +531,23 @@
       "company": "AWS",
       "location": "Reno, NV, USA",
       "pronouns": "he/him",
+      "url": "https://www.programwitherik.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/erikhanchett/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/ErikCH"
+        },
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/erikch.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/ErikCH"
         }
       ]
     }
@@ -385,12 +560,21 @@
       "name": "Gant Laborde",
       "image": "/images/events/2025/speakers/gant-laborde.png",
       "company": "Infinite Red",
-      "location": "New Orleans, Louisiana, USA",
+      "location": "New Orleans, LA, USA",
       "pronouns": "He/him",
+      "url": "https://gantlaborde.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/gant-laborde/"
+        },
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/gantlaborde.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/GantMan"
         }
       ]
     }
@@ -407,8 +591,16 @@
       "pronouns": "she/her",
       "links": [
         {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/isabela-moreira/"
+        },
+        {
           "type": "x-twitter",
           "url": "https://x.com/isabelacmor"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/isabelacmor"
         }
       ]
     }
@@ -420,13 +612,26 @@
     "speaker": {
       "name": "Ishan Anand",
       "image": "/images/events/2025/speakers/ishan-anand.png",
-      "company": "Freelance",
+      "company": "Insight Sciences",
       "location": "Seattle, WA, USA",
       "pronouns": "he/him/his",
+      "url": "https://ishananand.com",
       "links": [
         {
           "type": "linkedin",
           "url": "https://www.linkedin.com/in/ishananand/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/ianand"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/ishananand.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/ianand"
         }
       ]
     }
@@ -438,13 +643,21 @@
     "speaker": {
       "name": "Jeremy Elbourn",
       "image": "/images/events/2025/speakers/jeremy-elbourn.png",
-      "company": "Google",
+      "company": "Databricks",
       "location": "Seattle, WA, USA",
       "pronouns": "he/him",
       "links": [
         {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/jeremy-elbourn-45968422/"
+        },
+        {
           "type": "bluesky",
           "url": "https://bsky.app/profile/jelbourn.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/jelbourn"
         }
       ]
     }
@@ -456,13 +669,21 @@
     "speaker": {
       "name": "Justin Castilla",
       "image": "/images/events/2025/speakers/justin-castilla.png",
-      "company": "Elastic",
-      "location": "Port Orchard, WA, USA",
+      "company": "Flox",
+      "location": "Seattle, WA, USA",
       "pronouns": "he/him/his",
       "links": [
         {
           "type": "linkedin",
           "url": "https://www.linkedin.com/in/justincastilla/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/justincastilla.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/justincastilla"
         }
       ]
     }
@@ -477,10 +698,19 @@
       "company": "Slalom",
       "location": "Seattle, WA, USA",
       "pronouns": "he/him/his",
+      "url": "https://gregle.dev",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/justin-rastelli/"
+        },
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/gregle.dev"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/gregle"
         }
       ]
     }
@@ -494,7 +724,16 @@
       "image": "/images/events/2025/speakers/kenny-daniel.png",
       "company": "Hyperparam",
       "location": "Seattle, WA, USA",
+      "url": "https://kennydaniel.ai",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/kennydaniel/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/platypii"
+        },
         {
           "type": "github",
           "url": "https://github.com/platypii"
@@ -509,13 +748,22 @@
     "speaker": {
       "name": "Kevin Dela Rosa",
       "image": "/images/events/2025/speakers/kevin-dela-rosa.png",
-      "company": "Cloudglue",
-      "location": "Seattle, WA, USA",
+      "company": "",
+      "location": "San Francisco, CA, USA",
       "pronouns": "he/him/his",
+      "url": "https://www.kevindelarosa.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/kdrwins/"
+        },
         {
           "type": "x-twitter",
           "url": "https://x.com/kdrwins"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/kdr"
         }
       ]
     }
@@ -530,10 +778,19 @@
       "company": "Phantom",
       "location": "Arlington, VA, USA",
       "pronouns": "she/her/hers",
+      "url": "https://maevyn.codes",
       "links": [
         {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/pzuraq/"
+        },
+        {
           "type": "bluesky",
-          "url": "https://bsky.app/profile/pzuraq.bsky.social"
+          "url": "https://bsky.app/profile/maevyn.codes"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/pzuraq"
         }
       ]
     }
@@ -552,6 +809,18 @@
         {
           "type": "linkedin",
           "url": "https://www.linkedin.com/in/ryanroemer/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/ryan_roemer"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/ryan-roemer.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/ryan-roemer"
         }
       ]
     }
@@ -566,10 +835,23 @@
       "company": "OpenAI",
       "location": "Minneapolis, MN, USA",
       "pronouns": "he/him",
+      "url": "https://www.kevin.mn",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/kevinwhinnery/"
+        },
         {
           "type": "x-twitter",
           "url": "https://x.com/kevinwhinnery"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/kevin.mn"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/kwhinnery"
         }
       ]
     }
@@ -581,13 +863,25 @@
     "speaker": {
       "name": "Craig Dennis",
       "image": "/images/events/2025/speakers/craig-dennis.png",
-      "company": "Cloudflare",
+      "company": "OpenAI",
       "location": "Portland, OR, USA",
       "pronouns": "he/him/his",
       "links": [
         {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/craigsdennis/"
+        },
+        {
           "type": "x-twitter",
           "url": "https://x.com/craigsdennis"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/craigsdennis.dev"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/craigsdennis"
         }
       ]
     }
@@ -601,10 +895,23 @@
       "image": "/images/events/2025/speakers/jason-mayes.png",
       "company": "Google",
       "location": "San Francisco, CA, USA",
+      "url": "https://www.jasonmayes.com",
       "links": [
         {
           "type": "linkedin",
-          "url": "https://www.linkedin.com/in/webai"
+          "url": "https://www.linkedin.com/in/webai/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/jason_mayes"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/webai.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/jasonmayes"
         }
       ]
     }
@@ -616,12 +923,25 @@
     "speaker": {
       "name": "Phil Nash",
       "image": "/images/events/2025/speakers/phil-nash.png",
-      "company": "IBM",
+      "company": "Resend",
       "location": "Melbourne, Australia",
+      "url": "https://philna.sh",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/philnash/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/philnash"
+        },
         {
           "type": "bluesky",
           "url": "https://bsky.app/profile/philna.sh"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/philnash"
         }
       ]
     }
@@ -637,8 +957,16 @@
       "location": "Vancouver, BC, Canada",
       "links": [
         {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/quinn-blenkinsop/"
+        },
+        {
           "type": "bluesky",
           "url": "https://bsky.app/profile/quinnb.dev"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/qw-in"
         }
       ]
     }
@@ -652,10 +980,23 @@
       "image": "/images/events/2025/speakers/dominik-kundel.png",
       "company": "OpenAI",
       "location": "San Francisco, CA, USA",
+      "url": "https://dkundel.com",
       "links": [
         {
-          "type": "twitter",
-          "url": "https://twitter.com/dkundel"
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/dkundel/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/dkundel"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/dkundel.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/dkundel"
         }
       ]
     }
@@ -667,20 +1008,25 @@
     "speaker": {
       "name": "Will Klein",
       "image": "/images/events/2025/speakers/will-klein.png",
-      "company": "North",
-      "location": "Longmont, Colorado, USA",
+      "company": "Toolspace",
+      "location": "Hartford, CT, USA",
+      "url": "https://www.willklein.co",
       "links": [
-        {
-          "type": "x-twitter",
-          "url": "https://x.com/willklein_"
-        },
         {
           "type": "linkedin",
           "url": "https://www.linkedin.com/in/willklein/"
         },
         {
+          "type": "x-twitter",
+          "url": "https://x.com/willklein_"
+        },
+        {
           "type": "bluesky",
           "url": "https://bsky.app/profile/willkle.in"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/willklein"
         }
       ]
     }
@@ -692,16 +1038,25 @@
     "speaker": {
       "name": "Erin Mikail Staples",
       "image": "/images/events/2025/speakers/erin-staples.png",
-      "company": "Galileo",
-      "location": "Brooklyn, NY USA",
+      "company": "Tiger Data",
+      "location": "Brooklyn, NY, USA",
+      "url": "https://www.erinmikailstaples.com",
       "links": [
         {
-          "type": "twitter",
-          "url": "https://twitter.com/erinmikail"
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/erinmikail/"
         },
         {
-          "type": "linkedin",
-          "url": "https://linkedin.com/in/erinmikail"
+          "type": "x-twitter",
+          "url": "https://x.com/erinmikail"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/erinmikail.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/erinmikailstaples"
         }
       ]
     }
@@ -713,10 +1068,19 @@
     "speaker": {
       "name": "Allan Deutsch",
       "image": "/images/events/2025/speakers/allan-deutsch.png",
-      "company": "DocDuck.dev",
+      "company": "Doc Duck",
       "location": "Seattle, WA, USA",
       "pronouns": "he/him/his",
+      "url": "https://allandeutsch.com",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/allandeutsch/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/allandeutsch.com"
+        },
         {
           "type": "github",
           "url": "https://github.com/masstronaut"
@@ -731,13 +1095,18 @@
     "speaker": {
       "name": "Melkeydev",
       "image": "/images/events/2025/speakers/melkeydev.png",
-      "company": "Freelance",
-      "location": "Seattle, WA, USA",
+      "company": "Vercel",
+      "location": "San Francisco, CA, USA",
       "pronouns": "he/him/his",
+      "url": "https://www.melkey.dev",
       "links": [
         {
           "type": "x-twitter",
           "url": "https://x.com/MelkeyDev"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/Melkeydev"
         }
       ]
     }
@@ -749,9 +1118,13 @@
     "speaker": {
       "name": "Jarod Reyes",
       "image": "/images/events/2025/speakers/jarod-reyes.png",
-      "company": "SignalFire",
+      "company": "Sanity",
       "location": "San Diego, CA, USA",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/jarodreyes/"
+        },
         {
           "type": "x-twitter",
           "url": "https://x.com/jreyesdev"
@@ -766,10 +1139,18 @@
     "speaker": {
       "name": "Kevin Leneway",
       "image": "/images/events/2025/speakers/kevin-leneway.png",
-      "company": "Pioneer Square Labs",
+      "company": "OpenAI",
       "location": "Seattle, WA, USA",
       "pronouns": "he/him/his",
       "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/kleneway/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/kleneway"
+        },
         {
           "type": "github",
           "url": "https://github.com/kleneway"
@@ -792,8 +1173,16 @@
           "url": "https://www.linkedin.com/in/ioanachiorean/"
         },
         {
+          "type": "x-twitter",
+          "url": "https://x.com/ioana_cis"
+        },
+        {
           "type": "bluesky",
           "url": "https://bsky.app/profile/ioanacis.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/ioana-chiorean"
         }
       ]
     }
@@ -806,7 +1195,7 @@
       "name": "Atai Barkai",
       "image": "/images/events/2025/speakers/atai-barkai.png",
       "company": "CopilotKit",
-      "location": "Seattle, WA, USA",
+      "location": "Bellevue, WA, USA",
       "links": [
         {
           "type": "linkedin",
@@ -815,6 +1204,10 @@
         {
           "type": "x-twitter",
           "url": "https://x.com/ataiiam"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/ataibarkai"
         }
       ]
     }
@@ -828,6 +1221,7 @@
       "image": "/images/events/2025/speakers/andy-luly.png",
       "company": "Onebrief",
       "location": "Seattle, WA, USA",
+      "url": "https://www.andrewluly.com",
       "links": [
         {
           "type": "linkedin",

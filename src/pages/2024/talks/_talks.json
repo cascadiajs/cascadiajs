@@ -7,9 +7,27 @@
     "speaker": {
       "name": "Rizel Scarlett",
       "image": "/images/events/2024/speakers/rizel-scarlett.jpg",
-      "company": "",
+      "company": "Deepgram",
       "location": "Boston, MA, USA",
-      "links": []
+      "url": "https://blackgirlbytes.dev",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/rizel-bobb-semple/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/blackgirlbytes"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/blackgirlbytes.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/blackgirlbytes"
+        }
+      ]
     }
   },
   {
@@ -22,7 +40,21 @@
       "image": "/images/events/2024/speakers/john-pham.jpg",
       "company": "Vercel",
       "location": "Seattle, WA, USA",
-      "links": []
+      "url": "https://pham.codes",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/johnphamous/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/johnphamous"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/JohnPhamous"
+        }
+      ]
     }
   },
   {
@@ -33,9 +65,27 @@
     "speaker": {
       "name": "Shruti Kapoor",
       "image": "/images/events/2024/speakers/shruti-kapoor.jpg",
-      "company": "Slack",
-      "location": "Washington, DC, USA",
-      "links": []
+      "company": "Independent (Tech Educator & Content Creator)",
+      "location": "Seattle, WA, USA",
+      "url": "https://shrutikapoor.dev",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/shrutikapoor08/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/shrutikapoor08"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/shrutikapoor08.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/shrutikapoor08"
+        }
+      ]
     }
   },
   {
@@ -46,9 +96,19 @@
     "speaker": {
       "name": "Logan Gore",
       "image": "/images/events/2024/speakers/logan-gore.jpg",
-      "company": "Stytch",
+      "company": "Twilio",
       "location": "Seattle, WA, USA",
-      "links": []
+      "url": "https://logangore.dev",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/logan-gore/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/gorel"
+        }
+      ]
     }
   },
   {
@@ -61,7 +121,20 @@
       "image": "/images/events/2024/speakers/henri-helvetica.jpg",
       "company": "command-h",
       "location": "Toronto, Canada",
-      "links": []
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/henri-helvetica/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/HenriHelvetica"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/henrihelvetica.bsky.social"
+        }
+      ]
     }
   },
   {
@@ -72,9 +145,27 @@
     "speaker": {
       "name": "Tejas Kumar",
       "image": "/images/events/2024/speakers/tejas-kumar.jpg",
-      "company": "Consultant @ DevRel",
+      "company": "IBM",
       "location": "Berlin, Germany",
-      "links": []
+      "url": "https://tej.as",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/tejasq/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/TejasKumar_"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/tej.as"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/TejasQ"
+        }
+      ]
     }
   },
   {
@@ -87,7 +178,21 @@
       "image": "/images/events/2024/speakers/molly-jean-bennett.jpg",
       "company": "Grow Therapy",
       "location": "Portland, OR, USA",
-      "links": []
+      "url": "https://www.mollyjeanbennett.com",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/mollyjeanbennett/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/mollyjeanbennett.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/MollyJeanB"
+        }
+      ]
     }
   },
   {
@@ -98,9 +203,22 @@
     "speaker": {
       "name": "Tracy Lee",
       "image": "/images/events/2024/speakers/tracy-lee.jpg",
-      "company": "This Dot",
+      "company": "This Dot Labs",
       "location": "Atlanta, GA, USA",
-      "links": []
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/tracyslee/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/ladyleet"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/ladyleet"
+        }
+      ]
     }
   },
   {
@@ -112,8 +230,22 @@
       "name": "Geoff Rich",
       "image": "/images/events/2024/speakers/geoff-rich.jpg",
       "company": "Ordergroove",
-      "location": "Tacoma, WA, USA",
-      "links": []
+      "location": "Seattle, WA, USA",
+      "url": "https://geoffrich.net",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/geoff-rich-745507144/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/geoffrich.net"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/geoffrich"
+        }
+      ]
     }
   },
   {
@@ -124,9 +256,23 @@
     "speaker": {
       "name": "Tyler Sticka",
       "image": "/images/events/2024/speakers/tyler-sticka.jpg",
-      "company": "Cloud Four",
+      "company": "The Type Founders",
       "location": "Portland, OR, USA",
-      "links": []
+      "url": "https://tylersticka.com",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/tylersticka/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/tylersticka.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/tylersticka"
+        }
+      ]
     }
   },
   {
@@ -137,9 +283,27 @@
     "speaker": {
       "name": "Josh Goldberg",
       "image": "/images/events/2024/speakers/josh-goldberg.jpg",
-      "company": "Freelance / Open Source",
-      "location": "Philadelphia, PA, USA",
-      "links": []
+      "company": "Sentry",
+      "location": "Somerville, MA, USA",
+      "url": "https://www.joshuakgoldberg.com",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/joshuakgoldbergcodes/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/JoshuaKGoldberg"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/joshuakgoldberg.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/JoshuaKGoldberg"
+        }
+      ]
     }
   },
   {
@@ -150,9 +314,27 @@
     "speaker": {
       "name": "Jason Lengstorf",
       "image": "/images/events/2024/speakers/jason-lengstorf.jpg",
-      "company": "Learn With Jason",
+      "company": "CodeTV",
       "location": "Portland, OR, USA",
-      "links": []
+      "url": "https://jason.energy",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/jlengstorf/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/jlengstorf"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/jason.energy"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/jlengstorf"
+        }
+      ]
     }
   },
   {
@@ -163,9 +345,27 @@
     "speaker": {
       "name": "Rachel Lee Nabors",
       "image": "/images/events/2024/speakers/rachel-lee-nabors.jpg",
-      "company": "Consultant",
-      "location": "London, UK",
-      "links": []
+      "company": "Mima Labs",
+      "location": "London, United Kingdom",
+      "url": "https://nearestnabors.com",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/nearestnabors/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/rachelnabors"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/nearestnabors.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/nearestnabors"
+        }
+      ]
     }
   },
   {
@@ -191,7 +391,21 @@
       "image": "/images/events/2024/speakers/jacob-lee.jpg",
       "company": "LangChain",
       "location": "San Francisco, CA, USA",
-      "links": []
+      "url": "https://jacobscript.dev",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/jacoblee93/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/Hacubu"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/jacoblee93"
+        }
+      ]
     }
   },
   {
@@ -202,9 +416,27 @@
     "speaker": {
       "name": "Shawn Swyx Wang",
       "image": "/images/events/2024/speakers/swyx.jpg",
-      "company": "smol.ai",
+      "company": "Cognition",
       "location": "San Francisco, CA, USA",
-      "links": []
+      "url": "https://www.swyx.io",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/shawnswyxwang/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/swyx"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/swyx.io"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/swyxio"
+        }
+      ]
     }
   },
   {
@@ -230,10 +462,23 @@
       "image": "/images/events/2024/speakers/aaron-gustafson.jpg",
       "company": "Microsoft",
       "location": "Seattle, WA, USA",
+      "url": "https://www.aaron-gustafson.com",
       "links": [
         {
-          "type": "twitter",
-          "url": "https://twitter.com/aarongustafson"
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/aarongustafson/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/aarongustafson"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/aaron-gustafson.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/aarongustafson"
         }
       ]
     }
@@ -246,9 +491,27 @@
     "speaker": {
       "name": "Aiden Bai",
       "image": "/images/events/2024/speakers/aiden-bai.jpg",
-      "company": "million.dev",
+      "company": "Million",
       "location": "San Francisco, CA, USA",
-      "links": []
+      "url": "https://aidenybai.com",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/aidenbai/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/aidenybai"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/aidenybai.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/aidenybai"
+        }
+      ]
     }
   },
   {
@@ -261,10 +524,23 @@
       "image": "/images/events/2024/speakers/dominic-farolino.jpg",
       "company": "Google",
       "location": "Cambridge, MA, USA",
+      "url": "https://domfarolino.com",
       "links": [
         {
-          "type": "twitter",
-          "url": "https://twitter.com/domfarolino"
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/domfarolino/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/domfarolino"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/domfarolino.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/domfarolino"
         }
       ]
     }
@@ -277,9 +553,22 @@
     "speaker": {
       "name": "Kristen M Thayer",
       "image": "/images/events/2024/speakers/kristen-thayer.jpg",
-      "company": "Seesaw Learning",
+      "company": "",
       "location": "Seattle, WA, USA",
-      "links": []
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/kristen-thayer-25616051/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/kristenmthayer.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/kristenmthayer"
+        }
+      ]
     }
   },
   {
@@ -290,12 +579,25 @@
     "speaker": {
       "name": "Brian Leroux",
       "image": "/images/events/2024/speakers/brian-leroux.jpg",
-      "company": "Begin",
+      "company": "Sanity",
       "location": "Vancouver, BC, Canada",
+      "url": "https://webdev.rip",
       "links": [
         {
-          "type": "twitter",
-          "url": "https://twitter.com/brianleroux"
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/brianleroux/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/brianleroux"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/brianleroux.bsky.social"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/brianleroux"
         }
       ]
     }
