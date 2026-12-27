@@ -25,6 +25,7 @@ export function describeFrozenSnapshot({
   sampleText,
   deadAssets = [],
   pastEventBanner = false,
+  talkPages = false,
 }: {
   year: string;
   title: string;
@@ -34,6 +35,8 @@ export function describeFrozenSnapshot({
   deadAssets?: string[];
   /** Whether the page starts with PastEventBanner. */
   pastEventBanner?: boolean;
+  /** Whether its Speaker cards link to the Event's restored Talk pages (ADR-0018). */
+  talkPages?: boolean;
 }) {
   test.describe(`${year} Frozen Snapshot`, () => {
     test.beforeEach(async ({ page, baseURL }) => {
@@ -81,14 +84,25 @@ export function describeFrozenSnapshot({
       await expect(banner.getByRole("link")).toHaveAttribute("href", "/");
     });
 
-    test("its Speaker cards keep their hover overlay but aren't links", async ({
+    test(`its Speaker cards keep their hover overlay and ${talkPages ? "link to their Talk pages" : "aren't links"}`, async ({
       page,
     }) => {
       await page.setViewportSize(DESKTOP);
       await page.goto(`/${year}`);
       const cards = page.locator("talks-item .talk-item");
-      expect(await cards.count()).toBeGreaterThan(0);
-      await expect(page.locator("talks-item a")).toHaveCount(0);
+      const count = await cards.count();
+      expect(count).toBeGreaterThan(0);
+      const links = page.locator("talks-item a");
+      if (talkPages) {
+        await expect(links).toHaveCount(count);
+        for (const href of await links.evaluateAll((as) =>
+          as.map((a) => a.getAttribute("href")!),
+        )) {
+          expect(href).toMatch(new RegExp(`^/${year}/talks/[a-z0-9-]+$`));
+        }
+      } else {
+        await expect(links).toHaveCount(0);
+      }
       const overlay = cards.first().locator(".overlay");
       await expect(overlay).toHaveCSS("opacity", "0");
       // Hover again until it shows: images loading late can shift the card
@@ -98,6 +112,31 @@ export function describeFrozenSnapshot({
         await expect(overlay).toHaveCSS("opacity", "1", { timeout: 1000 });
       }).toPass();
     });
+
+    if (talkPages) {
+      test("each Talk page it links to renders the Talk and its Speaker", async ({
+        page,
+      }) => {
+        await page.goto(`/${year}`);
+        const hrefs = await page
+          .locator("talks-item a")
+          .evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+        for (const href of hrefs) {
+          const response = await page.goto(href, {
+            waitUntil: "domcontentloaded",
+          });
+          expect(response?.status(), href).toBe(200);
+          await expect(page.locator(".page-title h1"), href).not.toBeEmpty();
+          await expect(page.locator(".cjs-past-event-banner")).toBeVisible();
+          await expect(page.locator(".cjs-past-talk-speaker img")).toHaveCount(
+            1,
+          );
+          await expect(
+            page.locator(`.cjs-past-talk a[href="/${year}"]`),
+          ).toHaveCount(1);
+        }
+      });
+    }
 
     test("its nav shows only the logo, linked to the Event root", async ({
       page,

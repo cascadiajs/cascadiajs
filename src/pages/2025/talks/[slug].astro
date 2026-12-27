@@ -1,0 +1,115 @@
+---
+import { marked } from "marked";
+import Layout from "@layouts/Layout.astro";
+import SimplePage from "@layouts/SimplePage.astro";
+import MarkdownContent from "@components/MarkdownContent.astro";
+import talks from "./_talks.json";
+
+/**
+ * A 2025 Talk page, restored at its legacy URL so links shared during and
+ * after the Event keep working (ADR-0018). The 2025 Event is a Frozen
+ * Snapshot (ADR-0008), so its Talks live in this page's own `_talks.json`,
+ * copied once from the legacy dataset, not in `src/shared/data/` or a
+ * Collection, and the Speaker is rendered here rather than through
+ * PersonDetail, so a change to a live component can't change this page.
+ */
+
+type PastTalk = (typeof talks)[number] & { yt?: string };
+
+export function getStaticPaths() {
+  return talks.map((talk) => ({
+    params: { slug: talk.slug },
+    props: { talk: talk as PastTalk },
+  }));
+}
+
+const { talk } = Astro.props as { talk: PastTalk };
+const { title, abstract, yt, speaker } = talk;
+const pronouns = "pronouns" in speaker ? speaker.pronouns : undefined;
+const url = "url" in speaker ? speaker.url : undefined;
+const abstractHtml = marked.parse(abstract) as string;
+const iconClass = (type: string) =>
+  type === "globe" ? "fa fa-globe" : `fa-brands fa-${type}`;
+---
+
+<Layout
+  title={`CascadiaJS 2025 | Speakers | ${speaker.name}`}
+  description={title}
+  ogImage="/images/events/2025/social-sharing-general.png"
+  pastEvent
+>
+  <SimplePage title={title}>
+    <div class="cjs-past-talk">
+      <MarkdownContent>
+        <div set:html={abstractHtml} />
+      </MarkdownContent>
+      {
+        yt && (
+          <div>
+            <iframe
+              width="560"
+              height="315"
+              src={`https://www.youtube.com/embed/${yt}`}
+              title="YouTube video player"
+              class="max-w-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            />
+          </div>
+        )
+      }
+      <h2 class="text-32">About {speaker.name}</h2>
+      <div class="cjs-past-talk-speaker md:flex">
+        <img
+          src={speaker.image}
+          alt={`photo of ${speaker.name}`}
+          class="h-75 w-75 max-w-75 shrink-0 object-cover"
+          width="300"
+          height="300"
+        />
+        <div class="mt-4 md:mt-0 md:ml-4 md:flex-1">
+          <h3>Location</h3>
+          <p>{speaker.location}</p>
+          <h3>Company</h3>
+          <p>{speaker.company}</p>
+          {
+            pronouns && (
+              <>
+                <h3>Pronouns</h3>
+                <p>{pronouns}</p>
+              </>
+            )
+          }
+          {
+            (url || speaker.links.length > 0) && (
+              <>
+                <h3>Links</h3>
+                <div>
+                  {url && (
+                    <p>
+                      <i class="fa fa-globe" />{" "}
+                      <a target="_blank" href={url}>
+                        {url.split("://")[1] ?? url}
+                      </a>
+                    </p>
+                  )}
+                  {speaker.links.map((link) => (
+                    <p>
+                      <i class={iconClass(link.type)} />{" "}
+                      <a target="_blank" href={link.url}>
+                        {link.url}
+                      </a>
+                    </p>
+                  ))}
+                </div>
+              </>
+            )
+          }
+        </div>
+      </div>
+      <p class="mt-8">
+        <a href="/2025">&larr; All CascadiaJS 2025 speakers</a>
+      </p>
+    </div>
+  </SimplePage>
+</Layout>

@@ -1,0 +1,839 @@
+[
+  {
+    "slug": "react-and-nextjs-in-2025",
+    "title": "React & Next.js in 2025",
+    "abstract": "Explore practical best practices for building fast, maintainable, accessible web apps in 2025. From state management myths to hybrid rendering, code splitting, caching, server actions, and accessibility.",
+    "speaker": {
+      "name": "Shruti Kapoor",
+      "image": "/images/events/2025/speakers/shruti-kapoor.png",
+      "company": "Content Creator",
+      "location": "Seattle, WA, USA",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/shrutikapoor08/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/shrutikapoor08"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "the-new-user-interaction-model",
+    "title": "The New User Interaction Model",
+    "abstract": "For decades, users have interacted with our applications using links and forms, but that's not enough for users anymore. They want to use natural language. Let's talk about how that changes what we build.",
+    "yt": "bcaurwoNHis",
+    "speaker": {
+      "name": "Kent C. Dodds",
+      "image": "/images/events/2025/speakers/kent-dodds.png",
+      "company": "EpicAI.pro",
+      "location": "Salt Lake City, UT, USA",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/kentcdodds"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/kentcdodds"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tanstack-is-your-new-favorite-framework",
+    "title": "TanStack Is Your New Favorite Framework",
+    "abstract": "You might know TanStack from the awesome React-Query framework that is used in 25% of all React apps. Well TanStack is a lot more than that. TanStack Start is a cutting edge React framework that competes with NextJS and might end up being your new favorite framework. Let's have a look and get you Started today.",
+    "yt": "uy2WSS1MjGM",
+    "speaker": {
+      "name": "Jack Herrington",
+      "image": "/images/events/2025/speakers/jack-herrington.png",
+      "company": "Blue Collar Coder",
+      "location": "Portland, OR, USA",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/jherr/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/jherr"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "the-death-of-the-browser",
+    "title": "The Death of the Browser",
+    "abstract": "What is the Web without a browser? Through Chrome, Google has been supporting and stewarding the growth of the web as an ads-supported economy. Now, AI Agents and MCP threaten to change everything. Some might say the Web is about to die, but maybe it is about to be reborn like a phoenix. ",
+    "speaker": {
+      "name": "Rachel Lee Nabors",
+      "image": "/images/events/2025/speakers/rachel-lee-nabors.png",
+      "company": "Dressed for Space",
+      "location": "London, United Kingdom",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/rachelnabors/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/rachelnabors"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "oops-css-got-away-from-me-send-halp",
+    "title": "Oops, CSS Got Away From Me… Send Halp!",
+    "abstract": "A fast paced, animated, and jam packed tik-talk on CSS features from the past ~5 years. CSS has moved so fast, don't feel bad you aren't all caught up, no one is. This talk will teach you as many things as possible while providing good examples of practical use cases. Syntax, typography, color, architecture, and more.",
+    "speaker": {
+      "name": "Adam Argyle",
+      "image": "/images/events/2025/speakers/adam-argyle.png",
+      "company": "Indie",
+      "location": "Seattle, WA, USA",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/adamargyle/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/argyleink"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "motion-control-with-multimodal-ai",
+    "title": "Motion Control With Multimodal AI",
+    "abstract": "What if you could use multimodal LLMs to interact with websites or IoT devices using motion control? As advancements in multimodal AI offer new opportunities to push the boundaries of what can be done with this technology, I started wondering how it could be leveraged from the perspective of human-computer interaction. In this talk, I will take you through my research experimenting with building motion-controlled prototypes using LLMs in JavaScript.",
+    "speaker": {
+      "name": "Charlie Gerard",
+      "image": "/images/events/2025/speakers/charlie-gerard.png",
+      "company": "CrowdStrike",
+      "location": "Oakland, CA, USA",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/charliegerard/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/devdevcharlie"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/devdevcharlie.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/charliegerard"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "seeing-beyond-the-framework-illusion",
+    "title": "Seeing Beyond the Framework Illusion",
+    "abstract": "We defend our beloved frameworks passionately. But what are they actually doing for us? Watch as I build the same app with and without a framework, revealing their true role and curing your framework FOMO.",
+    "speaker": {
+      "name": "Sean C. Davis",
+      "image": "/images/events/2025/speakers/sean-davis.png",
+      "company": "Netlify",
+      "location": "Cincinnati, Ohio, USA",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/seancdavis.com"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lies-i-was-told-about-collaborative-editing",
+    "title": "Lies I Was Told About Collaborative Editing",
+    "abstract": "You use Linear and Notion. You've read the blog posts about \"sync engines\" and \"local first\" software. You want that kind of product experience too, so you install some fancy CRDT libraries and expect things to Just Work™. Well, you're about to learn what we're going to discuss in this talk: that this problem is perhaps not so simple after all.",
+    "speaker": {
+      "name": "Alex Clemmer",
+      "image": "/images/events/2025/speakers/alex-clemmer.png",
+      "company": "Moment",
+      "location": "Seattle, WA, USA",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/hausdorff_space"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "unlocking-user-insights-with-llms-to-design-smarter-ui-and-flows",
+    "title": "Unlocking User Insights with LLMs to Design Smarter UI and Flows",
+    "abstract": "Discover how LLM-based classifiers can reveal insights into user behavior, enhance user flows, and pave the way for personalized, dynamic experiences. Explore future directions for smarter UI design.",
+    "speaker": {
+      "name": "Amber Hoak",
+      "image": "/images/events/2025/speakers/amber-hoak.png",
+      "company": "Microsoft Research",
+      "location": "Seattle, WA, USA",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/amber_hoak"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "javascript-the-origin-story",
+    "title": "JavaScript: The Origin Story",
+    "abstract": "JavaScript wasn't always the cool kid on the block. In this talk, we'll follow how a lil 10-day hackathon became the cornerstone of modern web dev.",
+    "speaker": {
+      "name": "Annie Sexton",
+      "image": "/images/events/2025/speakers/annie-sexton.png",
+      "company": "Fly.io",
+      "location": "Portland, OR, USA",
+      "pronouns": "she/her",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/anniesexton.com"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ai-powered-magic-live-on-stage",
+    "title": "AI-Powered Magic, Live on Stage",
+    "abstract": "Experience a magic show like no other—powered by AI. In this interactive session, you'll witness illusions built using AI, Twilio, code, & real magic. Dev or not, you'll leave wondering: Did AI just read my mind?",
+    "speaker": {
+      "name": "Anthony Dellavecchia",
+      "image": "/images/events/2025/speakers/anthony-dellavecchia.png",
+      "company": "Twilio",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/anthonyjdella/"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "third-party-scripts-surviving-the-wild-west-of-the-web",
+    "title": "Third-Party Scripts, Surviving the Wild West of the Web",
+    "abstract": "As third-party script developers, we constantly work in environments we don't fully control. We must handle unexpected issues introduced by different browsers, quirky customizations made by the primary developer team, and security restrictions we can't easily bypass. In this introductory-level session, I will share first-hand experiences and practical guidance derived from building and deploying third-party scripts to improve your team's confidence and workflow efficiency.",
+    "speaker": {
+      "name": "Anton Zalaldinov",
+      "image": "/images/events/2025/speakers/anton-zalaldinov.png",
+      "company": "Affirm",
+      "location": "Vancouver, BC, Canada",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/zalaldinov/"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "coding-for-the-senses",
+    "title": "Coding for the Senses",
+    "abstract": "Explore how to code for sight, sound, touch, and more! Learn how creative frontend tools can turn websites into full-sensory experiences that feel as good as they function.",
+    "speaker": {
+      "name": "Bree Hall",
+      "image": "/images/events/2025/speakers/bree-hall.png",
+      "company": "HubSpot",
+      "location": "Atlanta, GA, USA",
+      "pronouns": "She/her/hers",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/briannahall0"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "from-rewrites-to-ai-agents-for-app-modernization",
+    "title": "From Rewrites to AI Agents for App Modernization",
+    "abstract": "Break the costly rewrite cycle. Learn how AI agents can continuously modernize your codebase by automatically removing tech debt, keeping apps current without disruptive rewrites.",
+    "speaker": {
+      "name": "Brittany Ellich",
+      "image": "/images/events/2025/speakers/brittany-ellich.png",
+      "company": "GitHub",
+      "location": "Portland, OR, USA",
+      "pronouns": "she/her",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/brittanyellich.com"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ai-and-accessibility-we-got-a-lot-to-talk-about",
+    "title": "AI and Accessibility: We Got a Lot to Talk About",
+    "abstract": "In the rapidly evolving landscape of technology, Artificial Intelligence (AI) stands out as a game-changer our industry. But what are the implications for accessibility and building compliant and inclusive experiences?\n\nIn this talk, we will discuss AI and accessibility in all its nuances. From significant advancements that improve experiences for all users to major concerns around the ethics and organizational investments in accessibility, we will cover it all. Either way, AI is here and we got a lot to talk about to ensure accessibility remains at the forefront of our work.",
+    "speaker": {
+      "name": "Cat Johnson",
+      "image": "/images/events/2025/speakers/cat-johnson.png",
+      "company": "Khan Academy",
+      "location": "Seattle, WA, USA",
+      "pronouns": "she/her",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/catandthemachines/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/catandthemachines.bsky.social"
+        },
+        {
+          "type": "globe",
+          "url": "https://catandthemachines.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/catandthemachines"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "atproto-can-be-as-simple-as-a-websocket",
+    "title": "ATProto Can Be as Simple as a WebSocket",
+    "abstract": "This lightning talk will cover the basics of ATProto and its decentralized nature. We'll also see how simple it can be to listen to every message from Bluesky using a few lines of WebSocket code.",
+    "speaker": {
+      "name": "Chris Griffing",
+      "image": "/images/events/2025/speakers/chris-griffing.png",
+      "company": "GitKraken",
+      "location": "Redmond, WA USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/cmgriffing.bsky.social"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ai-powered-gamification-for-the-web",
+    "title": "AI-Powered Gamification for the Web",
+    "abstract": "Discover how to bring AI-powered gamification to your projects with adaptive difficulty, live sentiment feedback, and dynamic content that learns from user actions.",
+    "speaker": {
+      "name": "Courtney Yatteau",
+      "image": "/images/events/2025/speakers/courtney-yatteau.png",
+      "company": "esri",
+      "location": "Alexandria, Virginia, USA",
+      "pronouns": "she/her/hers",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/c_yatteau"
+        },
+        {
+          "type": "github",
+          "url": "https://www.linkedin.com/in/courtneyyatteau/"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lets-destroy-the-video-player",
+    "title": "Let's Destroy the Video Player",
+    "abstract": "Every video player looks the same until you rebuild one with Three.js, simulated physics, and some 90s arcade chaos.",
+    "speaker": {
+      "name": "Dave Kiss",
+      "image": "/images/events/2025/speakers/dave-kiss.png",
+      "company": "Mux",
+      "location": "Cleveland, Ohio, USA",
+      "pronouns": "he/him/his",
+      "url": "https://davekiss.com",
+      "links": []
+    }
+  },
+  {
+    "slug": "when-vibe-coding-isnt-good-enough",
+    "title": "When Vibe Coding Isn't Good Enough",
+    "abstract": "Do you vibe code? In this talk we'll look at an alternate way of dealing with prompts as you build your frontend applications using AI agentic editors. We'll look at the pros and cons of \"design driven prompting\" and how you can use it to create your next app.",
+    "speaker": {
+      "name": "Erik Hanchett",
+      "image": "/images/events/2025/speakers/erik-hanchett.png",
+      "company": "AWS",
+      "location": "Reno, NV, USA",
+      "pronouns": "he/him",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/erikch.bsky.social"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "think-fast-ondevice-vector-features",
+    "title": "Think Fast: OnDevice Vector Features",
+    "abstract": "Did you know a phone could do that? Integrate on-device AI qualities into your React Native apps. The future is real-time, offline intelligence. In this session, we'll explore providing contextual information—all without relying on the cloud. ",
+    "speaker": {
+      "name": "Gant Laborde",
+      "image": "/images/events/2025/speakers/gant-laborde.png",
+      "company": "Infinite Red",
+      "location": "New Orleans, Louisiana, USA",
+      "pronouns": "He/him",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/gantlaborde.com"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "becoming-a-code-review-champ",
+    "title": "Becoming a Code Review Champ",
+    "abstract": "Reviewing code is every engineer's responsibility! Learn some strategies to become a code review champ for your team, while fostering a culture of mentorship and learning.",
+    "speaker": {
+      "name": "Isabela McLenachen",
+      "image": "/images/events/2025/speakers/isabela-mclenachen.png",
+      "company": "Disney",
+      "location": "Seattle, WA, USA",
+      "pronouns": "she/her",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/isabelacmor"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "view-source-for-ai-gpt-in-vanilla-javascript",
+    "title": "View Source for AI: GPT in Vanilla JavaScript",
+    "abstract": "We'll demystify LLM internals for web developers using a real LLM implemented entirely in vanilla JavaScript that runs in the browser. No Ph.D. needed!",
+    "speaker": {
+      "name": "Ishan Anand",
+      "image": "/images/events/2025/speakers/ishan-anand.png",
+      "company": "Freelance",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/ishananand/"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "theres-no-such-thing-as-web-components",
+    "title": "There's No Such Thing As Web Components",
+    "abstract": "How do web components work? Are they fast? When does it make sense to use them? The answer is is more nuanced than you might think because, as it turns out, there's no such thing as web components. ",
+    "speaker": {
+      "name": "Jeremy Elbourn",
+      "image": "/images/events/2025/speakers/jeremy-elbourn.png",
+      "company": "Google",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/jelbourn.bsky.social"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "observability-now-building-a-case-for-hybrid-instrumentation",
+    "title": "Observability Now! Building a Case for Hybrid Instrumentation",
+    "abstract": "Observability isn't one-size-fits-all. This talk shows how combining OpenTelemetry's automatic and manual instrumentation gives you fast setup and deep insight. Learn to filter noise, add custom spans, and turn raw telemetry into real understanding. All with open source tech!",
+    "speaker": {
+      "name": "Justin Castilla",
+      "image": "/images/events/2025/speakers/justin-castilla.png",
+      "company": "Elastic",
+      "location": "Port Orchard, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/justincastilla/"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "whats-in-your-head",
+    "title": "What's in Your < head >",
+    "abstract": "A quick refresher on the &lt;head&gt; element: dive into metadata, script, and style tags, and learn to craft platform-specific link previews to control how your site appears across the web.",
+    "speaker": {
+      "name": "Justin Rastelli",
+      "image": "/images/events/2025/speakers/justin-rastelli.png",
+      "company": "Slalom",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/gregle.dev"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pushing-the-limits-of-big-data-in-the-browser",
+    "title": "Pushing the Limits of Big Data in the Browser",
+    "abstract": "A radical new take on how to architect large data applications entirely in JavaScript – no python required. This talk covers how I built the open-source libraries Hyparquet and HighTable for loading Apache Parquet files client-side in the browser.",
+    "speaker": {
+      "name": "Kenny Daniel",
+      "image": "/images/events/2025/speakers/kenny-daniel.png",
+      "company": "Hyperparam",
+      "location": "Seattle, WA, USA",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/platypii"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ai-that-gets-the-picture-building-video-aware-assistants",
+    "title": "AI That Gets the Picture: Building Video-Aware Assistants",
+    "abstract": "Building AI assistants that understand video content using Model Context Protocol, multimodal RAG, and TypeScript. Finally unlock the knowledge trapped in videos using tools you know and some new ones",
+    "speaker": {
+      "name": "Kevin Dela Rosa",
+      "image": "/images/events/2025/speakers/kevin-dela-rosa.png",
+      "company": "Cloudglue",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/kdrwins"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "escaping-reactivity-hell-why-state-feels-hard-and-what-to-do-about-it",
+    "title": "Escaping Reactivity Hell: Why State Feels Hard (and What to Do About It)",
+    "abstract": "Promises freed us from callback hell. But reactivity hell—debug loops, messy effects, brittle state—still haunts us. Signalium is a library inspired by Hooks, powered by Signals, that reimagines state to break the cycle.",
+    "speaker": {
+      "name": "Kristen Hewell Garrett",
+      "image": "/images/events/2025/speakers/kristen-hewell-garrett.png",
+      "company": "Phantom",
+      "location": "Arlington, VA, USA",
+      "pronouns": "she/her/hers",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/pzuraq.bsky.social"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "a-world-without-builds",
+    "title": "A World Without Builds",
+    "abstract": "In the early days of modern web applications, we wrote JavaScript that ran more or less directly in the browser. As the web grew in popularity and complexity, tools like bundlers and  transpilers gave us tremendous flexibility and power—but also introduced a widening gap between the code we write and the code the browser actually executes.\n\nIn this talk, we'll examine how modern browsers have evolved to allow us to narrow that gap with features such as ECMAScript modules (ESM) and import maps, enabling applications to ship without traditional build steps. We'll cover the fundamentals of ESM in the browser, address common challenges (including dependency management and React's ESM quirks), and explore how far you can take build-free applications—even into production. Finally, we'll look ahead to emerging browser capabilities and experimental libraries that promise a simpler, more understandable, web development experience—while preserving the power and flexibility of today's ecosystem.",
+    "speaker": {
+      "name": "Ryan Roemer",
+      "image": "/images/events/2025/speakers/ryan-roemer.png",
+      "company": "Nearform",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/ryanroemer/"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-5-for-developers",
+    "title": "GPT-5 for Developers",
+    "abstract": "In this talk, we'll explore the capabilities of the recently released GPT-5 model family from OpenAI. Learn about new function calling techniques, prompting best practices, and more to get the most out of this model.",
+    "speaker": {
+      "name": "Kevin Whinnery",
+      "image": "/images/events/2025/speakers/kevin-whinnery.png",
+      "company": "OpenAI",
+      "location": "Minneapolis, MN, USA",
+      "pronouns": "he/him",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/kevinwhinnery"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "aidentity-crisis-can-i-be-proud-of-this",
+    "title": "AIdentity Crisis: Can I be Proud of This?",
+    "abstract": "I'm proud of my kids. I didn't do the work—they did. I just prompted them. Same with AI. When it makes something bonkers, I still feel proud. Should I? I do. It's weird. Let’s get used to it. Let’s chat.",
+    "speaker": {
+      "name": "Craig Dennis",
+      "image": "/images/events/2025/speakers/craig-dennis.png",
+      "company": "Cloudflare",
+      "location": "Portland, OR, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/craigsdennis"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "client-side-web-ai-agents-smarter-user-experiences-for-an-agentic-internet",
+    "title": "Client Side Web AI Agents: Smarter User Experiences for an Agentic Internet",
+    "abstract": "Learn how to create and run client side AI agents in JS, powered by smaller LLMs, to perform useful work faster on existing websites using Web AI. Get a glimpse of the future - an agentic internet.",
+    "speaker": {
+      "name": "Jason Mayes",
+      "image": "/images/events/2025/speakers/jason-mayes.png",
+      "company": "Google",
+      "location": "San Francisco, CA, USA",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/webai"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "a-built-in-browser-based-babelfish",
+    "title": "A Built-in Browser-based Babelfish",
+    "abstract": "AI is thriving on the server side, but the web is catching up! Let's explore how to build browser AI apps, like an offline speech-to-speech translator, leveraging current and future Web APIs.",
+    "speaker": {
+      "name": "Phil Nash",
+      "image": "/images/events/2025/speakers/phil-nash.png",
+      "company": "IBM",
+      "location": "Melbourne, Australia",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/philna.sh"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "docs-for-bots",
+    "title": "Docs for Bots",
+    "abstract": "Come along as I reverse-engineer how ChatGPT, Copilot, and other bots read our docs. We'll sketch out JS-powered tests, try out prompt ideas, and see what it takes to serve the best experience for each user-agent.",
+    "speaker": {
+      "name": "Quinn Blenkinsop",
+      "image": "/images/events/2025/speakers/quinn-blenkinsop.png",
+      "company": "Arcjet",
+      "location": "Vancouver, BC, Canada",
+      "links": [
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/quinnb.dev"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "runtime-error-writing-js-libraries-in-the-age-of-fragmentation",
+    "title": "Runtime Error: Writing JS Libraries in the Age of Fragmentation",
+    "abstract": "Building for the web used to mean fighting browser quirks. Now, it's runtime quirks. Node.js, Deno, Bun, Cloudflare Workers, Edge runtimes, React Native, they all run JavaScript, sort of. Each comes with its own gotchas.\n\nThrow in ESM vs CJS, native TypeScript vs compiled JS, export maps, bundlers, and half-supported compatibility layers, and you’ve got a new kind of chaos.\n\nIn this talk, I’ll share the challenges we faced building the OpenAI Agents SDK and how we navigated the messy modern JS landscape.",
+    "speaker": {
+      "name": "Dominik Kundel",
+      "image": "/images/events/2025/speakers/dominik-kundel.png",
+      "company": "OpenAI",
+      "location": "San Francisco, CA, USA",
+      "links": [
+        {
+          "type": "twitter",
+          "url": "https://twitter.com/dkundel"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-to-win-developers-and-influence-adoption",
+    "title": "How to Win Developers and Influence Adoption",
+    "abstract": "You shipped a great release, but do they know why it matters? Learn how to spark interest from devs and decision-makers, make adoption a no-brainer, and build buzz the right way—by being authentic and purposeful.",
+    "speaker": {
+      "name": "Will Klein",
+      "image": "/images/events/2025/speakers/will-klein.png",
+      "company": "North",
+      "location": "Longmont, Colorado, USA",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/willklein_"
+        },
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/willklein/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/willkle.in"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "no-one-knows-how-good-their-llm-is-and-thats-a-problem",
+    "title": "No One Knows How Good Their LLM Is and That’s a Problem",
+    "abstract": "When everyone is building AI Apps, they're all great in theory! But how do we make sure that they’re actually good in production.  ",
+    "speaker": {
+      "name": "Erin Mikail Staples",
+      "image": "/images/events/2025/speakers/erin-staples.png",
+      "company": "Galileo",
+      "location": "Brooklyn, NY USA",
+      "links": [
+        {
+          "type": "twitter",
+          "url": "https://twitter.com/erinmikail"
+        },
+        {
+          "type": "linkedin",
+          "url": "https://linkedin.com/in/erinmikail"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "less-but-better-frontend-code",
+    "title": "Less But Better Frontend Code",
+    "abstract": "Language standards and browser support have been undergoing rapid improvements. This talk is a guided tour of some classic problems and the concise modern solutions that are now possible.",
+    "speaker": {
+      "name": "Allan Deutsch",
+      "image": "/images/events/2025/speakers/allan-deutsch.png",
+      "company": "DocDuck.dev",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/masstronaut"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "spinning-up-go-and-typescript-projects-quickly-with-go-blueprint",
+    "title": "Spinning Up Go and TypeScript projects quickly With Go-Blueprint",
+    "abstract": "Go-blueprint is a powerful CLI tool that helps users spin up Go backend projects. Recently we added frontend support with popular libraries. The CLI tool now has 8k stars and growing!",
+    "speaker": {
+      "name": "Melkeydev",
+      "image": "/images/events/2025/speakers/melkeydev.png",
+      "company": "Freelance",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/MelkeyDev"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "inside-engineering-anthropic-meta-nvidia",
+    "title": "Inside engineering at Anthropic, Meta and NVIDIA",
+    "abstract": "Jarod is a JS developer turned storyteller. Ex Twilio, Auth0, PlanetScale. Now building developer community at the world’s first AI VC using data/ML to unlock engineering insights in this new dawn.",
+    "speaker": {
+      "name": "Jarod Reyes",
+      "image": "/images/events/2025/speakers/jarod-reyes.png",
+      "company": "SignalFire",
+      "location": "San Diego, CA, USA",
+      "links": [
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/jreyesdev"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "using-storybook-for-production-quality-ai-coding",
+    "title": "Using Storybook for Production-Quality AI Coding",
+    "abstract": "Vibe coding is fun, but quickly falls apart as your project grows. This talk, based on my popular YouTube video, shows how to leverage the UI tool Storybook to build a full production-ready front end for a real-world project.",
+    "speaker": {
+      "name": "Kevin Leneway",
+      "image": "/images/events/2025/speakers/kevin-leneway.png",
+      "company": "Pioneer Square Labs",
+      "location": "Seattle, WA, USA",
+      "pronouns": "he/him/his",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/kleneway"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "building-the-web-monetization-standard",
+    "title": "Building the Web Monetization Standard",
+    "abstract": "Let's unroll Web Monetization’s path to standardization: architecture, protocol shifts, and integration challenges shaping the open web with a bit of finance spice.",
+    "speaker": {
+      "name": "Ioana Chiorean",
+      "image": "/images/events/2025/speakers/ioana-chiorean.png",
+      "company": "Interledger Foundation",
+      "location": "Berlin, Germany",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/ioanachiorean/"
+        },
+        {
+          "type": "bluesky",
+          "url": "https://bsky.app/profile/ioanacis.bsky.social"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-the-ag-ui-protocol-is-redefining-ai-driven-user-experience",
+    "title": "How the AG-UI Protocol Is Redefining AI-Driven User Experience",
+    "abstract": "AI agents are reshaping how users interact with software. This talk explores Agentic UX through AG-UI, an open protocol that standardizes agent-to-user interactions, enabling intuitive, real-time, and collaborative AI experiences.",
+    "speaker": {
+      "name": "Atai Barkai",
+      "image": "/images/events/2025/speakers/atai-barkai.png",
+      "company": "CopilotKit",
+      "location": "Seattle, WA, USA",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/atai-barkai/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/ataiiam"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "scaling-collaboration-in-the-most-challenging-environments",
+    "title": "Scaling Collaboration in the Most Challenging Environments",
+    "abstract": "What does real-time collaboration look like in one of the world's most constrained, high-stakes environments: the US military? Spoiler: it's not all compliance checklists and Hollywood-style bureaucracy.\n\nThe real hurdles are deeply technical, shaped by wildly diverse hardware and unpredictable conditions. Collaboration gets tricky when a submarine disappears underwater, or when your production server is less powerful than your kid's Fortnite rig. And yet the software still has to be alive, ready, and performant — especially when it matters most.\n\nIn this talk, Andy Luly, VP of Engineering at Onebrief, pulls back the curtain on what it's like to bring startup velocity and next-gen engineering into defense. You'll hear how the team scaled by more than 60x in record time, enabled real-time collaboration across secure and fragmented networks, and solved problems faster than legacy systems ever could — all while keeping users in the loop when it counts.",
+    "speaker": {
+      "name": "Andy Luly",
+      "image": "/images/events/2025/speakers/andy-luly.png",
+      "company": "Onebrief",
+      "location": "Seattle, WA, USA",
+      "links": [
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/andrewluly/"
+        }
+      ]
+    }
+  }
+]
