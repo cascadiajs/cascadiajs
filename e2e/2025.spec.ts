@@ -7,4 +7,5 @@ describeFrozenSnapshot({
   // Served as a 500 by the legacy site too; the capture keeps the reference.
   deadAssets: ["/images/events/2025/sponsors/netlify.png"],
   pastEventBanner: true,
+  talkPages: true,
 });

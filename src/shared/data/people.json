@@ -4,39 +4,57 @@
     "name": "Matt Biilmann",
     "image": "/people/matt-biilmann.jpg",
     "company": "Netlify",
-    "location": "San Francisco, CA USA",
+    "location": "San Francisco, CA, USA",
     "social": [
       {
         "type": "linkedin",
-        "url": "https://www.linkedin.com/in/mathias-biilmann-christensen-a5a3805"
+        "url": "https://www.linkedin.com/in/mathias-biilmann-christensen-a5a3805/"
       },
       {
         "type": "x-twitter",
         "url": "https://x.com/biilmann"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/biilmann.blog"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/biilmann"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://biilmann.blog"
   },
   {
     "id": "joe-duffy",
     "name": "Joe Duffy",
     "image": "/people/joe-duffy.jpg",
     "company": "Pulumi",
-    "location": "Seattle, WA USA",
+    "location": "Seattle, WA, USA",
     "social": [
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/joejduffy/"
+      },
+      {
+        "type": "x-twitter",
+        "url": "https://x.com/funcOfJoe"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/joeduffy"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://joeduffyblog.com"
   },
   {
     "id": "theo",
     "name": "Theo",
     "image": "/people/theo.jpg",
     "company": "T3 Chat",
-    "location": "San Francisco, CA USA",
+    "location": "San Francisco, CA, USA",
     "social": [
       {
         "type": "linkedin",
@@ -45,9 +63,18 @@
       {
         "type": "x-twitter",
         "url": "https://x.com/theo"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/t3.gg"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/t3dotgg"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://t3.gg"
   },
   {
     "id": "francesco-ciulla",
@@ -63,9 +90,18 @@
       {
         "type": "x-twitter",
         "url": "https://x.com/FrancescoCiull4"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/francescociulla.bsky.social"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/FrancescoXX"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://francescociulla.com"
   },
   {
     "id": "erik-hanchett",
@@ -75,44 +111,70 @@
     "location": "Reno, NV, USA",
     "social": [
       {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/erikhanchett/"
+      },
+      {
+        "type": "x-twitter",
+        "url": "https://x.com/ErikCH"
+      },
+      {
         "type": "bluesky",
         "url": "https://bsky.app/profile/erikch.bsky.social"
       },
       {
-        "type": "linkedin",
-        "url": "https://www.linkedin.com/in/erikhanchett/"
+        "type": "github",
+        "url": "https://github.com/ErikCH"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://www.programwitherik.com"
   },
   {
     "id": "joel-hooks",
     "name": "Joel Hooks",
     "image": "/people/joel-hooks.jpg",
     "company": "Badass Courses",
-    "location": "Portland, OR USA",
+    "location": "Vancouver, WA, USA",
     "social": [
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/joelhooks/"
+      },
       {
         "type": "x-twitter",
         "url": "https://x.com/joelhooks"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/joelhooks.com"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/joelhooks"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://joelhooks.com"
   },
   {
     "id": "nyah-macklin",
     "name": "Nyah Macklin",
     "image": "/people/nyah-macklin.jpg",
     "company": "Neo4j",
-    "location": "San Francisco, CA USA",
+    "location": "San Francisco, CA, USA",
     "social": [
       {
         "type": "linkedin",
-        "url": "https://linkedin.com/in/nyahmacklin"
+        "url": "https://www.linkedin.com/in/nyahmacklin/"
       },
       {
         "type": "x-twitter",
         "url": "https://x.com/NyahMacklinDev"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/MacklinEngineering"
       }
     ],
     "roles": ["speaker"]
@@ -122,25 +184,34 @@
     "name": "James Ide",
     "image": "/people/james-ide.jpg",
     "company": "Expo",
-    "location": "Palo Alto, CA USA",
+    "location": "Palo Alto, CA, USA",
     "social": [
       {
-        "type": "github",
-        "url": "https://github.com/ide"
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/idejames/"
       },
       {
         "type": "x-twitter",
         "url": "https://x.com/JI"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/ide.bsky.social"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/ide"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://jameside.com"
   },
   {
     "id": "marty-nelson",
     "name": "Marty Nelson",
     "image": "/people/marty-nelson.jpg",
     "company": "Works Real Estate",
-    "location": "Portland, OR USA",
+    "location": "Portland, OR, USA",
     "social": [
       {
         "type": "linkedin",
@@ -166,42 +237,77 @@
     "name": "Brittany Ellich",
     "image": "/people/brittany-ellich.jpg",
     "company": "Bluesky",
-    "location": "Portland, OR USA",
+    "location": "Portland, OR, USA",
     "social": [
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/brittanyellich/"
+      },
+      {
+        "type": "x-twitter",
+        "url": "https://x.com/brittanyellich"
+      },
       {
         "type": "bluesky",
         "url": "https://bsky.app/profile/brittanyellich.com"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/brittanyellich"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://brittanyellich.com"
   },
   {
     "id": "darius-cepulis",
     "name": "Darius Cepulis",
     "image": "/people/darius-cepulis.jpg",
     "company": "Mux",
-    "location": "Oak Park, IL USA",
+    "location": "San Francisco, CA, USA",
     "url": "https://darius.cool",
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "social": [
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/decepulis/"
+      },
+      {
+        "type": "x-twitter",
+        "url": "https://x.com/darius_cepulis"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/darius.place"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/decepulis"
+      }
+    ]
   },
   {
     "id": "courtney-yatteau",
     "name": "Courtney Yatteau",
     "image": "/people/courtney-yatteau.jpg",
-    "company": "esri",
-    "location": "Alexandria, VA USA",
+    "company": "Esri",
+    "location": "Alexandria, VA, USA",
     "social": [
-      {
-        "type": "x-twitter",
-        "url": "https://x.com/c_yatteau"
-      },
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/courtneyyatteau/"
       },
       {
+        "type": "x-twitter",
+        "url": "https://x.com/c_yatteau"
+      },
+      {
         "type": "bluesky",
         "url": "https://bsky.app/profile/cyatteau.bsky.social"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/cyatteau"
       }
     ],
     "roles": ["speaker"]
@@ -210,12 +316,16 @@
     "id": "alex-hinson",
     "name": "Alex Hinson",
     "image": "/people/alex-hinson.jpg",
-    "company": "Fleetio",
-    "location": "Chattanooga, TN USA",
+    "company": "Linq",
+    "location": "Chattanooga, TN, USA",
     "social": [
       {
         "type": "linkedin",
-        "url": "https://www.linkedin.com/in/alex-hinson-015423129"
+        "url": "https://www.linkedin.com/in/alex-hinson-015423129/"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/amhinson"
       }
     ],
     "roles": ["speaker"]
@@ -234,9 +344,14 @@
       {
         "type": "x-twitter",
         "url": "https://x.com/filipsodic"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/sodic"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://sodic.dev"
   },
   {
     "id": "molly-jean-bennett",
@@ -246,11 +361,20 @@
     "location": "Portland, OR, USA",
     "social": [
       {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/mollyjeanbennett/"
+      },
+      {
         "type": "bluesky",
         "url": "https://bsky.app/profile/mollyjeanbennett.bsky.social"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/MollyJeanB"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://www.mollyjeanbennett.com"
   },
   {
     "id": "james-steinbach",
@@ -266,9 +390,14 @@
       {
         "type": "bluesky",
         "url": "https://bsky.app/profile/jdsteinbach.com"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/jdsteinbach"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://jdsteinbach.com"
   },
   {
     "id": "daniel-mendoza",
@@ -276,11 +405,23 @@
     "image": "/people/daniel-mendoza.jpg",
     "company": "Storyblok",
     "location": "Chicago, IL, USA",
-    "url": "https://danieljmendoza.com/",
+    "url": "https://danieljmendoza.com",
     "social": [
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/daniel-mendoza-503396152/"
+      },
+      {
+        "type": "x-twitter",
+        "url": "https://x.com/DanielM_codes"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/daniel-mendoza.bsky.social"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/JDoza89"
       }
     ],
     "roles": ["speaker"]
@@ -290,79 +431,111 @@
     "name": "Jonathan Keslin",
     "image": "/people/jonathan-keslin.jpg",
     "company": "Atlassian",
-    "location": "Kirkland, WA USA",
+    "location": "Kirkland, WA, USA",
     "social": [
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/decompiled/"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/jonathankeslin.com"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/decompil3d"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://jonathankeslin.com"
   },
   {
     "id": "luis-montes",
     "name": "Luis Montes",
     "image": "/people/luis-montes.jpg",
     "company": "Iced Dev",
-    "location": "Phoenix, AZ",
+    "location": "Mesa, AZ, USA",
     "social": [
       {
-        "type": "github",
-        "url": "https://github.com/monteslu"
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/monteslu/"
       },
       {
         "type": "x-twitter",
         "url": "https://x.com/monteslu"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/monteslu.com"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/monteslu"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://monteslu.com"
   },
   {
     "id": "alex-moon",
     "name": "Alex Moon",
     "image": "/people/alex-moon.jpg",
     "company": "WP Engine",
-    "location": "Bellingham, WA USA",
+    "location": "Bellingham, WA, USA",
     "social": [
       {
         "type": "linkedin",
-        "url": "https://linkedin.com/in/aj-moon/"
+        "url": "https://www.linkedin.com/in/aj-moon/"
+      },
+      {
+        "type": "x-twitter",
+        "url": "https://x.com/moon_meister"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/moonmeister.net"
       },
       {
         "type": "github",
         "url": "https://github.com/moonmeister"
-      },
-      {
-        "type": "x-twitter",
-        "url": "https://twitter.com/moon_meister"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://moonmeister.net"
   },
   {
     "id": "dylan-goings",
     "name": "Dylan Goings",
     "image": "/people/dylan-goings.jpg",
     "company": "Atomic Object",
-    "location": "Ann Arbor, MI USA",
+    "location": "Ann Arbor, MI, USA",
     "social": [
       {
         "type": "linkedin",
-        "url": "https://linkedin.com/in/dgoings"
+        "url": "https://www.linkedin.com/in/dgoings/"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/dgoings"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://dgoings.com"
   },
   {
     "id": "jeff-otano",
     "name": "Jeff Otaño",
     "image": "/people/jeff-otano.jpg",
-    "company": "Onebrief",
-    "location": "Denver, CO USA",
+    "company": "Rinsed",
+    "location": "Colorado Springs, CO, USA",
     "social": [
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/jeffrey-otano/"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/JeffOtano"
       }
     ],
     "roles": ["speaker"]
@@ -372,93 +545,122 @@
     "name": "Ojus Save",
     "image": "/people/ojus-save.jpg",
     "company": "Render",
-    "location": "San Francisco, CA USA",
+    "location": "San Francisco, CA, USA",
     "social": [
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/ojus/"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/ojusave"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://saveoj.us"
   },
   {
     "id": "engin-diri",
     "name": "Engin Diri",
     "image": "/people/engin-diri.jpg",
     "company": "Pulumi",
-    "location": "Seattle, WA USA",
+    "location": "Heilbronn, Germany",
     "social": [
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/engin-diri/"
       },
       {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/ediri.de"
+      },
+      {
         "type": "github",
         "url": "https://github.com/dirien"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://blog.ediri.io"
   },
   {
     "id": "michael-liendo",
     "name": "Michael Liendo",
     "image": "/people/michael-liendo.jpg",
     "company": "Auth0",
-    "location": "Davenport, IA USA",
+    "location": "Davenport, IA, USA",
     "social": [
       {
         "type": "linkedin",
-        "url": "https://www.linkedin.com/in/focusotter"
+        "url": "https://www.linkedin.com/in/focusotter/"
       },
       {
         "type": "x-twitter",
         "url": "https://x.com/focusotter"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/mtliendo"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://focusotter.com"
   },
   {
     "id": "kaelig-deloumeau-prigent",
     "name": "Kaelig Deloumeau-Prigent",
     "image": "/people/kaelig-deloumeau-prigent.jpg",
-    "company": "Design Tokens W3C CG",
-    "location": "Seattle, WA USA",
+    "company": "Mercury",
+    "location": "Kirkland, WA, USA",
     "social": [
       {
         "type": "linkedin",
-        "url": "https://www.linkedin.com/in/kaelig"
+        "url": "https://www.linkedin.com/in/kaelig/"
       },
       {
         "type": "x-twitter",
         "url": "https://x.com/kaelig"
+      },
+      {
+        "type": "bluesky",
+        "url": "https://bsky.app/profile/kaelig.fr"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/kaelig"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://www.kaelig.fr"
   },
   {
     "id": "michael-daigler",
     "name": "Michael Daigler",
     "image": "/people/michael-daigler.jpg",
     "company": "Apify",
-    "location": "Austin, TX USA",
+    "location": "Austin, TX, USA",
     "social": [
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/mdaigz/"
       }
     ],
-    "roles": ["speaker"]
+    "roles": ["speaker"],
+    "url": "https://www.michaeldaigler.com"
   },
   {
     "id": "amanda-martin",
     "name": "Amanda Martin",
     "image": "/people/amanda-martin.jpg",
-    "company": "Vapi",
-    "location": "San Francisco, CA USA",
+    "company": "WorkOS",
+    "location": "San Francisco, CA, USA",
     "social": [
       {
         "type": "linkedin",
         "url": "https://www.linkedin.com/in/amandamartin-dev/"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/amandamartin-dev"
       }
     ],
     "roles": ["speaker"]

@@ -1,0 +1,142 @@
+---
+import { marked } from "marked";
+import Layout from "@layouts/Layout.astro";
+import SimplePage from "@layouts/SimplePage.astro";
+import MarkdownContent from "@components/MarkdownContent.astro";
+import talksJson from "./_talks.json";
+
+/**
+ * A 2025 Talk page, restored at its legacy URL so links shared during and
+ * after the Event keep working (ADR-0018). The 2025 Event is a Frozen
+ * Snapshot (ADR-0008), so its Talks live in this page's own `_talks.json`,
+ * copied once from the legacy data (ADR-0018 lists the sources), not in `src/shared/data/` or a
+ * Collection, and the Speaker is rendered here rather than through
+ * PersonDetail, so a change to a live component can't change this page.
+ */
+
+interface PastTalk {
+  slug: string;
+  title: string;
+  abstract: string;
+  yt?: string;
+  speaker: {
+    name: string;
+    image: string;
+    company: string;
+    location: string;
+    pronouns?: string;
+    url?: string;
+    links: { type: string; url: string }[];
+  };
+}
+
+export function getStaticPaths() {
+  const talks: PastTalk[] = talksJson;
+  return talks.map((talk) => ({
+    params: { slug: talk.slug },
+    props: { talk },
+  }));
+}
+
+const { talk } = Astro.props as { talk: PastTalk };
+const { title, abstract, yt, speaker } = talk;
+const { company, location, pronouns, url } = speaker;
+const abstractHtml = marked.parse(abstract) as string;
+const LABELS: Record<string, string> = {
+  linkedin: "LinkedIn",
+  "x-twitter": "X",
+  twitter: "Twitter",
+  bluesky: "Bluesky",
+  github: "GitHub",
+};
+const website = (href: string) => ({
+  icon: "fa fa-globe",
+  label: new URL(href).hostname.replace(/^www\./, ""),
+  url: href,
+});
+const links = [
+  ...(url ? [website(url)] : []),
+  ...speaker.links.map((link) =>
+    link.type === "globe"
+      ? website(link.url)
+      : {
+          icon: `fa-brands fa-${link.type}`,
+          label: LABELS[link.type] ?? link.type,
+          url: link.url,
+        },
+  ),
+];
+const details = [company, location, pronouns].filter(Boolean).join(" · ");
+---
+
+<Layout
+  title={`CascadiaJS 2025 | Speakers | ${speaker.name}`}
+  description={title}
+  ogImage="/images/events/2025/social-sharing-general.png"
+  pastEvent
+>
+  <SimplePage title={title}>
+    <div class="cjs-past-talk">
+      <MarkdownContent>
+        <div set:html={abstractHtml} />
+      </MarkdownContent>
+      {
+        yt && (
+          <div>
+            <iframe
+              width="560"
+              height="315"
+              src={`https://www.youtube.com/embed/${yt}`}
+              title="YouTube video player"
+              class="max-w-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            />
+          </div>
+        )
+      }
+      <section
+        class="cjs-past-talk-speaker border-overcast-gray mt-8 flex flex-col gap-5 rounded-lg border-2 bg-white p-5 sm:flex-row sm:items-center"
+      >
+        <img
+          src={speaker.image}
+          alt=""
+          class="h-36 w-36 shrink-0 rounded-full object-cover"
+          width="144"
+          height="144"
+        />
+        <div class="min-w-0">
+          <p class="text-sound-navy/70 m-0 text-sm tracking-widest uppercase">
+            About the speaker
+          </p>
+          <h2 class="text-sound-navy mt-1 mb-2 font-serif text-3xl">
+            {speaker.name}
+          </h2>
+          {details && <p class="m-0 text-lg">{details}</p>}
+          {
+            links.length > 0 && (
+              <ul class="mt-4 mb-0 flex list-none flex-wrap gap-2 p-0">
+                {links.map((link) => (
+                  <li class="m-0">
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${speaker.name} on ${link.label}`}
+                      class="bg-overcast-gray text-sound-navy hover:bg-sound-navy inline-flex items-center gap-2 rounded-full px-4 py-1.5 no-underline hover:text-white"
+                    >
+                      <i class={link.icon} aria-hidden="true" /> {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </section>
+      <p class="mt-8">
+        <a href="/2025">&larr; All CascadiaJS 2025 speakers</a>
+      </p>
+    </div>
+  </SimplePage>
+</Layout>
