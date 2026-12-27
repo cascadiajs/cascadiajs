@@ -3,30 +3,44 @@ import { marked } from "marked";
 import Layout from "@layouts/Layout.astro";
 import SimplePage from "@layouts/SimplePage.astro";
 import MarkdownContent from "@components/MarkdownContent.astro";
-import talks from "./_talks.json";
+import talksJson from "./_talks.json";
 
 /**
  * A 2025 Talk page, restored at its legacy URL so links shared during and
  * after the Event keep working (ADR-0018). The 2025 Event is a Frozen
  * Snapshot (ADR-0008), so its Talks live in this page's own `_talks.json`,
- * copied once from the legacy dataset, not in `src/shared/data/` or a
+ * copied once from the legacy data (ADR-0018 lists the sources), not in `src/shared/data/` or a
  * Collection, and the Speaker is rendered here rather than through
  * PersonDetail, so a change to a live component can't change this page.
  */
 
-type PastTalk = (typeof talks)[number] & { yt?: string };
+interface PastTalk {
+  slug: string;
+  title: string;
+  abstract: string;
+  yt?: string;
+  speaker: {
+    name: string;
+    image: string;
+    company: string;
+    location: string;
+    pronouns?: string;
+    url?: string;
+    links: { type: string; url: string }[];
+  };
+}
 
 export function getStaticPaths() {
+  const talks: PastTalk[] = talksJson;
   return talks.map((talk) => ({
     params: { slug: talk.slug },
-    props: { talk: talk as PastTalk },
+    props: { talk },
   }));
 }
 
 const { talk } = Astro.props as { talk: PastTalk };
 const { title, abstract, yt, speaker } = talk;
-const pronouns = "pronouns" in speaker ? speaker.pronouns : undefined;
-const url = "url" in speaker ? speaker.url : undefined;
+const { pronouns, url } = speaker;
 const abstractHtml = marked.parse(abstract) as string;
 const iconClass = (type: string) =>
   type === "globe" ? "fa fa-globe" : `fa-brands fa-${type}`;
