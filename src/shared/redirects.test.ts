@@ -63,7 +63,46 @@ const pastYears = Array.from(
   (_, i) => String(FIRST_PAST_EVENT_ON_THIS_SITE + i),
 );
 
+/** Where a path is sent, with `:splat` filled in as Netlify does. */
+function target(path: string): string | undefined {
+  const rule = match(path);
+  if (!rule) {
+    return undefined;
+  }
+  const splat = rule.from.endsWith("/*")
+    ? path.slice(rule.from.length - 1)
+    : "";
+  return rule.to.replace(":splat", splat);
+}
+
 describe("public/_redirects", () => {
+  test("sends Talk links missing the year to the 2026 Talk", () => {
+    const slug = "keep-the-main-thread-free-with-web-workers";
+    expect(target(`/talks/${slug}`)).toBe(`/2026/talks/${slug}`);
+  });
+
+  test("sends legacy pages with no year to their current page", () => {
+    for (const [path, to] of [
+      ["/mailing-list-thanks", "/mailing-list"],
+      ["/unsubscribed", "/mailing-list"],
+      ["/signup", "/mailing-list"],
+      ["/home", "/"],
+      ["/_public/files/cjs25-sponsor-brochure-765ae50ecc.pdf", "/sponsorships"],
+    ]) {
+      expect(target(path), path).toBe(to);
+    }
+  });
+
+  test("redirects only to pages the site has", () => {
+    const pages = new Set(rootPages().map((page) => `/${page}`));
+    for (const rule of rules) {
+      if (rule.to === "/" || /^https?:|:splat|sitemap/.test(rule.to)) {
+        continue;
+      }
+      expect(pages, `${rule.from} -> ${rule.to}`).toContain(rule.to);
+    }
+  });
+
   test("sends every Featured Event URL under its year home", () => {
     for (const path of [
       `/${FEATURED_EVENT}`,

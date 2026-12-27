@@ -1,5 +1,14 @@
 /sitemap.xml /sitemap-index.xml 301
 
+# Old URLs with no year, found in Search Console. Talk links missing the
+# year are all 2026 Talks; the rest are legacy-site pages.
+/talks/* /2026/talks/:splat 301
+/mailing-list-thanks /mailing-list 301
+/unsubscribed /mailing-list 301
+/signup /mailing-list 301
+/home / 301
+/_public/files/cjs25-sponsor-brochure-765ae50ecc.pdf /sponsorships 301
+
 # The Featured Event (2027) lives at the site root: no /2027 URL is served.
 /2027 / 301
 /2027/* / 301
