@@ -19,7 +19,7 @@ import heroPhoto from "@assets/images/cjs19-family-photo.jpg";
 const config = getEventConfig("2027");
 
 // One URL for both the preload and the video's poster, so it downloads once.
-const heroPoster = await getImage({ src: heroPhoto, width: 1920 });
+const heroPoster = await getImage({ src: heroPhoto, width: 1080, quality: 80 });
 
 // Sizes and spacing are the Figma "Home - laptop" frame's own values: a
 // 1176px content column, 64px between sections, and Figma's "Auto" line
