@@ -99,10 +99,14 @@ if (import.meta.env.NETLIFY) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://f.convertkit.com" />
-    <link rel="preconnect" href="https://platform.twitter.com" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <link rel="preconnect" href="https://use.typekit.net" />
+    <link rel="preconnect" href="https://f.convertkit.com" crossorigin />
+    <link rel="preconnect" href="https://platform.twitter.com" crossorigin />
+    <link
+      rel="preconnect"
+      href="https://www.googletagmanager.com"
+      crossorigin
+    />
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
     <script
       is:inline
       async
@@ -178,7 +182,15 @@ if (import.meta.env.NETLIFY) {
     <meta name="twitter:site" content="@cascadiajs" />
 
     <!-- Fonts: Adobe Typekit -->
-    <link rel="stylesheet" href="https://use.typekit.net/nln6hzq.css" />
+    <link
+      rel="stylesheet"
+      href="https://use.typekit.net/nln6hzq.css"
+      media="print"
+      onload="this.onload=null;this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://use.typekit.net/nln6hzq.css" />
+    </noscript>
 
     <!-- Icons: Font Awesome -->
     <link
