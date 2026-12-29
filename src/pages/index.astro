@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import Layout from "@layouts/Layout.astro";
 import HomeNav from "@components/HomeNav.astro";
 import Arrow from "@components/Arrow.astro";
@@ -16,6 +17,9 @@ import heroPhoto from "@assets/images/cjs19-family-photo.jpg";
 
 // The 2027 home page, built from the Figma "Home - laptop" frame.
 const config = getEventConfig("2027");
+
+// One URL for both the preload and the video's poster, so it downloads once.
+const heroPoster = await getImage({ src: heroPhoto, width: 1920 });
 
 // Sizes and spacing are the Figma "Home - laptop" frame's own values: a
 // 1176px content column, 64px between sections, and Figma's "Auto" line
@@ -45,6 +49,13 @@ const arrowLink =
   displayNav={false}
   background="mist"
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={heroPoster.src}
+    fetchpriority="high"
+  />
   <div
     class="bg-mist text-sound-navy [&_a:focus-visible]:outline-sound-navy font-normal [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2"
   >
@@ -91,7 +102,7 @@ const arrowLink =
 
     <HomeHeroVideo
       src="/events/2027/video/hero.mp4"
-      poster={heroPhoto}
+      poster={heroPoster.src}
       label="CascadiaJS attendees at the conference"
     />
 
