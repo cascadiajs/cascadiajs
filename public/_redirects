@@ -1,11 +1,80 @@
 /sitemap.xml /sitemap-index.xml 301
-/2026/media-kit /media-kit 301
+
+# Old URLs with no year, found in Search Console. Talk links missing the
+# year are all 2026 Talks; the rest are legacy-site pages.
+/talks/* /2026/talks/:splat 301
+/mailing-list-thanks /mailing-list 301
+/unsubscribed /mailing-list 301
+/signup /mailing-list 301
+/home / 301
+/_public/files/cjs25-sponsor-brochure-765ae50ecc.pdf /sponsorships 301
+
+# The Featured Event (2027) lives at the site root: no /2027 URL is served.
+/2027 / 301
+/2027/* / 301
+
+# Past Events. Pages that are still built (each year's landing page, Talks,
+# Sponsors and 2026 content pages) are served as they are: Netlify skips a
+# rule whose path has a page, unless the rule is forced (301!). A page that
+# no longer exists goes to the root page of the same name, else home.
+# Keep each year's list in step with the root pages (redirects.test.ts).
 /2026/schedule /schedule 301!
 /2026/attend /attend 301!
-/2027/cfp https://cfp.cascadiajs.com 302
-/2027 / 301
-/2027/sponsor /sponsor 301
-/2027/sponsorships /sponsorships 301
-/2027/tickets /tickets 301
-/2027/buy-tickets /buy-tickets 301
-/2027/schedule /schedule 301
+
+/2026/about /about 301
+/2026/blog /blog 301
+/2026/buy-tickets /buy-tickets 301
+/2026/code-of-conduct /code-of-conduct 301
+/2026/cookies /cookies 301
+/2026/mailing-list /mailing-list 301
+/2026/media-kit /media-kit 301
+/2026/next-steps/attendees /next-steps/attendees 301
+/2026/privacy /privacy 301
+/2026/scholarships /scholarships 301
+/2026/sponsor /sponsor 301
+/2026/sponsorships /sponsorships 301
+/2026/tickets /tickets 301
+/2026/travel /travel 301
+/2026/tos /tos 301
+/2026/welcome /welcome 301
+/2026/* / 301
+
+/2025/about /about 301
+/2025/attend /attend 301
+/2025/blog /blog 301
+/2025/buy-tickets /buy-tickets 301
+/2025/code-of-conduct /code-of-conduct 301
+/2025/cookies /cookies 301
+/2025/mailing-list /mailing-list 301
+/2025/media-kit /media-kit 301
+/2025/next-steps/attendees /next-steps/attendees 301
+/2025/privacy /privacy 301
+/2025/schedule /schedule 301
+/2025/scholarships /scholarships 301
+/2025/sponsor /sponsor 301
+/2025/sponsorships /sponsorships 301
+/2025/tickets /tickets 301
+/2025/travel /travel 301
+/2025/tos /tos 301
+/2025/welcome /welcome 301
+/2025/* / 301
+
+/2024/about /about 301
+/2024/attend /attend 301
+/2024/blog /blog 301
+/2024/buy-tickets /buy-tickets 301
+/2024/code-of-conduct /code-of-conduct 301
+/2024/cookies /cookies 301
+/2024/mailing-list /mailing-list 301
+/2024/media-kit /media-kit 301
+/2024/next-steps/attendees /next-steps/attendees 301
+/2024/privacy /privacy 301
+/2024/schedule /schedule 301
+/2024/scholarships /scholarships 301
+/2024/sponsor /sponsor 301
+/2024/sponsorships /sponsorships 301
+/2024/tickets /tickets 301
+/2024/travel /travel 301
+/2024/tos /tos 301
+/2024/welcome /welcome 301
+/2024/* / 301
